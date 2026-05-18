@@ -1,0 +1,81 @@
+{
+  "name": "flodo-kalkulator",
+  "version": "1.2.10",
+  "description": "FLODO Kalkulator cenove nabidky",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build-win": "npx electron-builder --win --x64",
+    "release": "node release.js"
+  },
+  "build": {
+    "appId": "cz.flodo.kalkulator",
+    "productName": "FLODO Kalkulator",
+    "copyright": "2025 FLODO s.r.o.",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**/*",
+      "node_modules/megajs/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": ".env",
+        "to": ".env"
+      },
+      {
+        "from": "src/scripts",
+        "to": "scripts"
+      },
+      {
+        "from": "src/nabidka_print.html",
+        "to": "html/nabidka_print.html"
+      },
+      {
+        "from": "src/predavaci_protokol.html",
+        "to": "html/predavaci_protokol.html"
+      },
+      {
+        "from": "src/cestne_prohlaseni.html",
+        "to": "html/cestne_prohlaseni.html"
+      },
+      {
+        "from": "src/smlouva_o_dilo.html",
+        "to": "html/smlouva_o_dilo.html"
+      }
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "src/flodo_icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "FLODO Kalkulator"
+    },
+    "publish": {
+      "provider": "github",
+      "owner": "tomasstavik-commits",
+      "repo": "flodo-kalkulaor"
+    }
+  },
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "electron-builder": "^24.0.0"
+  },
+  "dependencies": {
+    "adm-zip": "^0.5.17",
+    "dotenv": "^16.0.0",
+    "electron-updater": "^6.1.0",
+    "imapflow": "^1.0.98",
+    "mailparser": "^3.7.1",
+    "megajs": "^1.0.0",
+    "nodemailer": "^8.0.4",
+    "sharp": "^0.34.5"
+  }
+}

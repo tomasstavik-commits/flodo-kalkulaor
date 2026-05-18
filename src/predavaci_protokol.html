@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>*{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;}</style>
+<title>FLODO — Předávací protokol</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --navy:#141440;--navy2:#1a1a52;--gold:#b8842a;--gold2:#d4a84b;--gold3:#e8c87a;
+  --gold-light:rgba(184,132,42,.08);--gold-border:rgba(184,132,42,.22);
+  --cream:#faf8f4;--warm:#f4f1eb;--border:#e5e0d8;--border2:#d5cfc5;
+  --text:#141440;--text2:#3a3d6a;--text3:#7a7ea8;
+  --serif:'Cormorant Garamond',Georgia,serif;--sans:'Plus Jakarta Sans',system-ui,sans-serif;--mono:'JetBrains Mono',monospace;
+}
+body{font-family:var(--sans);font-size:10pt;color:var(--text);background:#e8e4dc;line-height:1.55;}
+
+.actions-bar{max-width:794px;margin:24px auto 16px;display:flex;align-items:center;gap:10px;padding:0 4px;}
+.btn-back{font-family:var(--sans);font-size:11px;font-weight:600;padding:7px 16px;border-radius:20px;border:1.5px solid rgba(20,20,64,.2);background:white;color:var(--navy);cursor:pointer;transition:all .15s;box-shadow:0 2px 8px rgba(20,20,64,.08);}
+.btn-back:hover{background:var(--navy);color:white;border-color:var(--navy);}
+.btn-pdf{font-family:var(--sans);font-size:11px;font-weight:700;padding:7px 18px;border-radius:20px;border:none;background:var(--navy);color:white;cursor:pointer;transition:all .15s;box-shadow:0 2px 8px rgba(20,20,64,.3);}
+.btn-pdf:hover{background:var(--navy2);}
+.btn-print{font-family:var(--sans);font-size:11px;font-weight:700;padding:7px 18px;border-radius:20px;border:none;background:linear-gradient(135deg,var(--gold),var(--gold2));color:white;cursor:pointer;transition:all .15s;box-shadow:0 4px 14px rgba(184,132,42,.3);}
+.btn-print:hover{box-shadow:0 6px 20px rgba(184,132,42,.45);transform:translateY(-1px);}
+
+.page-wrap{max-width:794px;margin:0 auto 48px;background:white;box-shadow:0 12px 60px rgba(20,20,64,.16),0 2px 8px rgba(20,20,64,.08);border-radius:2px;overflow:hidden;}
+
+/* HEADER */
+.cover-top{background:var(--navy);padding:28px 52px 30px;position:relative;overflow:hidden;}
+.cover-top::after{content:'';position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;border:1px solid rgba(255,255,255,.05);pointer-events:none;}
+.cover-top::before{content:'';position:absolute;right:-20px;top:-20px;width:160px;height:160px;border-radius:50%;border:1px solid rgba(184,132,42,.12);pointer-events:none;}
+.cover-top-inner{display:flex;align-items:flex-start;justify-content:space-between;position:relative;z-index:2;}
+.logo-row{display:flex;align-items:center;gap:14px;}#proto-logo svg{height:38px;width:auto;}
+.logo-mark-wrap{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold3));display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 4px 16px rgba(184,132,42,.4);}
+.logo-mark-wrap span{font-family:var(--serif);font-size:21px;font-weight:700;color:var(--navy);line-height:1;}
+.logo-text-col{display:flex;flex-direction:column;}
+.logo-name{font-family:var(--serif);font-size:22px;font-weight:700;color:white;letter-spacing:.03em;line-height:1;}
+.logo-sub{font-size:7.5pt;font-weight:300;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-top:3px;}
+.cover-doc-info{text-align:right;}
+.doc-type-label{font-size:7pt;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.35);display:block;margin-bottom:8px;}
+.doc-type-title{font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:28pt;font-weight:800;font-style:normal;color:white;line-height:1.1;letter-spacing:-.03em;}
+.gold-bar{height:3px;background:linear-gradient(90deg,var(--gold) 0%,var(--gold3) 55%,rgba(184,132,42,0) 100%);}
+
+/* BODY */
+.body{padding:40px 52px 52px;}
+
+/* PARTIES */
+.parties-row{display:grid;grid-template-columns:1fr 1px 1fr;gap:0 40px;margin-bottom:36px;padding-bottom:32px;border-bottom:1px solid var(--border);}
+.party-divider{background:var(--border);}
+.party-role{font-size:7pt;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:12px;}
+.party-name{font-family:var(--sans);font-size:15pt;font-weight:800;color:var(--navy);margin-bottom:10px;line-height:1.2;letter-spacing:-.02em;}
+.party-detail{font-size:8.5pt;color:var(--text2);line-height:1.75;font-weight:300;}
+.party-detail strong{font-weight:600;color:var(--navy);}
+
+/* GOLD RULE */
+.gold-rule{display:flex;align-items:center;gap:12px;margin:28px 0;}
+.gold-rule::before{content:'';width:36px;height:2px;background:var(--gold);flex-shrink:0;}
+.gold-rule::after{content:'';flex:1;height:1px;background:var(--border);}
+.gr-diamond{width:5px;height:5px;background:var(--gold);transform:rotate(45deg);flex-shrink:0;}
+
+/* SECTION */
+.section{margin-bottom:32px;}
+.section-head{display:flex;align-items:center;gap:12px;margin-bottom:18px;padding-bottom:12px;border-bottom:1.5px solid var(--border);}
+.section-num{width:24px;height:24px;border-radius:50%;background:var(--navy);color:white;font-size:9pt;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.section-num.gold{background:var(--gold);}
+.section-title{font-family:var(--sans);font-size:13pt;font-weight:700;color:var(--navy);line-height:1;letter-spacing:-.02em;}
+
+/* META */
+.meta-grid{display:grid;border:1px solid var(--border);border-radius:4px;overflow:hidden;background:var(--border);gap:1px;margin-bottom:12px;}
+.meta-2{grid-template-columns:1fr 1fr;}
+.meta-4{grid-template-columns:1fr 1fr 1fr 1fr;}
+.meta-item{background:var(--cream);padding:12px 16px;}
+.meta-label{font-size:7pt;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--text3);display:block;margin-bottom:5px;}
+.meta-val{font-family:var(--sans);font-size:10.5pt;font-weight:700;color:var(--navy);letter-spacing:-.01em;}
+
+/* TABULKA */
+
+/* PROHLÁŠENÍ */
+.prohlaseni-p{font-size:9.5pt;color:var(--text2);line-height:1.7;margin-bottom:16px;}
+.prohlaseni-p strong{color:var(--navy);font-weight:700;}
+.checkbox-list{display:flex;flex-direction:column;gap:10px;margin-bottom:20px;}
+.checkbox-row{display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:6px;border:1.5px solid var(--border);background:var(--cream);}
+.checkbox-box{width:18px;height:18px;border-radius:3px;border:2px solid var(--border2);flex-shrink:0;}
+.checkbox-label{font-size:10pt;font-weight:500;color:var(--navy);}
+.vady-label{font-size:7pt;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--text3);display:block;margin-bottom:10px;}
+.vady-line{border-bottom:1.5px dashed var(--border2);height:28px;margin-bottom:6px;}
+
+/* ZÁRUKA */
+.zaruka-box{background:var(--gold-light);border:1px solid var(--gold-border);border-radius:6px;padding:16px 20px;display:flex;gap:16px;align-items:flex-start;}
+.zaruka-icon{font-size:22px;flex-shrink:0;margin-top:1px;}
+.zaruka-title{font-size:8pt;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:6px;}
+.zaruka-text{font-size:9pt;color:var(--text2);line-height:1.7;}
+.zaruka-text strong{color:var(--navy);font-weight:700;}
+
+/* PODPISY */
+.podpisy-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:6px;}
+.podpis-role{font-size:7pt;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:4px;}
+.podpis-name{font-family:var(--sans);font-size:12pt;font-weight:700;color:var(--navy);margin-bottom:36px;line-height:1.3;letter-spacing:-.01em;}
+.podpis-line{height:1.5px;background:var(--navy);opacity:.2;margin-bottom:6px;}
+.podpis-hint{font-size:7.5pt;color:var(--text3);font-style:italic;}
+
+/* FOOTER */
+.checkbox-box.checked{background:var(--navy);border-color:var(--navy);}
+.checkbox-box.checked::after{content:'✓';display:flex;align-items:center;justify-content:center;font-size:11pt;color:white;font-weight:700;line-height:1;}
+.checkbox-row:hover{background:#f0eee8;border-color:var(--border2);}
+.vady-edit-wrap{display:flex;flex-direction:column;gap:0;}
+.vady-edit-row{border-bottom:1.5px dashed var(--border2);min-height:30px;padding:4px 2px;font-size:9.5pt;color:var(--text);outline:none;line-height:1.6;}
+.vady-edit-row:empty::before{content:attr(data-placeholder);color:var(--text3);font-style:italic;pointer-events:none;}
+.vady-edit-row:focus{border-bottom-color:var(--gold);background:rgba(184,132,42,.03);}
+@media print{
+  .vady-edit-row{border-bottom:1.5px dashed var(--border2)!important;background:none!important;}
+  .checkbox-row:hover{background:var(--cream)!important;}
+}
+.paper-footer{background:var(--navy);padding:14px 52px;display:flex;align-items:center;justify-content:space-between;}
+.footer-left{font-size:7.5pt;color:rgba(255,255,255,.4);line-height:1.6;}
+.footer-left strong{color:rgba(255,255,255,.7);font-weight:600;}
+.footer-right{font-family:var(--mono);font-size:7pt;color:rgba(255,255,255,.25);}
+
+/* EDITABLE FIELDS */
+.editable{outline:none;cursor:text;border-radius:3px;padding:1px 5px;margin:-1px -5px;transition:background .12s,box-shadow .12s;min-height:1em;}
+.editable:hover{background:rgba(184,132,42,.07);}
+.editable:focus{background:rgba(184,132,42,.12);box-shadow:inset 0 -1.5px 0 var(--gold);}
+.editable:empty::before{content:attr(data-placeholder);color:var(--text3);font-weight:400;font-style:italic;pointer-events:none;opacity:.65;}
+.edit-hint{display:flex;align-items:center;gap:6px;font-size:7.5pt;color:var(--text3);font-style:italic;margin:-20px 0 24px;padding:0 2px;}
+.edit-hint::before{content:'✎';font-size:11pt;color:var(--gold);font-style:normal;}
+.section-toggle{display:inline-flex;align-items:center;gap:6px;margin-left:auto;font-size:8pt;font-weight:600;color:var(--text3);background:none;border:1px solid var(--border);border-radius:14px;padding:3px 10px;cursor:pointer;transition:all .12s;font-family:var(--sans);}
+.section-toggle:hover{color:var(--navy);border-color:var(--navy);background:var(--cream);}
+.section-toggle.active{color:var(--gold);border-color:var(--gold);background:var(--gold-light);}
+
+@media print{
+  body{background:white;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .actions-bar{display:none!important;}
+  .page-wrap{box-shadow:none;max-width:100%;margin:0;}
+  /* Zachovat navy pozadí v headeru */
+  .cover-top{background:#141440!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .gold-bar{background:linear-gradient(90deg,#b8842a 0%,#e8c87a 55%,rgba(184,132,42,0) 100%)!important;}
+  .paper-footer{background:#141440!important;}
+  .section-num{background:#141440!important;}
+  .section-num.gold{background:#b8842a!important;}
+  .pos-badge{background:#141440!important;}
+  .meta-item{background:#faf8f4!important;}
+  .zaruka-box{background:rgba(184,132,42,.08)!important;border-color:rgba(184,132,42,.22)!important;}
+  .checkbox-row{background:#faf8f4!important;}
+  .checkbox-box.checked{background:#141440!important;}
+  .party-role{color:#b8842a!important;}
+  .gold-rule::before,.gr-diamond{background:#b8842a!important;}
+  .doc-type-title,.logo-name,.logo-sub,.doc-type-label{color:white!important;}
+  .footer-left,.footer-right{color:rgba(255,255,255,.6)!important;}
+  .logo-mark-wrap{background:linear-gradient(135deg,#b8842a,#e8c87a)!important;}
+}
+
+/* ===== TISKOVĚ ŠETRNÁ VERZE ===== */
+@media print {
+  body { background: white !important; }
+  .actions-bar { display: none !important; }
+  .page-wrap { margin: 0 !important; box-shadow: none !important; border-radius: 0 !important; }
+
+  /* Hlavička — místo plného navy pozadí jen spodní bordel + logo v navy */
+  .cover-top {
+    background: white !important;
+    border-bottom: 3px solid #141440 !important;
+    padding: 20px 52px 18px !important;
+  }
+  .cover-top::before, .cover-top::after { display: none !important; }
+
+  /* Logo — inverze na tmavé */
+  #proto-logo svg, #cp-logo svg { filter: invert(1) !important; }
+
+  /* Nadpis dokumentu — navy text místo white na navy bg */
+  .doc-type-title {
+    color: #141440 !important;
+    font-size: 18pt !important;
+  }
+  .doc-type-label { color: #7a7ea8 !important; }
+  .doc-type-sub { color: #7a7ea8 !important; }
+
+  /* Gold bar zůstane — je tiskově OK */
+  .gold-bar { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+
+  /* Section numbers — gold outline místo plného navy */
+  .section-num {
+    background: white !important;
+    color: #141440 !important;
+    border: 2px solid #b8842a !important;
+  }
+  .section-num.gold {
+    background: white !important;
+    color: #b8842a !important;
+    border: 2px solid #b8842a !important;
+  }
+
+  /* Footer — bílý s navy textem */
+  .paper-footer, .footer {
+    background: white !important;
+    border-top: 1px solid #e5e0d8 !important;
+  }
+  .footer-left, .footer-right, .footer-flodo, .footer-validity {
+    color: #7a7ea8 !important;
+  }
+
+  /* Checkbox — výrazný pro tisk */
+  .checkbox-box {
+    border-color: #141440 !important;
+  }
+  .checkbox-box.checked {
+    background: white !important;
+    border-color: #b8842a !important;
+  }
+  .checkbox-box.checked::after {
+    color: #b8842a !important;
+  }
+
+  /* Zákazník blok — světlejší border */
+  .cust-block, .parties-row {
+    border-color: #d5cfc5 !important;
+  }
+
+  /* Pos badge — outline místo filled */
+  .pos-badge {
+    background: white !important;
+    color: #141440 !important;
+    border: 1px solid #141440 !important;
+  }
+
+  /* Podpisové čáry — výraznější pro tisk */
+  .podpis-line, .sign-line {
+    border-bottom-color: #141440 !important;
+  }
+
+  /* Editovatelná pole — bez stínů a okrajů, placeholder skrytý */
+  .editable {
+    outline: none !important;
+    background: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    cursor: auto !important;
+  }
+  .editable:empty::before { content: '' !important; }
+  .edit-hint, .section-toggle { display: none !important; }
+  .meta-item.is-empty, .section.is-empty { display: none !important; }
+}
+</style>
+</head>
+<body>
+
+<div class="actions-bar">
+  <button class="btn-back" onclick="window.close()">← Zpět</button>
+  <div style="flex:1"></div>
+  <button class="btn-pdf" onclick="exportProtocolPDF()">📄 Uložit PDF</button>
+  <button class="btn-print" onclick="showProtocolPrintTip()">🖨 Tisk</button>
+</div>
+
+<div class="page-wrap">
+  <div class="cover-top">
+    <div class="cover-top-inner">
+      <div class="logo-row">
+        <div id="proto-logo"></div>
+      </div>
+      <div class="cover-doc-info">
+        <div class="doc-type-title">Předávací<br>protokol</div>
+      </div>
+    </div>
+  </div>
+  <div class="gold-bar"></div>
+
+  <div class="body">
+
+    <div class="parties-row">
+      <div>
+        <span class="party-role">Objednatel (zákazník)</span>
+        <div class="party-name editable" id="pp-customer" contenteditable="true" spellcheck="false" data-placeholder="Jméno zákazníka / firma"></div>
+        <div class="party-detail editable" id="pp-detail" contenteditable="true" spellcheck="false" data-placeholder="Adresa, IČO, telefon, e-mail (Enter = nový řádek)"></div>
+      </div>
+      <div class="party-divider"></div>
+      <div>
+        <span class="party-role">Zhotovitel</span>
+        <div class="party-name" id="pp-firma-name">FLODO s.r.o.</div>
+        <div class="party-detail">
+          IČO: <strong>23160608</strong><br>
+          Tovární 448/14, 696 01 Rohatec<br>
+          <span id="pp-firma-kontakt">+420 737 852 271 · <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="c4adaaa2ab84a2a8aba0abeaa7be">[email&#160;protected]</a></span>
+        </div>
+      </div>
+    </div>
+    <div class="edit-hint">Všechna pole můžete přepsat ručně — klikněte do kolonky a upravte text.</div>
+
+    <div class="section">
+      <div class="section-head">
+        <div class="section-num">1</div>
+        <div class="section-title">Předmět díla</div>
+      </div>
+      <div class="meta-grid meta-2" style="margin-bottom:12px">
+        <div class="meta-item" id="pp-dvere-item">
+          <span class="meta-label">Interiérové dveře</span>
+          <div class="meta-val editable" id="pp-dvere-popis" contenteditable="true" spellcheck="false" data-placeholder="Např. 5 ks interiérových dveří"></div>
+          <div class="editable" id="pp-dvere-dekor" contenteditable="true" spellcheck="false" data-placeholder="Dekor / povrch" style="font-size:8.5pt;color:var(--text3);margin-top:4px;line-height:1.5"></div>
+        </div>
+        <div class="meta-item" id="pp-podlahy-item">
+          <span class="meta-label">Podlahy</span>
+          <div class="meta-val editable" id="pp-podlahy-popis" contenteditable="true" spellcheck="false" data-placeholder="Např. 45 m² podlahy"></div>
+          <div class="editable" id="pp-podlahy-dekor" contenteditable="true" spellcheck="false" data-placeholder="Výrobce / kolekce / dekor" style="font-size:8.5pt;color:var(--text3);margin-top:4px;line-height:1.5"></div>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Číslo nabídky / zakázky</span>
+          <div class="meta-val editable" id="pp-offernum" contenteditable="true" spellcheck="false" data-placeholder="CN20260001" style="font-family:var(--mono);font-size:11pt"></div>
+        </div>
+      </div>
+      <div class="meta-grid meta-4">
+        <div class="meta-item" style="grid-column:1/3">
+          <span class="meta-label">Místo realizace</span>
+          <div class="meta-val editable" id="pp-misto" contenteditable="true" spellcheck="false" data-placeholder="Adresa stavby"></div>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Termín od</span>
+          <div class="meta-val editable" id="pp-termin-od" contenteditable="true" spellcheck="false" data-placeholder="dd.mm.yyyy"></div>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Termín do</span>
+          <div class="meta-val editable" id="pp-termin-do" contenteditable="true" spellcheck="false" data-placeholder="dd.mm.yyyy"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="gold-rule"><div class="gr-diamond"></div></div>
+
+    <div class="section">
+      <div class="section-head">
+        <div class="section-num">2</div>
+        <div class="section-title">Prohlášení zhotovitele</div>
+      </div>
+      <p class="prohlaseni-p">Zhotovitel <strong>FLODO s.r.o.</strong> tímto předává objednateli hotové dílo provedené dle smlouvy, sjednaných podmínek a platných norem. Dílo bylo zkontrolováno a je způsobilé k užívání.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-head">
+        <div class="section-num">3</div>
+        <div class="section-title">Prohlášení objednatele</div>
+      </div>
+      <p class="prohlaseni-p">Objednatel dílo přebírá:</p>
+      <div class="checkbox-list">
+        <div class="checkbox-row" onclick="toggleChk(this)" style="cursor:pointer;user-select:none"><div class="checkbox-box" id="chk-bez"></div><span class="checkbox-label">Bez vad a nedodělků — dílo přijato v plném rozsahu</span></div>
+        <div class="checkbox-row" onclick="toggleChk(this)" style="cursor:pointer;user-select:none"><div class="checkbox-box" id="chk-s"></div><span class="checkbox-label">S vadami / nedodělky — seznam uveden níže</span></div>
+      </div>
+      <span class="vady-label">Seznam vad a nedodělků (pokud existují)</span>
+      <div class="vady-edit-wrap">
+        <div class="vady-edit-row" contenteditable="true" spellcheck="false" data-placeholder="Zde popište vadu nebo nedodělky…"></div>
+        <div class="vady-edit-row" contenteditable="true" spellcheck="false" data-placeholder=""></div>
+        <div class="vady-edit-row" contenteditable="true" spellcheck="false" data-placeholder=""></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-head">
+        <div class="section-num">4</div>
+        <div class="section-title">Záruční podmínky</div>
+      </div>
+      <div class="zaruka-box">
+        <div class="zaruka-icon">🛡</div>
+        <div>
+          <span class="zaruka-title">Zákonná záruční doba</span>
+          <p class="zaruka-text">Na provedené dílo je poskytována <strong>záruční doba 24 měsíců</strong> ode dne převzetí díla, není-li smlouvou sjednáno jinak. Záruka se vztahuje na skryté vady a vady projevující se při běžném užívání. Nevztahuje se na mechanické poškození způsobené uživatelem ani na běžné opotřebení.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="gold-rule"><div class="gr-diamond"></div></div>
+
+    <div class="section">
+      <div class="section-head">
+        <div class="section-num">5</div>
+        <div class="section-title">Datum a podpisy</div>
+      </div>
+      <div class="meta-grid meta-2" style="margin-bottom:36px">
+        <div class="meta-item">
+          <span class="meta-label">Místo podpisu</span>
+          <div class="meta-val editable" id="pp-misto2" contenteditable="true" spellcheck="false" data-placeholder="Místo"></div>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Datum předání</span>
+          <div class="meta-val editable" id="pp-datum" contenteditable="true" spellcheck="false" data-placeholder="dd.mm.yyyy"></div>
+        </div>
+      </div>
+      <div class="podpisy-grid">
+        <div>
+          <span class="podpis-role">Za zhotovitele</span>
+          <div class="podpis-name">FLODO s.r.o.</div>
+          <div class="podpis-line"></div>
+          <div class="podpis-hint">podpis a razítko</div>
+        </div>
+        <div>
+          <span class="podpis-role">Za objednatele</span>
+          <div class="podpis-name editable" id="pp-customer2" contenteditable="true" spellcheck="false" data-placeholder="Jméno zákazníka"></div>
+          <div class="podpis-line"></div>
+          <div class="podpis-hint">podpis</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="paper-footer">
+    <div class="footer-left"><strong>FLODO s.r.o.</strong> · Tovární 448/14, 696 01 Rohatec · +420 737 852 271 · <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="dfb6b1b9b09fb9b3b0bbb0f1bca5">[email&#160;protected]</a></div>
+    <div class="footer-right">Předávací protokol</div>
+  </div>
+</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+const LOGO_W=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 275 115"><g fill="#ffffff" transform="translate(-160,-368)"><path transform="matrix(1,0,0,-1,321.8047,461.1213)" d="M0 0C0-1.751-1.419-3.17-3.17-3.17-4.921-3.17-6.34-1.751-6.34 0-6.34 1.751-4.921 3.17-3.17 3.17-1.419 3.17 0 1.751 0 0" fill="#ffffff"/>
+<path transform="matrix(1,0,0,-1,378.873,468.7883)" d="M0 0V15.038H8.852V13.813H1.311V8.271H8.292V7.067H1.311V1.226H9.087V0Z" fill="#ffffff"/>
+<path transform="matrix(1,0,0,-1,399.4502,449.3254)" d="M0 0 1.761-1.998 3.522 0H4.919L2.277-2.923H1.245L-1.396 0Z" fill="#ffffff"/>
+<path transform="matrix(1,0,0,-1,398.334,461.8918)" d="M0 0V6.896H4.123C6.508 6.896 7.925 5.585 7.925 3.458 7.925 1.31 6.508 0 4.123 0ZM5.412-1.139C7.774-.73 9.258 .966 9.258 3.458 9.258 6.315 7.281 8.141 4.252 8.141H-1.311V-6.896H0V-1.247H3.887C5.233-3.13 6.579-5.013 7.925-6.896H9.494C8.134-4.977 6.773-3.058 5.412-1.139" fill="#ffffff"/>
+<path transform="matrix(1,0,0,-1,417.2666,468.7883)" d="M0 0V15.038H8.852V13.813H1.311V8.271H8.292V7.067H1.311V1.226H9.087V0Z" fill="#ffffff"/>
+<path transform="matrix(1,0,0,-1,343.4141,467.54124)" d="M0 0H-3.438V12.545H-.042C3.974 12.545 6.487 10.096 6.487 6.271 6.487 2.449 3.995 0 0 0M0 13.79H-4.748V-1.247H0C4.79-1.247 7.819 1.74 7.819 6.271 7.819 10.805 4.79 13.79 0 13.79" fill="#ffffff"/>
+<path transform="matrix(1,0,0,-1,363.7041,468.7883)" d="M0 0-6.036 15.038H-4.64L.624 1.806 2.878 7.52 5.887 15.038H7.261L1.246 0Z" fill="#ffffff"/>
+<path transform="matrix(1,0,0,-1,294.0063,463.2668)" d="M0 0-5.692 9.517H-4.189L.667 1.396 5.5 9.517H6.981L1.289 .042V-5.521H0Z" fill="#ffffff"/>
+<path transform="matrix(1,0,0,-1,278.9922,468.78733)" d="M0 0V7.046H-8.807V0H-10.117V15.037H-8.807V8.292H0V15.037H1.311V0Z" fill="#ffffff"/>
+<path transform="matrix(1,0,0,-1,251.6899,463.80393)" d="M0 0 3.394 8.271 6.809 0ZM4.017 10.053H2.771L-3.459-4.984H-2.063L-.516-1.203H7.303L8.871-4.984H10.246Z" fill="#ffffff"/>
+<path transform="matrix(1,0,0,-1,233.4507,468.7883)" d="M0 0V15.038H1.311V1.247H8.937V0Z" fill="#ffffff"/>
+<path transform="matrix(1,0,0,-1,216.9756,467.54124)" d="M0 0H-3.438V12.545H-.043C3.974 12.545 6.487 10.096 6.487 6.271 6.487 2.449 3.995 0 0 0M0 13.79H-4.747V-1.247H0C4.79-1.247 7.819 1.74 7.819 6.271 7.819 10.805 4.79 13.79 0 13.79" fill="#ffffff"/>
+<path transform="matrix(1,0,0,-1,195.604,467.7561)" d="M0 0C-3.802 0-6.423 2.642-6.423 6.487-6.423 10.354-3.802 12.974 0 12.974 3.824 12.974 6.444 10.354 6.444 6.487 6.444 2.642 3.824 0 0 0M0 14.284C-4.575 14.284-7.755 11.084-7.755 6.487-7.755 1.891-4.575-1.311 0-1.311 4.597-1.311 7.755 1.891 7.755 6.487 7.755 11.084 4.597 14.284 0 14.284" fill="#ffffff"/>
+<path transform="matrix(1,0,0,-1,173.7817,462.42893)" d="M0 0H-3.438V7.433H0C2.813 7.433 4.252 6.165 4.252 3.716 4.252 1.268 2.813 0 0 0M.021 8.679H-4.747V-6.358H-3.438V-1.203H.021C3.501-1.203 5.563 .623 5.563 3.737 5.563 6.853 3.501 8.679 .021 8.679" fill="#ffffff"/>
+<path transform="matrix(1,0,0,-1,427.2051,376.3528)" d="M0 0C0 2.214-1.796 4.009-4.01 4.009H-104.211C-106.425 4.009-108.221 2.214-108.221 0-108.221-2.215-106.425-4.01-104.211-4.01H-4.01C-1.796-4.01 0-2.215 0 0" fill="#ffffff"/>
+<path transform="matrix(1,0,0,-1,306.1406,434.428)" d="M0 0C0 2.214-1.795 4.01-4.01 4.01H-132.954C-135.168 4.01-136.963 2.214-136.963 0-136.963-2.215-135.168-4.01-132.954-4.01H-4.01C-1.795-4.01 0-2.215 0 0" fill="#ffffff"/>
+<path transform="matrix(1,0,0,-1,412.9678,417.24394)" d="M0 0C-.135-.733-.337-1.454-.609-2.146-.873-2.817-1.203-3.461-1.597-4.064-1.983-4.656-2.431-5.209-2.931-5.709-3.429-6.208-3.98-6.654-4.571-7.04-5.171-7.43-5.811-7.758-6.476-8.021-7.16-8.291-7.872-8.491-8.597-8.625-9.353-8.763-10.121-8.83-10.89-8.83-11.658-8.83-12.426-8.763-13.181-8.625-13.903-8.491-14.613-8.291-15.296-8.02-15.958-7.757-16.595-7.428-17.19-7.037-17.777-6.651-18.325-6.204-18.82-5.704-19.315-5.204-19.758-4.65-20.14-4.058-20.529-3.454-20.854-2.81-21.115-2.141-21.384-1.448-21.582-.728-21.715 .003-21.854 .772-21.919 1.553-21.919 2.334-21.919 3.115-21.854 3.896-21.715 4.665-21.582 5.396-21.384 6.116-21.115 6.809-20.854 7.478-20.529 8.123-20.14 8.726-19.758 9.318-19.315 9.872-18.82 10.373-18.325 10.872-17.777 11.319-17.19 11.705-16.595 12.096-15.958 12.425-15.296 12.688-14.613 12.958-13.903 13.159-13.181 13.292-12.426 13.432-11.658 13.498-10.89 13.498-10.121 13.498-9.353 13.432-8.597 13.292-7.872 13.159-7.16 12.959-6.476 12.689-5.811 12.427-5.171 12.098-4.571 11.708-3.98 11.322-3.429 10.876-2.931 10.377-2.431 9.877-1.983 9.325-1.597 8.732-1.203 8.129-.873 7.485-.609 6.815-.337 6.122-.135 5.401 0 4.668 .141 3.899 .208 3.117 .208 2.334 .208 1.552 .141 .769 0 0M-10.89 26.87C-26.283 26.87-36.904 16.719-36.904 2.334-36.904-12.051-26.283-22.202-10.89-22.202 4.571-22.202 15.192-12.051 15.192 2.334 15.192 16.719 4.571 26.87-10.89 26.87" fill="#ffffff"/>
+<path transform="matrix(1,0,0,-1,350.7236,417.19554)" d="M0 0C-.127-.712-.319-1.413-.586-2.085-.842-2.733-1.167-3.354-1.558-3.932-1.941-4.501-2.39-5.027-2.891-5.496-3.396-5.969-3.954-6.383-4.549-6.735-5.161-7.098-5.812-7.394-6.484-7.627-7.19-7.871-7.919-8.047-8.656-8.162-9.442-8.285-10.238-8.341-11.034-8.341H-17.09V12.912H-11.034C-10.24 12.912-9.445 12.857-8.659 12.737-7.923 12.623-7.195 12.451-6.49 12.209-5.817 11.979-5.167 11.686-4.554 11.327-3.958 10.978-3.398 10.565-2.894 10.095-2.391 9.627-1.942 9.102-1.558 8.533-1.167 7.955-.842 7.333-.585 6.683-.318 6.008-.126 5.304 .001 4.589 .136 3.829 .196 3.058 .196 2.286 .196 1.52 .135 .754 0 0M-10.563 25.812H-31.739V-21.242H-10.563C5.031-21.242 15.182-11.966 15.182 2.286 15.182 16.536 5.031 25.812-10.563 25.812" fill="#ffffff"/>
+<path transform="matrix(1,0,0,-1,291.7632,398.2048)" d="M0 0C-.134-.733-.336-1.454-.609-2.146-.873-2.817-1.203-3.461-1.596-4.064-1.982-4.656-2.43-5.209-2.93-5.709-3.428-6.208-3.98-6.654-4.571-7.04-5.17-7.43-5.809-7.759-6.475-8.021-7.159-8.291-7.871-8.491-8.595-8.625-9.351-8.764-10.12-8.83-10.889-8.83-11.657-8.83-12.425-8.764-13.18-8.624-13.902-8.491-14.613-8.291-15.295-8.02-15.958-7.757-16.594-7.428-17.19-7.037-17.777-6.65-18.325-6.204-18.819-5.704-19.315-5.204-19.758-4.65-20.14-4.058-20.529-3.454-20.854-2.81-21.114-2.141-21.384-1.448-21.582-.728-21.714 .003-21.853 .772-21.918 1.553-21.918 2.334-21.918 3.115-21.853 3.896-21.714 4.664-21.582 5.396-21.384 6.116-21.114 6.809-20.854 7.478-20.529 8.122-20.14 8.726-19.758 9.318-19.315 9.871-18.819 10.372-18.325 10.872-17.777 11.318-17.19 11.705-16.594 12.096-15.958 12.425-15.295 12.688-14.613 12.958-13.902 13.159-13.18 13.292-12.425 13.432-11.657 13.498-10.889 13.498-10.12 13.498-9.351 13.431-8.595 13.292-7.871 13.159-7.159 12.959-6.475 12.689-5.809 12.426-5.17 12.098-4.571 11.707-3.98 11.322-3.428 10.875-2.93 10.377-2.43 9.877-1.982 9.324-1.596 8.732-1.203 8.129-.873 7.484-.609 6.814-.336 6.122-.134 5.4 0 4.668 .141 3.898 .208 3.116 .208 2.334 .208 1.551 .141 .769 0 0M-10.889 26.87C-26.283 26.87-36.903 16.719-36.903 2.334-36.903-12.052-26.283-22.202-10.889-22.202 4.573-22.202 15.193-12.052 15.193 2.334 15.193 16.719 4.573 26.87-10.889 26.87" fill="#ffffff"/>
+<path transform="matrix(1,0,0,-1,246.4658,406.03294)" d="M0 0V-13.365H-34.149V33.689H-19.333V0H0V-13.365" fill="#ffffff"/>
+<path transform="matrix(1,0,0,-1,168.5547,419.39823)" d="M0 0V47.055H31.733V34.41H14.797V25.145H30.053V13.104H14.797V0Z" fill="#ffffff"/></g></svg>`
+
+// Sync: zákazník (top -> bottom) a místo (top -> bottom) jen do první ruční editace bottom pole
+const _ppCustEl  = document.getElementById('pp-customer');
+const _ppCust2El = document.getElementById('pp-customer2');
+const _ppMistoEl = document.getElementById('pp-misto');
+const _ppMisto2El= document.getElementById('pp-misto2');
+let _ppCust2Touched = false, _ppMisto2Touched = false;
+_ppCust2El.addEventListener('input', () => { _ppCust2Touched = true; });
+_ppMisto2El.addEventListener('input', () => { _ppMisto2Touched = true; });
+_ppCustEl.addEventListener('input', () => {
+  if (!_ppCust2Touched) _ppCust2El.textContent = _ppCustEl.textContent;
+});
+_ppMistoEl.addEventListener('input', () => {
+  if (!_ppMisto2Touched) _ppMisto2El.textContent = _ppMistoEl.textContent;
+});
+
+// Předvyplnit dnešní datum — uživatel ho může přepsat
+document.getElementById('pp-datum').textContent = new Date().toLocaleDateString('cs-CZ');
+
+function fillData(d) {
+  const get = id => document.getElementById(id);
+  const clean = (v) => (v == null || v === '—') ? '' : String(v);
+  const set = (id, val) => { const el = get(id); const v = clean(val); if(el && v) el.textContent = v; };
+
+  const cust = clean(d.customer);
+  if (cust) {
+    _ppCustEl.textContent = cust;
+    if (!_ppCust2Touched) _ppCust2El.textContent = cust;
+  }
+
+  const cd = d.custDetail || {};
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const details = [cd.addr && esc(cd.addr).replace(/\n/g,'<br>'), cd.ico ? 'IČO: '+esc(cd.ico) : null, esc(cd.tel), esc(cd.email)].filter(Boolean);
+  if (details.length && get('pp-detail')) get('pp-detail').innerHTML = details.join('<br>');
+
+  if (d.firm) {
+    if (d.firm.name) set('pp-firma-name', d.firm.name);
+    const k = [d.firm.tel, d.firm.email].filter(Boolean).join(' · ');
+    if (k) set('pp-firma-kontakt', k);
+  }
+
+  // Číslo nabídky — pokud jsou oboje, spoj je; pokud jen jedno, zobraz samostatně
+  const parts = [];
+  if (d.offernum && d.hasDoors) parts.push(d.offernum);
+  if (d.floorOffernum && d.hasFloors) parts.push(d.floorOffernum);
+  const offernum = parts.length ? parts.join(' · ') : (d.offernum || d.floorOffernum || '');
+  set('pp-offernum', offernum);
+
+  // DVEŘE — počet + dekor první pozice (pole zůstává editovatelné, jen se schová pokud nejsou data)
+  const dveRows = (d.rows || []).filter(r => r.series || r.vlastni);
+  const dvereItem = get('pp-dvere-item');
+  if (dveRows.length) {
+    const dks = dveRows.reduce((s,r) => s + (parseInt(r.qty)||1), 0);
+    set('pp-dvere-popis', dks + ' ks interiérových dveří');
+    const prvni = dveRows[0];
+    const dekor = [prvni.surface, prvni.dekor].filter(Boolean).join(' ');
+    set('pp-dvere-dekor', dekor);
+    if (dvereItem) dvereItem.classList.remove('is-empty');
+  }
+
+  // PODLAHY — celková plocha + materiály
+  const flRows = (d.floorRows || []).filter(r => r && (r.plocha || r.vyrobce || r.kolekce));
+  const podlahyItem = get('pp-podlahy-item');
+  if (flRows.length) {
+    let totalPlocha = 0;
+    const materialy = [];
+    const seen = new Set();
+    for (const r of flRows) {
+      totalPlocha += (parseFloat(r.plocha) || 0);
+      const mat = [r.vyrobce, r.kolekce, r.dekor].filter(Boolean).join(' · ');
+      if (mat && !seen.has(mat)) { seen.add(mat); materialy.push(mat); }
+    }
+    const plochaTxt = totalPlocha > 0 ? totalPlocha.toFixed(2).replace('.', ',') + ' m² podlahy' : flRows.length + ' pozic podlah';
+    set('pp-podlahy-popis', plochaTxt);
+    set('pp-podlahy-dekor', materialy.slice(0, 3).join(' · ') + (materialy.length > 3 ? ' …' : ''));
+    if (podlahyItem) podlahyItem.classList.remove('is-empty');
+  }
+
+  const misto = clean(d._misto);
+  if (misto) {
+    _ppMistoEl.textContent = misto;
+    if (!_ppMisto2Touched) _ppMisto2El.textContent = misto;
+  }
+  set('pp-termin-od', d._terminOd);
+  set('pp-termin-do', d._terminDo);
+}
+
+// Při tisku skryj prázdná pole "Předmět díla" (dveře / podlahy), aby se v tisku nezobrazila prázdná
+window.addEventListener('beforeprint', () => {
+  ['pp-dvere-item', 'pp-podlahy-item'].forEach(id => {
+    const wrap = document.getElementById(id);
+    if (!wrap) return;
+    const popis = wrap.querySelector('.meta-val');
+    const dekor = wrap.querySelector('[id$="-dekor"]');
+    const empty = !((popis && popis.textContent.trim()) || (dekor && dekor.textContent.trim()));
+    wrap.classList.toggle('is-empty', empty);
+  });
+});
+
+// Vykresli logo
+document.getElementById('proto-logo').innerHTML = LOGO_W.replace('<svg', '<svg height="68" style="width:auto"');
+
+function toggleChk(row) {
+  // Radio-style - vždy jen jeden zaškrtnutý
+  document.querySelectorAll('.checkbox-box').forEach(b => b.classList.remove('checked'));
+  row.querySelector('.checkbox-box').classList.add('checked');
+}
+
+window.addEventListener('message', e => {
+  if (e.source && e.source !== window.opener && e.source !== window) return;
+  if (e.data && e.data.type === 'protokol-data') fillData(e.data.payload);
+});
+if (window.electronAPI?.getOfferData) {
+  window.electronAPI.getOfferData().then(d => { if(d) fillData(d); });
+}
+</script>
+<!-- Tisk tip dialog -->
+<div id="proto-print-tip" style="display:none;position:fixed;inset:0;background:rgba(20,20,64,.6);z-index:9999;align-items:center;justify-content:center;backdrop-filter:blur(4px);">
+  <div style="background:white;border-radius:12px;padding:32px 36px;max-width:420px;box-shadow:0 24px 80px rgba(0,0,0,.25);font-family:'Plus Jakarta Sans',sans-serif;">
+    <div style="font-size:26px;margin-bottom:14px">🖨️</div>
+    <h3 style="font-size:15px;font-weight:800;color:#141440;margin-bottom:8px">Před tiskem</h3>
+    <p style="font-size:12px;color:#3a3d6a;line-height:1.65;margin-bottom:14px">Pro čistý výsledek bez záhlaví prohlížeče zvol v tiskovém dialogu:</p>
+    <div style="background:#faf8f4;border:1px solid #e5e0d8;border-radius:8px;padding:13px 16px;margin-bottom:20px;font-size:11px;color:#141440;line-height:1.9;">
+      <strong>Chrome / Edge:</strong> Více nastavení → zrušit <em>Záhlaví a zápatí</em><br>
+      <strong>Firefox:</strong> Možnosti stránky → vše na <em>—prázdné—</em><br>
+      <strong>Safari:</strong> Automaticky čisté ✓
+    </div>
+    <div style="display:flex;gap:10px;justify-content:flex-end">
+      <button onclick="document.getElementById('proto-print-tip').style.display='none'"
+        style="font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;font-weight:600;padding:8px 18px;border-radius:20px;border:1.5px solid #e5e0d8;background:white;cursor:pointer;color:#3a3d6a">Zrušit</button>
+      <button onclick="document.getElementById('proto-print-tip').style.display='none';window.print()"
+        style="font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;font-weight:700;padding:8px 22px;border-radius:20px;border:none;background:#b8842a;color:white;cursor:pointer;">Tisknout</button>
+    </div>
+  </div>
+</div>
+
+<!-- PDF tip dialog (pro prohlížeč) -->
+<div id="proto-pdf-tip" style="display:none;position:fixed;inset:0;background:rgba(20,20,64,.6);z-index:9999;align-items:center;justify-content:center;backdrop-filter:blur(4px);">
+  <div style="background:white;border-radius:12px;padding:32px 36px;max-width:440px;box-shadow:0 24px 80px rgba(0,0,0,.25);font-family:'Plus Jakarta Sans',sans-serif;">
+    <div style="font-size:26px;margin-bottom:14px">📄</div>
+    <h3 style="font-size:15px;font-weight:800;color:#141440;margin-bottom:8px">Uložit jako PDF</h3>
+    <p style="font-size:12px;color:#3a3d6a;line-height:1.65;margin-bottom:14px">V tiskovém dialogu zvol <strong>Uložit jako PDF</strong> a nastav:</p>
+    <div style="background:#faf8f4;border:1px solid #e5e0d8;border-radius:8px;padding:13px 16px;margin-bottom:20px;font-size:11px;color:#141440;line-height:2;">
+      <strong>Cílová tiskárna:</strong> Uložit jako PDF<br>
+      <strong>Formát:</strong> A4<br>
+      <strong>Okraje:</strong> Žádné (nebo minimální)<br>
+      <strong>Chrome / Edge:</strong> Více nastavení → zrušit <em>Záhlaví a zápatí</em>
+    </div>
+    <div style="display:flex;gap:10px;justify-content:flex-end">
+      <button onclick="document.getElementById('proto-pdf-tip').style.display='none'"
+        style="font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;font-weight:600;padding:8px 18px;border-radius:20px;border:1.5px solid #e5e0d8;background:white;cursor:pointer;color:#3a3d6a">Zrušit</button>
+      <button onclick="document.getElementById('proto-pdf-tip').style.display='none';window.print()"
+        style="font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;font-weight:700;padding:8px 22px;border-radius:20px;border:none;background:#141440;color:white;cursor:pointer;">Otevřít dialog tisku</button>
+    </div>
+  </div>
+</div>
+
+<script>
+function showProtocolPrintTip() {
+  if (window.electronAPI?.printPreviewPdf) {
+    const cust = document.getElementById('pp-customer')?.textContent || 'protokol';
+    const name = 'Predavaci_protokol_' + cust.replace(/[^a-zA-Z0-9]/g, '_') + '.pdf';
+    window.electronAPI.printPreviewPdf(name);
+    return;
+  }
+  document.getElementById('proto-print-tip').style.display = 'flex';
+}
+function exportProtocolPDF() {
+  const cust = document.getElementById('pp-customer')?.textContent || 'protokol';
+  const name = 'Predavaci_protokol_' + cust.replace(/[^a-zA-Z0-9]/g, '_') + '.pdf';
+  if (window.electronAPI?.exportPdf) {
+    window.electronAPI.exportPdf(name);
+    return;
+  }
+  document.getElementById('proto-pdf-tip').style.display = 'flex';
+}
+
+// Zkratky: Esc / Alt+← pro návrat
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape' || (e.altKey && e.key === 'ArrowLeft')) {
+    e.preventDefault();
+    window.close();
+  }
+});
+</script>
+</body>
+</html>

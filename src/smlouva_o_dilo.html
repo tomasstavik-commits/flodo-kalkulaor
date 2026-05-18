@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>*{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;}</style>
+<title>FLODO — Smlouva o dílo</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --navy:#141440;--navy2:#1a1a52;--gold:#b8842a;--gold2:#d4a84b;--gold3:#e8c87a;
+  --gold-light:rgba(184,132,42,.08);--gold-border:rgba(184,132,42,.22);
+  --cream:#faf8f4;--warm:#f4f1eb;--border:#e5e0d8;--border2:#d5cfc5;
+  --text:#141440;--text2:#3a3d6a;--text3:#7a7ea8;
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'Plus Jakarta Sans',system-ui,sans-serif;
+  --mono:'JetBrains Mono',monospace;
+}
+body{font-family:var(--sans);font-size:9.5pt;color:var(--text);background:#e8e4dc;line-height:1.6;}
+
+.actions-bar{max-width:794px;margin:18px auto 12px;display:flex;align-items:center;gap:10px;padding:0 4px;flex-wrap:wrap;}
+.btn-back,.btn-pdf,.btn-print{font-family:var(--sans);font-size:11px;font-weight:600;padding:7px 16px;border-radius:20px;cursor:pointer;transition:all .15s;}
+.btn-back{border:1.5px solid rgba(20,20,64,.2);background:white;color:var(--navy);box-shadow:0 2px 8px rgba(20,20,64,.08);}
+.btn-back:hover{background:var(--navy);color:white;border-color:var(--navy);}
+.btn-pdf{font-weight:700;border:none;background:var(--navy);color:white;padding:7px 18px;box-shadow:0 2px 8px rgba(20,20,64,.3);}
+.btn-pdf:hover{background:var(--navy2);}
+.btn-print{font-weight:700;border:none;background:linear-gradient(135deg,var(--gold),var(--gold2));color:white;padding:7px 18px;box-shadow:0 4px 14px rgba(184,132,42,.3);}
+.btn-print:hover{box-shadow:0 6px 20px rgba(184,132,42,.45);transform:translateY(-1px);}
+
+/* Nastavení — volba typu klienta a platebních podmínek */
+.config-bar{max-width:794px;margin:0 auto 14px;background:white;border-radius:10px;padding:14px 20px;box-shadow:0 4px 18px rgba(20,20,64,.08);display:flex;gap:18px;align-items:center;flex-wrap:wrap;}
+.config-label{font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--text3);}
+.config-chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:16px;border:1.5px solid var(--border);background:var(--cream);font-size:11px;font-weight:600;color:var(--text2);cursor:pointer;transition:all .15s;}
+.config-chip:hover{border-color:var(--gold-border);}
+.config-chip.active{background:var(--navy);color:white;border-color:var(--navy);}
+.config-chip.active.gold{background:var(--gold);border-color:var(--gold);}
+.config-select{font-family:var(--sans);font-size:11px;font-weight:600;padding:6px 12px;border-radius:8px;border:1.5px solid var(--border);background:var(--cream);color:var(--navy);cursor:pointer;outline:none;}
+
+.page-wrap{max-width:794px;margin:0 auto 48px;background:white;box-shadow:0 12px 60px rgba(20,20,64,.16),0 2px 8px rgba(20,20,64,.08);border-radius:2px;overflow:hidden;}
+
+/* HEADER */
+.cover-top{background:var(--navy);padding:24px 52px 26px;position:relative;overflow:hidden;}
+.cover-top::after{content:'';position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;border:1px solid rgba(255,255,255,.05);pointer-events:none;}
+.cover-top::before{content:'';position:absolute;right:-20px;top:-20px;width:160px;height:160px;border-radius:50%;border:1px solid rgba(184,132,42,.12);pointer-events:none;}
+.cover-top-inner{display:flex;align-items:flex-start;justify-content:space-between;position:relative;z-index:2;}
+.logo-row{display:flex;align-items:center;gap:14px;}#smlouva-logo svg{height:38px;width:auto;}
+.cover-doc-info{text-align:right;}
+.doc-type-label{font-size:7pt;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.35);display:block;margin-bottom:6px;}
+.doc-type-title{font-family:var(--sans);font-size:22pt;font-weight:800;color:white;line-height:1.1;letter-spacing:-.02em;}
+.doc-type-sub{font-size:8.5pt;color:rgba(255,255,255,.45);margin-top:4px;font-weight:300;}
+.doc-type-sub strong{color:rgba(255,255,255,.75);font-weight:600;}
+.gold-bar{height:3px;background:linear-gradient(90deg,var(--gold) 0%,var(--gold3) 55%,rgba(184,132,42,0) 100%);}
+
+/* BODY */
+.body{padding:32px 52px 40px;}
+
+/* PREAMBLE */
+.preamble{font-size:9pt;color:var(--text2);line-height:1.75;margin-bottom:20px;text-align:justify;padding:14px 18px;background:var(--cream);border-left:3px solid var(--gold);border-radius:0 4px 4px 0;}
+.preamble strong{color:var(--navy);font-weight:700;}
+
+/* PARTIES */
+.parties-row{display:grid;grid-template-columns:1fr 1px 1fr;gap:0 28px;margin-bottom:26px;padding:18px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+.party-divider{background:var(--border);}
+.party-role{font-size:7pt;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:8px;}
+.party-name{font-family:var(--sans);font-size:13pt;font-weight:800;color:var(--navy);margin-bottom:8px;line-height:1.22;letter-spacing:-.015em;}
+.party-detail{font-size:8.5pt;color:var(--text2);line-height:1.72;font-weight:400;}
+.party-detail strong{font-weight:600;color:var(--navy);}
+.party-role-sub{font-size:8pt;color:var(--text3);margin-bottom:8px;font-style:italic;}
+
+/* SECTION */
+.section{margin-bottom:22px;page-break-inside:avoid;}
+.section-head{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+.section-num{width:22px;height:22px;border-radius:50%;background:var(--navy);color:white;font-size:8.5pt;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.section-title{font-family:var(--sans);font-size:11pt;font-weight:700;color:var(--navy);line-height:1.2;letter-spacing:-.01em;}
+.section-body{padding-left:32px;}
+.section-body p{margin-bottom:7px;text-align:justify;}
+.section-body ol,.section-body ul{margin:4px 0 8px 18px;}
+.section-body li{margin-bottom:4px;text-align:justify;}
+.section-body strong{color:var(--navy);font-weight:700;}
+.art{font-weight:700;color:var(--navy);}
+.small{font-size:8pt;color:var(--text3);}
+
+/* META GRID */
+.meta-grid{display:grid;border:1px solid var(--border);border-radius:4px;overflow:hidden;background:var(--border);gap:1px;margin:6px 0 12px;}
+.meta-3{grid-template-columns:1fr 1fr 1fr;}
+.meta-2{grid-template-columns:1fr 1fr;}
+.meta-item{background:var(--cream);padding:10px 14px;}
+.meta-label{font-size:6.5pt;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--text3);display:block;margin-bottom:4px;}
+.meta-val{font-family:var(--sans);font-size:10.5pt;font-weight:700;color:var(--navy);letter-spacing:-.005em;}
+.meta-val.gold{color:var(--gold);}
+
+/* PRICE BOX */
+.price-box{background:linear-gradient(135deg,rgba(184,132,42,.07),rgba(184,132,42,.02));border:1px solid var(--gold-border);border-radius:8px;padding:14px 18px;margin:10px 0 14px;}
+.price-row{display:flex;justify-content:space-between;align-items:baseline;padding:4px 0;font-size:9.5pt;}
+.price-row.total{border-top:1.5px solid var(--gold-border);margin-top:8px;padding-top:10px;font-size:11pt;font-weight:700;color:var(--navy);}
+.price-row.total .pr-val{color:var(--gold);font-size:14pt;font-weight:800;}
+.pr-label{color:var(--text2);}
+.pr-val{font-family:var(--mono);font-weight:600;color:var(--navy);}
+
+/* PAYMENT SCHEDULE */
+.pay-schedule{margin:8px 0 12px;}
+.pay-row{display:grid;grid-template-columns:32px 1fr auto;gap:10px;padding:9px 12px;background:var(--cream);border:1px solid var(--border);border-radius:5px;margin-bottom:5px;align-items:center;font-size:9pt;}
+.pay-num{width:24px;height:24px;border-radius:50%;background:var(--gold);color:white;font-size:8.5pt;font-weight:700;display:flex;align-items:center;justify-content:center;}
+.pay-desc{color:var(--text);line-height:1.4;}
+.pay-desc strong{color:var(--navy);}
+.pay-amt{font-family:var(--mono);font-weight:700;color:var(--navy);font-size:10pt;}
+
+/* WARRANTY BOX */
+.warranty-box{background:var(--gold-light);border:1px solid var(--gold-border);border-radius:6px;padding:12px 16px;display:flex;gap:12px;align-items:flex-start;margin:8px 0;}
+.warranty-icon{font-size:18px;flex-shrink:0;margin-top:1px;}
+.warranty-text{font-size:8.5pt;color:var(--text2);line-height:1.68;}
+.warranty-text strong{color:var(--navy);font-weight:700;}
+
+/* CONSUMER NOTICE (shown when spotřebitel) */
+.consumer-notice{background:rgba(96,165,250,.06);border:1px solid rgba(96,165,250,.25);border-radius:6px;padding:12px 16px;margin:8px 0;font-size:8.5pt;color:var(--text2);line-height:1.68;}
+.consumer-notice strong{color:#2563eb;font-weight:700;}
+.consumer-notice.hidden{display:none;}
+
+/* SIGNATURES */
+.sign-block{margin-top:28px;page-break-inside:avoid;}
+.sign-place{display:flex;justify-content:space-between;align-items:center;font-size:9pt;color:var(--text2);margin-bottom:20px;padding-bottom:10px;border-bottom:1px solid var(--border);}
+.sign-place strong{color:var(--navy);font-weight:700;}
+.signatures-grid{display:grid;grid-template-columns:1fr 1fr;gap:42px;margin-top:12px;}
+.sig-role{font-size:7pt;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:4px;}
+.sig-name{font-family:var(--sans);font-size:10.5pt;font-weight:700;color:var(--navy);margin-bottom:4px;line-height:1.3;letter-spacing:-.005em;}
+.sig-detail{font-size:8pt;color:var(--text3);margin-bottom:34px;line-height:1.5;}
+.sig-line{height:1.5px;background:var(--navy);opacity:.2;margin-bottom:5px;}
+.sig-hint{font-size:7.5pt;color:var(--text3);font-style:italic;}
+
+/* FOOTER */
+.paper-footer{background:var(--navy);padding:12px 52px;display:flex;align-items:center;justify-content:space-between;}
+.footer-left{font-size:7.5pt;color:rgba(255,255,255,.4);line-height:1.5;}
+.footer-left strong{color:rgba(255,255,255,.75);font-weight:600;}
+.footer-right{font-family:var(--mono);font-size:7pt;color:rgba(255,255,255,.25);}
+
+/* EDITABLE FIELDS */
+[contenteditable]{outline:none;}
+[contenteditable]:hover{background:rgba(184,132,42,.05);border-radius:3px;}
+[contenteditable]:focus{background:rgba(184,132,42,.08);border-radius:3px;box-shadow:0 0 0 2px rgba(184,132,42,.2);}
+.editable-note{font-size:7.5pt;color:var(--text3);font-style:italic;margin-top:4px;}
+
+/* PAGE BREAKS */
+.page-break{page-break-after:always;}
+
+@media print{
+  body{background:white!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .actions-bar,.config-bar{display:none!important;}
+  .page-wrap{box-shadow:none!important;max-width:100%;margin:0!important;border-radius:0!important;}
+  .cover-top{background:white!important;border-bottom:3px solid #141440!important;padding:18px 52px 14px!important;}
+  .cover-top::before,.cover-top::after{display:none!important;}
+  #smlouva-logo svg{filter:invert(1)!important;}
+  .doc-type-title,.doc-type-label,.doc-type-sub{color:#141440!important;}
+  .doc-type-label,.doc-type-sub{color:#7a7ea8!important;}
+  .doc-type-sub strong{color:#141440!important;}
+  .gold-bar{background:linear-gradient(90deg,#b8842a 0%,#e8c87a 55%,rgba(184,132,42,0) 100%)!important;}
+  .section-num{background:white!important;color:#141440!important;border:2px solid #b8842a!important;}
+  .paper-footer{background:white!important;border-top:1px solid #e5e0d8!important;}
+  .footer-left,.footer-right{color:#7a7ea8!important;}
+  .footer-left strong{color:#141440!important;}
+  .party-role,.sig-role{color:#b8842a!important;}
+  .preamble{background:#faf8f4!important;border-left-color:#b8842a!important;}
+  .meta-item,.pay-row{background:#faf8f4!important;}
+  .warranty-box,.price-box{background:rgba(184,132,42,.06)!important;border-color:rgba(184,132,42,.22)!important;}
+  .consumer-notice{background:rgba(96,165,250,.05)!important;border-color:rgba(96,165,250,.25)!important;}
+  .section{page-break-inside:avoid;}
+  .sign-block{page-break-inside:avoid;}
+  [contenteditable]:hover,[contenteditable]:focus{background:none!important;box-shadow:none!important;}
+}
+</style>
+</head>
+<body>
+
+<div class="actions-bar">
+  <button class="btn-back" onclick="window.close()">← Zpět</button>
+  <div style="flex:1"></div>
+  <button class="btn-pdf" onclick="exportSmlouvaPDF()">📄 Uložit PDF</button>
+  <button class="btn-print" onclick="showSmlouvaPrintTip()">🖨 Tisk</button>
+</div>
+
+<!-- Konfigurace — typ klienta, platební schéma -->
+<div class="config-bar no-print">
+  <div>
+    <div class="config-label" style="margin-bottom:6px">Typ objednatele</div>
+    <div id="cfg-typ" style="display:flex;gap:6px;flex-wrap:wrap">
+      <button class="config-chip active gold" data-typ="spotrebitel">Spotřebitel</button>
+      <button class="config-chip" data-typ="osvc">OSVČ / podnikatel</button>
+      <button class="config-chip" data-typ="firma">Firma (s.r.o., a.s.)</button>
+      <button class="config-chip" data-typ="developer">Developer</button>
+    </div>
+  </div>
+  <div style="flex:1"></div>
+  <div>
+    <div class="config-label" style="margin-bottom:6px">Platební schéma</div>
+    <select class="config-select" id="cfg-payment" onchange="applyPayment(this.value)">
+      <option value="50-50">Záloha 50 % + doplatek 50 % po předání</option>
+      <option value="30-40-30">30 % záloha · 40 % rozpracováno · 30 % po předání</option>
+      <option value="full-on-handover">Celá částka po předání (14 dní)</option>
+      <option value="100-prepay">Celá částka předem</option>
+    </select>
+  </div>
+</div>
+
+<div class="page-wrap">
+  <div class="cover-top">
+    <div class="cover-top-inner">
+      <div class="logo-row">
+        <div id="smlouva-logo"></div>
+      </div>
+      <div class="cover-doc-info">
+        <span class="doc-type-label">Smlouva</span>
+        <div class="doc-type-title">Smlouva o dílo</div>
+        <div class="doc-type-sub">
+          Č. smlouvy: <strong id="sod-cislo">—</strong><br>
+          Vztahuje se k nabídce č. <strong id="sod-nabidka">—</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="gold-bar"></div>
+
+  <div class="body">
+
+    <!-- PREAMBLE -->
+    <div class="preamble">
+      Tato smlouva o dílo (dále jen <strong>„Smlouva"</strong>) se uzavírá podle § 2586 a násl. zákona č. 89/2012 Sb., občanský zákoník, v platném znění, mezi níže uvedenými smluvními stranami. Předmětem Smlouvy je dodávka a provedení stavebně-montážních prací — <strong id="sod-predmet-kratce">interiérových dveří a/nebo podlahových krytin vč. souvisejících materiálů a prací</strong>.
+    </div>
+
+    <!-- PARTIES -->
+    <div class="parties-row">
+      <div>
+        <span class="party-role">Objednatel</span>
+        <div class="party-name" id="sod-customer">—</div>
+        <div class="party-role-sub" id="sod-customer-type">(spotřebitel ve smyslu § 419 OZ)</div>
+        <div class="party-detail" id="sod-customer-detail">—</div>
+      </div>
+      <div class="party-divider"></div>
+      <div>
+        <span class="party-role">Zhotovitel</span>
+        <div class="party-name" id="sod-firma-name">FLODO s.r.o.</div>
+        <div class="party-role-sub">podnikatel ve smyslu § 420 OZ</div>
+        <div class="party-detail" id="sod-firma-detail">
+          IČO: <strong>23160608</strong> · DIČ: <strong id="sod-firma-dic">CZ23160608</strong><br>
+          Tovární 448/14, 696 01 Rohatec<br>
+          Zapsaná v OR u KS v Brně, sp. zn. C 142xxx<br>
+          <span id="sod-firma-kontakt">+420 737 852 271 · info@flodo.cz</span><br>
+          Bank. spojení: <strong id="sod-firma-bank">viz zálohová faktura</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- I. Předmět díla -->
+    <div class="section">
+      <div class="section-head">
+        <div class="section-num">I</div>
+        <div class="section-title">Předmět díla</div>
+      </div>
+      <div class="section-body">
+        <p><span class="art">1.1</span> Zhotovitel se zavazuje provést pro Objednatele na svůj náklad a nebezpečí dílo spočívající v dodávce a montáži:</p>
+        <div class="meta-grid meta-2">
+          <div class="meta-item" id="sod-item-dvere" style="display:none">
+            <span class="meta-label">Interiérové dveře</span>
+            <div class="meta-val" id="sod-dvere-popis">—</div>
+          </div>
+          <div class="meta-item" id="sod-item-podlahy" style="display:none">
+            <span class="meta-label">Podlahy</span>
+            <div class="meta-val" id="sod-podlahy-popis">—</div>
+          </div>
+        </div>
+        <p><span class="art">1.2</span> Podrobná specifikace, druh, množství, rozměry, ceny za jednotku a dekor jsou uvedeny v cenové nabídce č. <strong id="sod-nabidka2">—</strong> ze dne <strong id="sod-nabidka-date">—</strong>, která tvoří <strong>Přílohu č. 1</strong> této Smlouvy a je její nedílnou součástí.</p>
+        <p><span class="art">1.3</span> Místem plnění je: <strong id="sod-misto" contenteditable="true" data-placeholder="Doplňte adresu realizace">—</strong>.</p>
+        <p><span class="art">1.4</span> Objednatel se zavazuje dílo převzít a zaplatit za něj sjednanou cenu dle čl. II této Smlouvy.</p>
+      </div>
+    </div>
+
+    <!-- II. Cena díla -->
+    <div class="section">
+      <div class="section-head">
+        <div class="section-num">II</div>
+        <div class="section-title">Cena díla a platební podmínky</div>
+      </div>
+      <div class="section-body">
+        <p><span class="art">2.1</span> Cena díla je sjednána dohodou smluvních stran jako cena pevná na základě cenové nabídky (Příloha č. 1):</p>
+        <div class="price-box">
+          <div class="price-row"><span class="pr-label">Základ bez DPH</span><span class="pr-val" id="sod-base">—</span></div>
+          <div class="price-row" id="sod-vat-row"><span class="pr-label">DPH <span id="sod-vat-pct">21</span> %</span><span class="pr-val" id="sod-vat">—</span></div>
+          <div class="price-row total"><span class="pr-label">Celkem k úhradě</span><span class="pr-val" id="sod-total">—</span></div>
+        </div>
+        <p><span class="art">2.2</span> Cena díla zahrnuje veškeré náklady Zhotovitele nutné k řádnému provedení díla — materiál dle specifikace, práci, pokládku/montáž, dopravu a případně dohodnuté vedlejší činnosti. Cena nezahrnuje případné vícepráce, které budou řešeny <strong>písemným dodatkem</strong> k této Smlouvě.</p>
+        <p><span class="art">2.3</span> <strong>Platební schéma:</strong></p>
+        <div class="pay-schedule" id="sod-pay-schedule">
+          <!-- Generováno JS -->
+        </div>
+        <p><span class="art">2.4</span> Platby se provádějí bezhotovostně na účet Zhotovitele uvedený v záhlaví Smlouvy / na zálohové či daňové faktuře. Za den úhrady se považuje den připsání částky na účet Zhotovitele.</p>
+        <p><span class="art">2.5</span> V případě prodlení Objednatele s úhradou má Zhotovitel právo na zákonný úrok z prodlení dle nařízení vlády č. 351/2013 Sb. Zhotovitel má rovněž právo pozastavit či přerušit práce do doby, než bude prodlení vyrovnáno, bez vlivu na termín plnění.</p>
+      </div>
+    </div>
+
+    <!-- III. Termín plnění -->
+    <div class="section">
+      <div class="section-head">
+        <div class="section-num">III</div>
+        <div class="section-title">Termín plnění</div>
+      </div>
+      <div class="section-body">
+        <div class="meta-grid meta-3">
+          <div class="meta-item"><span class="meta-label">Zahájení prací</span><div class="meta-val gold" id="sod-termin-od" contenteditable="true" data-placeholder="DD.MM.RRRR">—</div></div>
+          <div class="meta-item"><span class="meta-label">Dokončení díla</span><div class="meta-val gold" id="sod-termin-do" contenteditable="true" data-placeholder="DD.MM.RRRR">—</div></div>
+          <div class="meta-item"><span class="meta-label">Orientační doba realizace</span><div class="meta-val" id="sod-doba">—</div></div>
+        </div>
+        <p><span class="art">3.1</span> Zhotovitel zahájí provádění díla po splnění všech následujících podmínek: (a) uzavření této Smlouvy, (b) úhrada sjednané zálohy, (c) připravenost místa plnění a (d) součinnost Objednatele dle čl. V.</p>
+        <p><span class="art">3.2</span> O termín plnění se prodlužuje o dobu, po kterou trvalo prodlení Objednatele s poskytnutím součinnosti nebo úhradou splatných plateb, dále o dobu působení vyšší moci (mimořádné nepředvídatelné a nepřekonatelné překážky vzniklé nezávisle na vůli Zhotovitele — povodně, požáry, stávky, karanténní opatření, výpadek subdodavatele klíčového materiálu apod.).</p>
+        <p><span class="art">3.3</span> Zhotovitel je oprávněn provést dílo po částech a předat jeho dokončené celky dílčími předávacími protokoly.</p>
+      </div>
+    </div>
+
+    <!-- IV. Povinnosti zhotovitele -->
+    <div class="section">
+      <div class="section-head">
+        <div class="section-num">IV</div>
+        <div class="section-title">Povinnosti zhotovitele</div>
+      </div>
+      <div class="section-body">
+        <p>Zhotovitel se zavazuje:</p>
+        <ol>
+          <li>Provést dílo <strong>řádně a včas</strong> ve sjednané kvalitě, v souladu s obvyklými technickými normami, doporučeními výrobců materiálu a zásadami odborné péče.</li>
+          <li>Použít k provedení díla materiály odpovídající platným technickým normám a prohlášením o vlastnostech (CE / shoda).</li>
+          <li>Udržovat na místě plnění pořádek přiměřený povaze prováděných prací, po dokončení díla místo vyklidit a odevzdat v provozuschopném stavu.</li>
+          <li>Řídit se pokyny Objednatele, pokud jsou v souladu s touto Smlouvou a platnými předpisy; <strong>upozornit</strong> Objednatele písemně na nevhodnost jeho pokynů nebo podkladů, bez tohoto upozornění Zhotovitel neodpovídá za škodu tím způsobenou (§ 2594 OZ).</li>
+          <li>Oznámit bez zbytečného odkladu skryté vady podkladu, překážky nebo skutečnosti, které mohou ovlivnit termín či cenu díla.</li>
+          <li>Být po celou dobu plnění pojištěn pro případ škody způsobené při výkonu činnosti třetím osobám (profesní odpovědnost).</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- V. Povinnosti objednatele -->
+    <div class="section">
+      <div class="section-head">
+        <div class="section-num">V</div>
+        <div class="section-title">Povinnosti objednatele a součinnost</div>
+      </div>
+      <div class="section-body">
+        <p>Objednatel se zavazuje poskytnout Zhotoviteli nezbytnou součinnost, zejména:</p>
+        <ol>
+          <li>Zpřístupnit Zhotoviteli místo plnění v dohodnutý termín a umožnit mu nerušený přístup po celou dobu prací.</li>
+          <li>Zajistit <strong>připravenost podkladu</strong> — suchý, rovný a pevný podklad odpovídající technickým požadavkům pro montáž podlah; u dveří dokončené a zaměřené otvory pro zárubně. Případné odchylky je Objednatel povinen oznámit před zahájením prací.</li>
+          <li>Zajistit odběr <strong>elektrické energie</strong> (230 V) a <strong>vody</strong> v místě plnění bez náhrady.</li>
+          <li>Zajistit vhodné <strong>klimatické podmínky</strong> pro pokládku (teplota min. 15 °C, vlhkost vzduchu 40–65 %, vlhkost podkladu dle TL materiálu).</li>
+          <li>Odstranit nábytek a osobní věci z prostoru realizace; pokud to není možné, domluvit rozsah úklidu písemně předem.</li>
+          <li>Převzít dílo po jeho dokončení bez zbytečného odkladu a uhradit sjednanou cenu.</li>
+          <li>Uhradit případné vícenáklady vzniklé porušením povinností uvedených v tomto článku.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="page-break"></div>
+
+    <!-- VI. Předání a převzetí díla -->
+    <div class="section">
+      <div class="section-head">
+        <div class="section-num">VI</div>
+        <div class="section-title">Předání a převzetí díla</div>
+      </div>
+      <div class="section-body">
+        <p><span class="art">6.1</span> Zhotovitel vyzve Objednatele k převzetí díla. O předání a převzetí díla bude sepsán <strong>předávací protokol</strong> podepsaný oběma smluvními stranami. Za podpis se považuje i elektronický podpis nebo písemné potvrzení.</p>
+        <p><span class="art">6.2</span> Dílo je dokončeno, je-li provedeno tak, jak vyplývá z této Smlouvy. Objednatel je povinen převzít i dílo vykazující drobné vady a nedodělky, které samy o sobě ani ve spojení s jinými nebrání užívání díla (§ 2628 OZ).</p>
+        <p><span class="art">6.3</span> Drobné vady a nedodělky budou uvedeny v předávacím protokolu včetně dohodnutého termínu jejich odstranění (zpravidla do <strong contenteditable="true">30</strong> dnů od převzetí).</p>
+        <p><span class="art">6.4</span> Zjevné vady je Objednatel povinen uplatnit v okamžiku převzetí (záznamem v protokolu), jinak právo z těchto vad zaniká (§ 2605 odst. 2 OZ).</p>
+        <p><span class="art">6.5</span> Vlastnické právo k dílu a nebezpečí škody na věci přechází na Objednatele <strong>okamžikem úplné úhrady ceny díla</strong>, není-li v předávacím protokolu ujednáno jinak.</p>
+      </div>
+    </div>
+
+    <!-- VII. Záruka za jakost -->
+    <div class="section">
+      <div class="section-head">
+        <div class="section-num">VII</div>
+        <div class="section-title">Záruka za jakost a odpovědnost za vady</div>
+      </div>
+      <div class="section-body">
+        <p><span class="art">7.1</span> Zhotovitel poskytuje Objednateli záruku za jakost díla v délce:</p>
+        <div class="meta-grid meta-2">
+          <div class="meta-item"><span class="meta-label">Na provedené práce (montáž, pokládka)</span><div class="meta-val" id="sod-zaruka-prace" contenteditable="true">24 měsíců</div></div>
+          <div class="meta-item"><span class="meta-label">Na dodaný materiál</span><div class="meta-val" id="sod-zaruka-material">dle záručních podmínek výrobce (obvykle 24–60 měsíců)</div></div>
+        </div>
+        <p><span class="art">7.2</span> Záruční doba začíná běžet dnem předání díla Objednateli. Záruka se nevztahuje na vady způsobené neodborným užíváním, nedodržením pokynů výrobce k údržbě (čistící prostředky, vlhkost, UV záření), mechanickým poškozením, běžným opotřebením ani nevhodnými klimatickými podmínkami v prostoru po předání díla.</p>
+        <p><span class="art">7.3</span> Objednatel uplatňuje vady písemně (e-mailem na info@flodo.cz nebo doporučeným dopisem) bez zbytečného odkladu po jejich zjištění. V reklamaci uvede popis vady, fotodokumentaci a požadovaný způsob vyřízení.</p>
+        <p><span class="art">7.4</span> Zhotovitel vyřídí reklamaci v zákonné lhůtě <strong>30 dnů</strong> ode dne řádného uplatnění, není-li se spotřebitelem dohodnuto jinak. U složitějších posouzení nebo nutnosti znaleckého posudku se lhůta může přiměřeně prodloužit, Zhotovitel o tom Objednatele informuje.</p>
+        <div class="warranty-box">
+          <span class="warranty-icon">🛡️</span>
+          <div class="warranty-text">
+            <strong>Údržba pro zachování záruky:</strong> Při čištění povrchů používejte pouze prostředky doporučené výrobcem. Podlahy chraňte před stojící vodou a otřesy, pod židle a nábytkové nohy použijte ochranné podložky, udržujte vlhkost vzduchu 45–65 %. Dveře neporážejte o doraz ani o stěnu, udržujte kování jemným mazivem bez rozpouštědel.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIII. Smluvní pokuty -->
+    <div class="section">
+      <div class="section-head">
+        <div class="section-num">VIII</div>
+        <div class="section-title">Smluvní pokuty a náhrada škody</div>
+      </div>
+      <div class="section-body">
+        <p><span class="art">8.1</span> V případě prodlení Zhotovitele s dokončením díla o více než 10 kalendářních dnů z důvodů na straně Zhotovitele je Objednatel oprávněn požadovat smluvní pokutu ve výši <strong contenteditable="true">0,05 %</strong> z celkové ceny díla bez DPH za každý další den prodlení, maximálně však <strong contenteditable="true">5 %</strong> z ceny díla.</p>
+        <p><span class="art">8.2</span> V případě prodlení Objednatele s úhradou kterékoli splatné platby má Zhotovitel právo na zákonný úrok z prodlení a dále na smluvní pokutu ve výši <strong contenteditable="true">0,05 %</strong> z dlužné částky za každý den prodlení.</p>
+        <p><span class="art">8.3</span> V případě neposkytnutí součinnosti Objednatele vedoucího k <strong>zastavení prací delšímu než 5 pracovních dnů</strong> je Zhotovitel oprávněn požadovat smluvní pokutu ve výši <strong>náhrady prokazatelných nákladů</strong> (přejezdy, skladování materiálu, ušlé kapacity personálu).</p>
+        <p><span class="art">8.4</span> Zaplacení smluvní pokuty nezbavuje stranu povinnosti nahradit škodu přesahující smluvní pokutu (§ 2050 OZ se vylučuje).</p>
+      </div>
+    </div>
+
+    <!-- IX. Odstoupení -->
+    <div class="section">
+      <div class="section-head">
+        <div class="section-num">IX</div>
+        <div class="section-title">Odstoupení od smlouvy</div>
+      </div>
+      <div class="section-body">
+        <p><span class="art">9.1</span> Zhotovitel je oprávněn odstoupit od Smlouvy v případě: (a) prodlení Objednatele s úhradou zálohy či jiné splatné platby o více než 14 dnů, (b) dlouhodobé neposkytnutí součinnosti delší než 30 dnů, (c) vstupu Objednatele do insolvence.</p>
+        <p><span class="art">9.2</span> Objednatel je oprávněn odstoupit od Smlouvy zejména v případě podstatného porušení povinností Zhotovitelem, které Zhotovitel neodstraní ani v přiměřené dodatečné lhůtě poskytnuté Objednatelem písemně.</p>
+        <p><span class="art">9.3</span> V případě odstoupení má Zhotovitel právo na úhradu již provedených prací a vynaložených nákladů, včetně objednaného materiálu specifického pro zakázku (atypické rozměry, individuální dekory), který nelze vrátit dodavateli.</p>
+        <div class="consumer-notice" id="sod-consumer-withdrawal">
+          <strong>Informace pro spotřebitele:</strong> Byla-li tato Smlouva uzavřena <strong>mimo obchodní prostory Zhotovitele</strong> (např. u Objednatele doma), má Objednatel jako spotřebitel právo odstoupit ve lhůtě <strong>14 dnů</strong> od jejího uzavření bez udání důvodu (§ 1829 odst. 1 OZ). Odstoupení postačí zaslat poslední den lhůty. <strong>Výjimka:</strong> právo na odstoupení nelze uplatnit u díla, které bylo upraveno podle individuálních přání spotřebitele nebo pro jeho osobu (atypické dveře, zakázkové rozměry podlah — § 1837 písm. d) OZ). Uzavřením této Smlouvy spotřebitel potvrzuje, že byl o tomto poučen.
+        </div>
+      </div>
+    </div>
+
+    <!-- X. Závěrečná ustanovení -->
+    <div class="section">
+      <div class="section-head">
+        <div class="section-num">X</div>
+        <div class="section-title">Závěrečná ustanovení</div>
+      </div>
+      <div class="section-body">
+        <p><span class="art">10.1</span> Tato Smlouva je vyhotovena ve <strong>dvou stejnopisech</strong>, z nichž každá smluvní strana obdrží jeden. Má-li Smlouva více stran, je každá samostatně podepsána nebo parafována.</p>
+        <p><span class="art">10.2</span> Smlouva a vztahy z ní vyplývající se řídí českým právem, zejména zákonem č. 89/2012 Sb., občanský zákoník. <span id="sod-b2b-arbitration" style="display:none">Případné spory budou strany řešit přednostně smírně; nedojde-li k dohodě, budou rozhodovány <strong>obecným soudem dle sídla Zhotovitele</strong>.</span><span id="sod-consumer-disputes">Případné spory budou strany řešit přednostně smírně. Spotřebitel má právo na mimosoudní řešení spotřebitelského sporu u <strong>České obchodní inspekce</strong> (www.coi.cz).</span></p>
+        <p><span class="art">10.3</span> Veškeré změny a doplňky této Smlouvy lze činit <strong>pouze písemně</strong> formou očíslovaných dodatků podepsaných oběma smluvními stranami. Za písemnou formu se považuje i výměna e-mailových zpráv s odsouhlasením obou stran.</p>
+        <p><span class="art">10.4</span> <strong>Ochrana osobních údajů:</strong> Zhotovitel zpracovává osobní údaje Objednatele (jméno, adresa, kontaktní údaje, IČO/DIČ) pro účely plnění této Smlouvy a plnění zákonných povinností v souladu s nařízením (EU) 2016/679 (GDPR). Podrobnější informace na www.flodo.cz/gdpr.</p>
+        <p><span class="art">10.5</span> Smluvní strany prohlašují, že si Smlouvu přečetly, jejímu obsahu rozumí, uzavírají ji dobrovolně a svobodně, na důkaz čehož připojují své podpisy.</p>
+        <p><span class="art">10.6</span> Smlouva nabývá platnosti a účinnosti dnem podpisu obou smluvních stran.</p>
+      </div>
+    </div>
+
+    <!-- SIGNATURES -->
+    <div class="sign-block">
+      <div class="sign-place">
+        <div>Místo uzavření: <strong id="sod-sign-place" contenteditable="true" data-placeholder="Rohatec">Rohatec</strong></div>
+        <div>Datum uzavření: <strong id="sod-sign-date" contenteditable="true" data-placeholder="DD.MM.RRRR">—</strong></div>
+      </div>
+      <div class="signatures-grid">
+        <div>
+          <span class="sig-role">Objednatel</span>
+          <div class="sig-name" id="sod-sig-customer">—</div>
+          <div class="sig-detail" id="sod-sig-customer-detail">—</div>
+          <div class="sig-line"></div>
+          <div class="sig-hint">podpis objednatele</div>
+        </div>
+        <div>
+          <span class="sig-role">Zhotovitel</span>
+          <div class="sig-name" id="sod-sig-firma">FLODO s.r.o.</div>
+          <div class="sig-detail">jednatel · IČO 23160608</div>
+          <div class="sig-line"></div>
+          <div class="sig-hint">podpis jednatele</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="paper-footer">
+    <div class="footer-left"><strong>FLODO s.r.o.</strong> · Tovární 448/14, 696 01 Rohatec · +420 737 852 271 · info@flodo.cz</div>
+    <div class="footer-right">Smlouva o dílo</div>
+  </div>
+</div>
+
+<!-- Tisk tip dialog -->
+<div id="sod-print-tip" style="display:none;position:fixed;inset:0;background:rgba(20,20,64,.6);z-index:9999;align-items:center;justify-content:center;backdrop-filter:blur(4px);">
+  <div style="background:white;border-radius:12px;padding:32px 36px;max-width:420px;box-shadow:0 24px 80px rgba(0,0,0,.25);font-family:'Plus Jakarta Sans',sans-serif;">
+    <div style="font-size:26px;margin-bottom:14px">🖨️</div>
+    <h3 style="font-size:15px;font-weight:800;color:#141440;margin-bottom:8px">Před tiskem</h3>
+    <p style="font-size:12px;color:#3a3d6a;line-height:1.65;margin-bottom:14px">Pro čistý výsledek bez záhlaví prohlížeče zvol v tiskovém dialogu:</p>
+    <div style="background:#faf8f4;border:1px solid #e5e0d8;border-radius:8px;padding:13px 16px;margin-bottom:20px;font-size:11px;color:#141440;line-height:1.9;">
+      <strong>Chrome / Edge:</strong> Více nastavení → zrušit <em>Záhlaví a zápatí</em><br>
+      <strong>Firefox:</strong> Možnosti stránky → vše na <em>—prázdné—</em><br>
+      <strong>Safari:</strong> Automaticky čisté ✓
+    </div>
+    <div style="display:flex;gap:10px;justify-content:flex-end">
+      <button onclick="document.getElementById('sod-print-tip').style.display='none'"
+        style="font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;font-weight:600;padding:8px 18px;border-radius:20px;border:1.5px solid #e5e0d8;background:white;cursor:pointer;color:#3a3d6a">Zrušit</button>
+      <button onclick="document.getElementById('sod-print-tip').style.display='none';window.print()"
+        style="font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;font-weight:700;padding:8px 22px;border-radius:20px;border:none;background:#b8842a;color:white;cursor:pointer;">Tisknout</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ——— Logo (stejné jako u protokolu) ———
+const LOGO_W = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 275 115"><g fill="#ffffff" transform="translate(-160,-368)"><path transform="matrix(1,0,0,-1,321.8047,461.1213)" d="M0 0C0-1.751-1.419-3.17-3.17-3.17-4.921-3.17-6.34-1.751-6.34 0-6.34 1.751-4.921 3.17-3.17 3.17-1.419 3.17 0 1.751 0 0" fill="#ffffff"/><path transform="matrix(1,0,0,-1,378.873,468.7883)" d="M0 0V15.038H8.852V13.813H1.311V8.271H8.292V7.067H1.311V1.226H9.087V0Z" fill="#ffffff"/><path transform="matrix(1,0,0,-1,412.9678,417.24394)" d="M0 0C-.135-.733-.337-1.454-.609-2.146-.873-2.817-1.203-3.461-1.597-4.064-1.983-4.656-2.431-5.209-2.931-5.709-3.429-6.208-3.98-6.654-4.571-7.04-5.171-7.43-5.811-7.758-6.476-8.021-7.16-8.291-7.872-8.491-8.597-8.625-9.353-8.763-10.121-8.83-10.89-8.83-11.658-8.83-12.426-8.763-13.181-8.625-13.903-8.491-14.613-8.291-15.296-8.02-15.958-7.757-16.595-7.428-17.19-7.037-17.777-6.651-18.325-6.204-18.82-5.704-19.315-5.204-19.758-4.65-20.14-4.058-20.529-3.454-20.854-2.81-21.115-2.141-21.384-1.448-21.582-.728-21.715 .003-21.854 .772-21.919 1.553-21.919 2.334-21.919 3.115-21.854 3.896-21.715 4.665-21.582 5.396-21.384 6.116-21.115 6.809-20.854 7.478-20.529 8.123-20.14 8.726-19.758 9.318-19.315 9.872-18.82 10.373-18.325 10.872-17.777 11.319-17.19 11.705-16.595 12.096-15.958 12.425-15.296 12.688-14.613 12.958-13.903 13.159-13.181 13.292-12.426 13.432-11.658 13.498-10.89 13.498-10.121 13.498-9.353 13.432-8.597 13.292-7.872 13.159-7.16 12.959-6.476 12.689-5.811 12.427-5.171 12.098-4.571 11.708-3.98 11.322-3.429 10.876-2.931 10.377-2.431 9.877-1.983 9.325-1.597 8.732-1.203 8.129-.873 7.485-.609 6.815-.337 6.122-.135 5.401 0 4.668 .141 3.899 .208 3.117 .208 2.334 .208 1.552 .141 .769 0 0M-10.89 26.87C-26.283 26.87-36.904 16.719-36.904 2.334-36.904-12.051-26.283-22.202-10.89-22.202 4.571-22.202 15.192-12.051 15.192 2.334 15.192 16.719 4.571 26.87-10.89 26.87" fill="#ffffff"/><path transform="matrix(1,0,0,-1,246.4658,406.03294)" d="M0 0V-13.365H-34.149V33.689H-19.333V0H0V-13.365" fill="#ffffff"/><path transform="matrix(1,0,0,-1,168.5547,419.39823)" d="M0 0V47.055H31.733V34.41H14.797V25.145H30.053V13.104H14.797V0Z" fill="#ffffff"/></g></svg>`;
+document.getElementById('smlouva-logo').innerHTML = LOGO_W.replace('<svg','<svg height="42"');
+
+// ——— Formátování ———
+const fmt = n => {
+  const num = Number(n)||0;
+  return num.toLocaleString('cs-CZ') + ' Kč';
+};
+
+// ——— Stav ———
+let CURRENT_TOTAL_BASE = 0;
+let CURRENT_VAT_PCT = 21;
+
+// ——— Typ objednatele ———
+function setTyp(typ) {
+  document.querySelectorAll('#cfg-typ .config-chip').forEach(c => {
+    c.classList.toggle('active', c.dataset.typ === typ);
+    c.classList.toggle('gold', c.dataset.typ === typ && typ === 'spotrebitel');
+  });
+  const typLabels = {
+    spotrebitel: '(spotřebitel ve smyslu § 419 OZ)',
+    osvc: '(podnikatel / OSVČ ve smyslu § 420 OZ)',
+    firma: '(právnická osoba / podnikatel ve smyslu § 420 OZ)',
+    developer: '(developer / stavební společnost)',
+  };
+  document.getElementById('sod-customer-type').textContent = typLabels[typ] || '';
+  // Spotřebitelské doložky
+  const isConsumer = (typ === 'spotrebitel');
+  document.getElementById('sod-consumer-withdrawal').classList.toggle('hidden', !isConsumer);
+  document.getElementById('sod-consumer-disputes').style.display = isConsumer ? '' : 'none';
+  document.getElementById('sod-b2b-arbitration').style.display = isConsumer ? 'none' : '';
+}
+document.querySelectorAll('#cfg-typ .config-chip').forEach(c => {
+  c.addEventListener('click', () => setTyp(c.dataset.typ));
+});
+
+// ——— Platební schéma ———
+function applyPayment(kind) {
+  const box = document.getElementById('sod-pay-schedule');
+  const total = CURRENT_TOTAL_BASE * (1 + CURRENT_VAT_PCT/100);
+  const mkRow = (num, desc, amt) => `<div class="pay-row"><div class="pay-num">${num}</div><div class="pay-desc">${desc}</div><div class="pay-amt">${amt!=null?fmt(Math.round(amt)):'—'}</div></div>`;
+  let rows = '';
+  if (kind === '50-50') {
+    rows += mkRow(1, '<strong>Záloha 50 %</strong> — splatná do 7 dnů od podpisu Smlouvy na základě zálohové faktury.', total*0.5);
+    rows += mkRow(2, '<strong>Doplatek 50 %</strong> — splatný do 14 dnů od předání díla / vystavení daňového dokladu.', total*0.5);
+  } else if (kind === '30-40-30') {
+    rows += mkRow(1, '<strong>Záloha 30 %</strong> — po podpisu Smlouvy (rezervace materiálu).', total*0.3);
+    rows += mkRow(2, '<strong>Průběžná platba 40 %</strong> — po zahájení realizace / po dodání materiálu na místo.', total*0.4);
+    rows += mkRow(3, '<strong>Doplatek 30 %</strong> — do 14 dnů od převzetí díla.', total*0.3);
+  } else if (kind === 'full-on-handover') {
+    rows += mkRow(1, '<strong>100 % ceny</strong> — splatné do 14 dnů po předání a převzetí díla na základě daňového dokladu.', total);
+  } else if (kind === '100-prepay') {
+    rows += mkRow(1, '<strong>100 % ceny předem</strong> — splatné do 7 dnů od podpisu Smlouvy (zvýhodněné platební podmínky).', total);
+  }
+  box.innerHTML = rows;
+}
+
+// ——— Naplnit data z kalkulátoru ———
+function fillData(d) {
+  if (!d) return;
+  const get = id => document.getElementById(id);
+  const set = (id, val) => { const el = get(id); if (el && val != null && val !== '') el.textContent = val; };
+
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  // Customer
+  set('sod-customer', d.customer || '—');
+  set('sod-sig-customer', d.customer || '—');
+  const cd = d.custDetail || {};
+  const detLines = [];
+  if (cd.addr) detLines.push(esc(cd.addr).replace(/\n/g,'<br>'));
+  if (cd.ico) detLines.push('IČO: <strong>' + esc(cd.ico) + '</strong>' + (cd.dic ? ' · DIČ: <strong>' + esc(cd.dic) + '</strong>' : ''));
+  if (cd.tel) detLines.push(esc(cd.tel));
+  if (cd.email) detLines.push(esc(cd.email));
+  const detailEl = get('sod-customer-detail');
+  if (detailEl) detailEl.innerHTML = detLines.join('<br>') || '—';
+  const sigDetEl = get('sod-sig-customer-detail');
+  if (sigDetEl) sigDetEl.innerHTML = (cd.ico ? 'IČO: ' + esc(cd.ico) + '<br>' : '') + (cd.addr ? esc(cd.addr).replace(/\n/g,'<br>') : '');
+
+  // Firm
+  if (d.firm) {
+    if (d.firm.name) set('sod-firma-name', d.firm.name);
+    if (d.firm.name && d.firm.name !== 'FLODO s.r.o.') set('sod-sig-firma', d.firm.name);
+    if (d.firm.tel || d.firm.email) set('sod-firma-kontakt', [d.firm.tel, d.firm.email].filter(Boolean).join(' · '));
+  }
+
+  // Nabídka + číslo smlouvy
+  const parts = [];
+  if (d.offernum && d.hasDoors) parts.push(d.offernum);
+  if (d.floorOffernum && d.hasFloors) parts.push(d.floorOffernum);
+  const nabidkaText = parts.length ? parts.join(' · ') : (d.offernum || d.floorOffernum || '—');
+  set('sod-nabidka', nabidkaText);
+  set('sod-nabidka2', nabidkaText);
+  set('sod-nabidka-date', d.date || '—');
+  // Číslo smlouvy — odvozeno z čísla nabídky
+  const cisloSmlouvy = nabidkaText !== '—' ? 'SOD-' + nabidkaText.split(' · ')[0] : '—';
+  set('sod-cislo', cisloSmlouvy);
+
+  // Předmět
+  const hasDoors = d.hasDoors || (d.rows||[]).some(r=>r.series||r.vlastni);
+  const hasFloors = d.hasFloors || (d.floorRows||[]).length>0;
+  if (hasDoors) {
+    const dveRows = (d.rows||[]).filter(r=>r.series||r.vlastni);
+    const dks = dveRows.reduce((s,r)=>s+(parseInt(r.qty)||1),0);
+    get('sod-item-dvere').style.display = '';
+    set('sod-dvere-popis', dveRows.length ? (dks + ' ks · ' + (dveRows[0].dekor || dveRows[0].nazev || 'dle nabídky')) : '—');
+  }
+  if (hasFloors) {
+    const fRows = d.floorRows || [];
+    const totArea = fRows.reduce((s,r)=>s+(parseFloat(r.plocha)||0),0);
+    get('sod-item-podlahy').style.display = '';
+    set('sod-podlahy-popis', fRows.length ? (totArea.toFixed(2) + ' m² · ' + (fRows[0].dekor || fRows[0].nazev || 'dle nabídky')) : '—');
+  }
+  const predmetKratce = [hasDoors && 'interiérové dveře', hasFloors && 'podlahové krytiny'].filter(Boolean).join(' a ');
+  if (predmetKratce) set('sod-predmet-kratce', predmetKratce + ' vč. souvisejících materiálů a prací');
+
+  // Cena
+  const baseTotal = Number(d.total) || 0; // total s DPH z nabídky
+  const vat = d.vat != null && d.vat !== '' ? parseFloat(d.vat) : 21;
+  CURRENT_VAT_PCT = vat;
+  const baseNoVat = vat > 0 ? baseTotal / (1 + vat/100) : baseTotal;
+  CURRENT_TOTAL_BASE = baseNoVat;
+  set('sod-base', fmt(Math.round(baseNoVat)));
+  set('sod-vat-pct', vat);
+  set('sod-vat', fmt(Math.round(baseTotal - baseNoVat)));
+  set('sod-total', fmt(Math.round(baseTotal)));
+  if (vat === 0) {
+    get('sod-vat-row').innerHTML = '<span class="pr-label" style="color:#60a5fa">Přenesená daňová povinnost (PDP)</span><span class="pr-val" style="color:#60a5fa;font-size:10pt">DPH odvede odběratel</span>';
+  }
+
+  // Místo + termín
+  if (d._misto) set('sod-misto', d._misto);
+  if (d._terminOd && d._terminOd !== '—') set('sod-termin-od', d._terminOd);
+  if (d._terminDo && d._terminDo !== '—') set('sod-termin-do', d._terminDo);
+  if (d._terminOd && d._terminDo && d._terminOd !== '—' && d._terminDo !== '—') {
+    try {
+      const parseDt = s => { const m = String(s).match(/(\d{1,2})\.\s*(\d{1,2})\.\s*(\d{4})/); return m ? new Date(+m[3], +m[2]-1, +m[1]) : null; };
+      const a = parseDt(d._terminOd), b = parseDt(d._terminDo);
+      if (a && b) set('sod-doba', Math.max(1, Math.round((b - a) / 86400000)) + ' dnů');
+    } catch(e) {}
+  }
+
+  // Datum podpisu — dnešní
+  const today = new Date().toLocaleDateString('cs-CZ');
+  set('sod-sign-date', today);
+
+  // Autodetekce typu klienta podle dat
+  if (cd.ico && cd.ico.trim()) {
+    // IČO vyplněno → pravděpodobně firma/OSVČ
+    setTyp('firma');
+  } else {
+    setTyp('spotrebitel');
+  }
+
+  // Defaultní platební schéma
+  applyPayment('50-50');
+}
+
+// ——— Tisk / PDF ———
+function showSmlouvaPrintTip() {
+  document.getElementById('sod-print-tip').style.display = 'flex';
+}
+async function exportSmlouvaPDF() {
+  if (window.electronAPI?.savePdf) {
+    const cisloText = document.getElementById('sod-cislo').textContent.replace(/[^\w\-]/g, '_');
+    const filename = 'Smlouva_o_dilo_' + cisloText + '.pdf';
+    try { await window.electronAPI.savePdf(filename); } catch(e) { window.print(); }
+  } else { window.print(); }
+}
+
+// ——— Příjem dat ———
+window.addEventListener('message', e => {
+  if (e.source && e.source !== window.opener && e.source !== window) return;
+  if (e.data && e.data.type === 'smlouva-data') fillData(e.data.payload);
+});
+if (window.electronAPI?.getOfferData) {
+  window.electronAPI.getOfferData().then(d => { if (d) fillData(d); });
+}
+
+// Default empty state
+setTimeout(() => {
+  if (!document.getElementById('sod-customer').textContent.trim() || document.getElementById('sod-customer').textContent === '—') {
+    applyPayment('50-50');
+  }
+}, 600);
+
+// Placeholder empty contenteditable
+document.querySelectorAll('[contenteditable]').forEach(el => {
+  const placeholder = el.getAttribute('data-placeholder');
+  if (placeholder && (!el.textContent.trim() || el.textContent.trim() === '—')) {
+    el.addEventListener('focus', () => { if (el.textContent.trim() === '—') el.textContent = ''; });
+    el.addEventListener('blur', () => { if (!el.textContent.trim()) el.textContent = '—'; });
+  }
+});
+</script>
+</body>
+</html>

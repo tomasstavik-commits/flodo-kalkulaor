@@ -1,0 +1,1645 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<title>FLODO — Cenová nabídka</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400&family=Cormorant:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+
+:root {
+  --navy:  #141440;
+  --navy2: #1a1a52;
+  --gold:  #b8842a;
+  --gold2: #d4a84b;
+  --gold3: #e8c87a;
+  --gold-light: rgba(184,132,42,.09);
+  --gold-border: rgba(184,132,42,.22);
+  --cream: #faf8f4;
+  --warm:  #f4f1eb;
+  --border: #e5e0d8;
+  --border2:#d5cfc5;
+  --text:  #141440;
+  --text2: #3a3d6a;
+  --text3: #7a7ea8;
+  --fire:  #c0392b;
+  --serif: 'Cormorant', Georgia, serif;
+  --sans:  'Plus Jakarta Sans', system-ui, sans-serif;
+  --mono:  'Plus Jakarta Sans', sans-serif;
+  --nums:  tabular-nums;
+}
+
+body {
+  font-family: var(--sans); font-weight: 400;
+  font-size: 10pt;
+  color: var(--text);
+  background: #e8e4dc;
+  line-height: 1.55;
+}
+
+/* ── SCREEN WRAPPER ── */
+.page-wrap {
+  max-width: 794px;
+  margin: 32px auto;
+  background: white;
+  box-shadow: 0 12px 60px rgba(20,20,64,.16), 0 2px 8px rgba(20,20,64,.08);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+/* ══════════════════════════════════
+   STRANA 1 — TITULNÍ
+══════════════════════════════════ */
+.cover {
+  min-height: 297mm;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* Vrchní navy + zlatý pruh */
+.cover-top {
+  background: var(--navy);
+  flex-shrink: 0;
+  padding: 28px 52px 32px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Dekorativní kruh v pozadí navy sekce */
+.cover-top::after {
+  content: '';
+  position: absolute;
+  right: -60px;
+  top: -60px;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,.06);
+  pointer-events: none;
+}
+.cover-top::before {
+  content: '';
+  position: absolute;
+  right: -30px;
+  top: -30px;
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  border: 1px solid rgba(184,132,42,.15);
+  pointer-events: none;
+}
+
+.cover-top-inner {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  position: relative;
+  z-index: 2;
+}
+
+/* Logo wrapper */
+.logo-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.company-logo {
+  height: 34px;
+  width: auto;
+  display: block;
+  opacity: .9;
+  /* Sem vlož vlastní logo jako <img> nebo SVG */
+}
+.logo-divider {
+  width: 1px;
+  height: 24px;
+  background: rgba(255,255,255,.2);
+  flex-shrink: 0;
+}
+.logo-tagline {
+  font-size: 7.5pt;
+  font-weight: 300;
+  color: rgba(255,255,255,.4);
+  letter-spacing: .06em;
+  white-space: nowrap;
+}
+
+.cover-badge {
+  text-align: right;
+}
+.cover-badge-label {
+  font-size: 7.5pt;
+  font-weight: 600;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.4);
+  display: block;
+  margin-bottom: 4px;
+}
+.cover-badge-num {
+  font-family: var(--mono); font-variant-numeric: var(--nums);
+  font-size: 14pt;
+  font-weight: 500;
+  letter-spacing: .04em;
+  font-weight: 400;
+  color: white;
+  display: block;
+  letter-spacing: .02em;
+}
+
+/* Zlatá linka pod navy blokem */
+.cover-gold-line {
+  height: 3px;
+  background: linear-gradient(90deg, var(--gold) 0%, var(--gold3) 60%, rgba(184,132,42,0) 100%);
+  flex-shrink: 0;
+}
+
+.cover-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 44px 52px 36px;
+}
+
+/* Serif nadpis */
+/* Watermark logo na pozadí bílé části titulní strany */
+.cover-watermark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-45deg);
+  width: 1000px;
+  opacity: .03;
+  pointer-events: none;
+  z-index: 0;
+}
+.cover-watermark svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.cover-body {
+  position: relative;
+}
+
+
+  margin-bottom: 36px;
+}
+.cover-headline h1 {
+  font-family: var(--serif);
+  font-size: 42pt;
+  font-weight: 400;
+  font-style: italic;
+  background: linear-gradient(135deg, var(--navy) 40%, var(--gold) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  line-height: 1.08;
+  letter-spacing: -.02em;
+  margin-bottom: 14px;
+}
+.cover-headline h1 em {
+  font-style: normal;
+  -webkit-text-fill-color: var(--gold);
+}
+.cover-headline .subtitle {
+  font-size: 10pt;
+  color: var(--text3);
+  font-weight: 400;
+  max-width: 360px;
+  line-height: 1.6;
+}
+
+/* Zlatý dekorativní oddělovač */
+.gold-rule {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 28px 0;
+}
+.gold-rule::before {
+  content: '';
+  width: 40px;
+  height: 2px;
+  background: var(--gold);
+  flex-shrink: 0;
+}
+.gold-rule::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+.gold-rule-diamond {
+  width: 6px;
+  height: 6px;
+  background: var(--gold);
+  transform: rotate(45deg);
+  flex-shrink: 0;
+}
+
+/* Zákazník + firma */
+.cover-parties {
+  display: grid;
+  grid-template-columns: 1fr 1px 1fr;
+  gap: 0 36px;
+  margin-bottom: 32px;
+}
+.party-divider { background: var(--border); }
+.party-block .party-label {
+  font-size: 7pt;
+  font-weight: 800;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 8px;
+  display: block;
+}
+.party-block .party-name {
+  font-size: 14pt;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.25;
+  margin-bottom: 6px;
+}
+.party-block .party-detail {
+  font-size: 8.5pt;
+  color: var(--text2);
+  line-height: 1.75;
+  font-weight: 300;
+}
+
+/* Meta 4 políčka */
+.cover-meta {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--border);
+  gap: 1px;
+  margin-bottom: 32px;
+}
+.meta-item {
+  background: var(--cream);
+  padding: 16px 20px;
+  border-top: 2px solid var(--gold-border);
+}
+.meta-item .meta-label {
+  font-size: 7pt;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--text3);
+  display: block;
+  margin-bottom: 4px;
+}
+.meta-item .meta-val {
+  font-size: 10.5pt;
+  font-weight: 700;
+  color: var(--navy);
+  
+}
+
+/* O FLODO */
+.cover-about {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+.cover-about-inner {
+  padding: 4px 0;
+  margin-bottom: 28px;
+  position: relative;
+  text-align: center;
+}
+/* Zlaté linky vlevo a vpravo od textu */
+.cover-about-inner::before {
+  content: '';
+  display: block;
+  width: 40px;
+  height: 2px;
+  background: var(--gold);
+  margin: 0 auto 16px;
+  border-radius: 2px;
+}
+.cover-about-inner p {
+  font-size: 8.5pt;
+  color: var(--text2);
+  line-height: 1.8;
+  font-style: italic;
+  font-weight: 300;
+  max-width: 480px;
+  margin: 0 auto;
+}
+.cover-about-inner p + p { margin-top: 8px; }
+
+/* Footer titulní strany */
+.cover-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+.firm-contact {
+  font-size: 7.5pt;
+  color: var(--text3);
+  line-height: 1.9;
+  font-weight: 300;
+}
+.firm-contact strong { color: var(--text2); font-weight: 600; }
+.cover-total-preview { text-align: right; }
+.cover-total-preview .total-label {
+  font-size: 7pt;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--text3);
+  display: block;
+  margin-bottom: 5px;
+}
+.cover-total-preview .total-val {
+  font-size: 26pt;
+  font-weight: 800;
+  color: var(--gold);
+  line-height: 1;
+  letter-spacing: -.02em;
+  text-shadow: 0 2px 12px rgba(184,132,42,.25);
+}
+.cover-total-preview .total-note {
+  font-size: 7.5pt;
+  color: var(--text3);
+  margin-top: 3px;
+  display: block;
+  font-weight: 300;
+}
+
+/* ══════════════════════════════════
+   ZÁHLAVÍ VNITŘNÍCH STRAN
+══════════════════════════════════ */
+.page-break { page-break-before: always; }
+.spec-page { display: flex; flex-direction: column; }
+
+.page-header {
+  background: var(--navy);
+  padding: 14px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  position: relative;
+  overflow: hidden;
+}
+.page-header::after {
+  content: '';
+  position: absolute;
+  right: -20px;
+  top: -20px;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  border: 1px solid rgba(184,132,42,.18);
+}
+.page-header svg { height: 22px; width: auto; position: relative; z-index: 1; }
+.page-header-info { text-align: right; position: relative; z-index: 1; }
+.page-header-info .hi-main {
+  font-size: 8.5pt;
+  font-weight: 600;
+  color: white;
+  letter-spacing: .02em;
+}
+.page-header-info .hi-sub {
+  font-size: 7pt;
+  color: rgba(255,255,255,.4);
+  margin-top: 2px;
+  font-weight: 300;
+}
+.page-header-gold {
+  height: 3px;
+  background: linear-gradient(90deg, var(--gold) 0%, var(--gold3) 50%, rgba(184,132,42,0) 100%);
+  flex-shrink: 0;
+  box-shadow: 0 1px 6px rgba(184,132,42,.2);
+}
+
+/* ══════════════════════════════════
+   SPECIFIKACE
+══════════════════════════════════ */
+.spec-body { flex: 1; padding: 28px 40px 24px; }
+
+.spec-section-title {
+  font-size: 7pt;
+  font-weight: 800;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.spec-section-title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* Tabulkové záhlaví */
+.spec-table { width: 100%; border-collapse: collapse; }
+.spec-table-header th {
+  font-size: 6.5pt;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.5);
+  padding: 8px 10px;
+  background: var(--navy);
+  text-align: left;
+}
+.spec-table-header th:nth-child(n+3) { text-align: right; }
+.spec-table-header th:first-child { border-radius: 4px 0 0 0; width: 26px; }
+.spec-table-header th:last-child { border-radius: 0 4px 0 0; }
+
+/* Karta pozice (uvnitř table jako tr > td) */
+.pos-card td {
+  padding: 0;
+  border: 1px solid var(--border);
+  border-top: none;
+  background: white;
+  transition: background .1s;
+}
+.pos-card:nth-child(even) td { background: var(--cream); }
+.pos-card:last-child td { border-radius: 0 0 4px 4px; }
+
+.pos-main-row {
+  display: grid;
+  grid-template-columns: 70px 1fr 100px 64px 72px 88px;
+  gap: 10px;
+  padding: 12px 16px;
+  align-items: center;
+}
+.pos-num-img-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 100%;
+  align-self: center;
+}
+
+.pos-img-col {
+  width: 70px;
+  height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.pos-img-col img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.pos-num-badge {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold2) 100%);
+  color: white;
+  font-size: 8pt;
+  font-weight: 700;
+  font-family: var(--mono); font-variant-numeric: var(--nums);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 2px 6px rgba(184,132,42,.35);
+  letter-spacing: 0;
+}
+
+.pos-name-col .pos-title {
+  font-size: 10.5pt;
+  font-weight: 800;
+  color: var(--gold);
+  line-height: 1.2;
+  margin-bottom: 3px;
+}
+.pos-name-col .pos-spec {
+  font-size: 8.5pt;
+  color: var(--text2);
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.pos-dim-col {
+  font-size: 9pt;
+  font-weight: 600;
+  color: var(--text2);
+  text-align: right;
+  white-space: nowrap;
+  
+}
+.pos-dim-col .dim-strana {
+  font-size: 7pt;
+  color: var(--text3);
+  font-weight: 400;
+  display: block;
+  margin-top: 1px;
+  font-family: var(--sans); font-weight: 400;
+}
+.pos-qty-col {
+  font-size: 9pt;
+  color: var(--text2);
+  text-align: right;
+  
+}
+.pos-disc-col {
+  font-size: 9pt;
+  color: var(--gold);
+  text-align: right;
+  font-weight: 600;
+}
+.pos-unitprice-col {
+  font-size: 8.5pt;
+  font-weight: 600;
+  color: var(--gold);
+  text-align: right;
+  white-space: nowrap;
+  font-family: var(--mono); font-variant-numeric: var(--nums);
+}
+.pos-price-col {
+  font-size: 11pt;
+  font-weight: 700;
+  color: var(--navy);
+  text-align: right;
+  white-space: nowrap;
+  font-family: var(--mono); font-variant-numeric: var(--nums);
+}
+
+/* Poznámka */
+.pos-note {
+  padding: 6px 16px 8px 52px;
+  font-size: 7.5pt;
+  color: var(--text2);
+  font-style: italic;
+  font-weight: 400;
+  border-top: 1px solid var(--border);
+  background: rgba(184,132,42,.03);
+  position: relative;
+}
+.pos-note::before {
+  content: '💬';
+  position: absolute;
+  left: 30px;
+  font-style: normal;
+  font-size: 8pt;
+  opacity: .5;
+}
+
+/* Rekapitulace */
+.recapitulace {
+  margin-top: 24px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.recap-title {
+  background: var(--navy);
+  padding: 9px 20px;
+  font-size: 7pt;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.5);
+}
+.recap-rows {
+  background: white;
+  padding: 14px 20px;
+}
+.recap-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 9pt;
+}
+.recap-row:last-child { border-bottom: none; }
+.recap-row .rl { color: var(--text2); font-weight: 500; }
+.recap-row .rv {
+  font-size: 10.5pt;
+  font-weight: 500;
+  color: var(--navy);
+  font-family: var(--mono); font-variant-numeric: var(--nums);
+}
+.recap-row .rv.disc { color: var(--gold); }
+.recap-row-disc {
+  border-left: 2px solid rgba(184,132,42,.4);
+  margin-left: 8px;
+  padding-left: 8px !important;
+  background: rgba(184,132,42,.03);
+}
+.recap-row-disc .rl { color: var(--gold) !important; font-weight: 500 !important; }
+.recap-row-base {
+  border-top: 2px solid var(--border2) !important;
+  margin-top: 4px;
+  padding-top: 8px !important;
+  font-weight: 600 !important;
+}
+.recap-row-base .rl { color: var(--navy) !important; font-weight: 600 !important; }
+.recap-row-base .rv { font-weight: 700 !important; }
+.recap-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+  background: var(--navy);
+  position: relative;
+  overflow: hidden;
+}
+.recap-total::after {
+  content: '';
+  position: absolute;
+  right: -10px;
+  top: -10px;
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  border: 1px solid rgba(184,132,42,.2);
+}
+.recap-total .rtl {
+  font-size: 7.5pt;
+  font-weight: 600;
+  color: rgba(255,255,255,.5);
+  text-transform: uppercase;
+  letter-spacing: .1em;
+}
+.recap-total .rtv {
+  font-size: 20pt;
+  font-weight: 800;
+  color: var(--gold3);
+  letter-spacing: -.02em;
+  position: relative;
+  z-index: 1;
+  font-family: var(--mono); font-variant-numeric: var(--nums);
+  text-shadow: 0 0 18px rgba(232,200,122,.35);
+}
+
+/* Zápatí */
+.page-footer {
+  padding: 10px 40px;
+  border-top: 2px solid var(--gold-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  align-items: center;
+  flex-shrink: 0;
+  background: var(--cream);
+}
+.page-footer .pf-left,
+.page-footer .pf-right {
+  font-size: 7pt;
+  color: var(--text3);
+  font-weight: 300;
+}
+
+/* ══════════════════════════════════
+   PODMÍNKY
+══════════════════════════════════ */
+.terms-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--border);
+}
+.terms-block {
+  background: white;
+  padding: 10px 14px;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  position: relative;
+}
+.terms-block:nth-child(even) { background: var(--cream); }
+/* Zlatý top-border na každém bloku */
+.terms-block::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, var(--gold-border), transparent);
+}
+.terms-icon {
+  flex-shrink: 0;
+  margin-top: 2px;
+  width: 26px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  color: var(--gold);
+}
+.terms-icon svg { width: 18px; height: 18px; }
+.terms-content h4 {
+  font-size: 7.5pt;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 6px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  padding-bottom: 4px;
+  border-bottom: 1.5px solid var(--gold-border);
+  display: inline-block;
+}
+.terms-content p {
+  font-size: 7.5pt;
+  color: var(--text2);
+  line-height: 1.45;
+  font-weight: 300;
+}
+.terms-content strong { color: var(--navy); font-weight: 700; }
+
+/* ══════════════════════════════════
+   PRINT
+══════════════════════════════════ */
+/* Fixní záhlaví a zápatí pro tisk — opakuje se na každé stránce */
+/* print-footer odstraněn — používáme statické .page-footer na každé sekci */
+@media print {
+  body { background: white; font-size: 9pt; }
+  .page-wrap { max-width: 100%; margin: 0; box-shadow: none; border-radius: 0; }
+  @page { size: A4; margin: 0 0 14mm 0; }
+  .page-header { display: none !important; }
+  .spec-body { padding: 4mm 0 !important; }
+  .spec-page { padding: 0 !important; }
+  .pos-card td { border-left: none !important; border-right: none !important; }
+  .cover { min-height: 100vh; page-break-after: always; }
+  .spec-page:first-of-type { page-break-before: always; }
+  .spec-page:last-of-type { page-break-before: always; }
+  .no-print { display: none !important; }
+  .pos-card { break-inside: avoid; page-break-inside: avoid; margin-bottom: 2px; }
+  .pos-breakdown { break-inside: avoid; page-break-inside: avoid; }
+  .recapitulace { break-inside: avoid; page-break-inside: avoid; page-break-before: auto; }
+  .recap-total { break-inside: avoid; }
+  .page-footer { break-inside: avoid; }
+  /* Centrování obsahu v tisku */
+  .page-wrap { margin: 0 auto; }
+  /* Počítadlo stránek */
+  body { counter-reset: page; }
+  .spec-page, .cover { counter-increment: page; }
+  /* Fixní zápatí na každé stránce */
+  .print-footer {
+    display: flex;
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    height: 8mm;
+    align-items: center;
+    justify-content: center;
+    padding: 0 40px;
+    font-size: 6.5pt;
+    color: var(--text3);
+    border-top: 1px solid var(--border);
+    background: white;
+    z-index: 9999;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .print-footer span { flex: 1; }
+  .print-footer span:nth-child(2) { text-align: center; }
+  .print-footer span:last-child { text-align: right; }
+  /* Spec tabulka — thead se opakuje na každé stránce */
+  .spec-table { width: 100%; border-collapse: collapse; }
+  .spec-table thead { display: table-header-group; }
+  .spec-table thead tr {
+    background: var(--navy) !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .spec-table tbody tr { break-inside: avoid; page-break-inside: avoid; }
+
+  .cover-top, .page-header, .spec-table-header,
+  .recap-title, .recap-total {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .cover-top    { background: var(--navy) !important; }
+  .page-header  { background: var(--navy) !important; }
+  .spec-table-header { background: var(--navy) !important; }
+  .recap-title  { background: var(--navy) !important; }
+  .recap-total  { background: var(--navy) !important; }
+  .cover-gold-line, .page-header-gold {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .pos-card:nth-child(even) td {
+    background: var(--cream) !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .cover-about-inner {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .meta-item {
+    background: var(--cream) !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .page-footer {
+    background: var(--cream) !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .terms-block:nth-child(even) {
+    background: var(--cream) !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .cover-watermark {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .pos-card { break-inside: avoid; }
+  .terms-block { break-inside: avoid; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/* ══════════════════════════════════
+   SCREEN CONTROLS
+══════════════════════════════════ */
+.preview-controls {
+  position: fixed;
+  top: 14px;
+  right: 14px;
+  display: flex;
+  gap: 8px;
+  z-index: 999;
+}
+.preview-controls button {
+  font-family: var(--sans); font-weight: 400;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 9px 18px;
+  border-radius: 24px;
+  border: none;
+  cursor: pointer;
+  transition: all .15s;
+  letter-spacing: .02em;
+}
+.btn-print { background: var(--gold); color: white; box-shadow: 0 2px 8px rgba(184,132,42,.4); }
+.btn-print:hover { background: var(--gold2); }
+.btn-back  { background: var(--navy); color: white; }
+.btn-back:hover  { background: var(--navy2); }
+.btn-pdf { background: var(--navy); color: white; box-shadow: 0 2px 8px rgba(20,20,64,.3); }
+.btn-pdf:hover { background: var(--navy2); }
+
+.pos-sub-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0;
+  font-size: 7.5pt;
+  color: var(--text2);
+  margin-top: 2px;
+  line-height: 1.4;
+}
+.pos-sub-row:has(.pos-sub-label[style*="color:var(--text3)"]) {
+  border-left: 2px solid rgba(184,132,42,.4);
+  margin-left: 8px;
+  padding-left: 6px;
+}
+
+.pos-sub-label {
+  font-weight: 700;
+  color: var(--text2);
+  white-space: nowrap;
+  min-width: 52px;
+  flex-shrink: 0;
+  margin-right: 6px;
+  font-size: 8pt;
+}
+.pos-sub-val {
+  font-weight: 400;
+  flex: 1;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  justify-content: space-between;
+  min-width: 0;
+}
+.pos-sub-val > span:first-child {
+  flex: 1 1 auto;
+  min-width: 0;
+  line-height: 1.4;
+}
+.pos-sub-price {
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.pos-sub-price-gold { color: #b8842a; }
+
+/* ── Breakdown tabulka pod hlavní řádek ── */
+.pos-breakdown {
+  padding: 4px 40px 8px 112px;
+  font-size: 7.5pt;
+  color: var(--text2);
+  overflow: hidden;
+}
+.pos-bd-row {
+  display: grid;
+  grid-template-columns: 1fr 120px 90px;
+  gap: 4px;
+  padding: 3px 0;
+  border-bottom: 1px dotted var(--border);
+  border-left: 2px solid var(--gold-border);
+  padding-left: 8px;
+  align-items: baseline;
+}
+.pos-bd-row:last-child { border-bottom: none; }
+.pos-bd-name { font-weight: 600; color: var(--text2); }
+.pos-bd-name small { font-weight: 400; color: var(--text3); font-size: 7pt; margin-left: 4px; }
+.pos-bd-calc { text-align: right; color: var(--text3); font-size: 7pt; white-space: nowrap; font-family: var(--mono); font-variant-numeric: var(--nums); overflow: hidden; text-overflow: ellipsis; }
+.pos-bd-price { text-align: right; font-weight: 700; color: #b8842a; white-space: nowrap; font-family: var(--mono); font-variant-numeric: var(--nums); overflow: hidden; }
+.pos-bd-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pos-bd-total {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  padding: 6px 10px 5px;
+  margin-top: 4px;
+  background: rgba(184,132,42,.06);
+  border: 1px solid var(--gold-border);
+  border-radius: 3px;
+}
+.pos-bd-total-label { font-weight: 800; font-size: 8pt; color: var(--gold); }
+.pos-bd-total-val { font-weight: 800; font-size: 9.5pt; color: var(--gold); text-align: right; font-family: var(--mono); font-variant-numeric: var(--nums); }
+.pos-bd-disc { color: var(--gold); font-weight: 600; font-style: italic; font-size: 7pt; padding-left: 12px; }
+.zar-tl {
+  display: inline-block;
+  padding: 1px 6px;
+  background: rgba(184,132,42,.14);
+  border: 1px solid rgba(184,132,42,.45);
+  border-radius: 3px;
+  color: #8a5e12;
+  font-weight: 800;
+  font-size: 8.5pt;
+  letter-spacing: .02em;
+}
+.pos-sub-price-gray { color: #888; }
+
+.pos-atyp-badge {
+  display: inline-block;
+  font-size: 7.5pt;
+  font-weight: 600;
+  color: #b8842a;
+  background: rgba(184,132,42,.1);
+  border: 1px solid rgba(184,132,42,.3);
+  border-radius: 4px;
+  padding: 1px 6px;
+  margin-top: 3px;
+}
+
+.recap-sub .rl { color: var(--text3); font-weight: 300; font-size: 8.5pt; }
+.recap-sub .rv { color: var(--text2); font-size: 9pt; }
+</style>
+</head>
+<body>
+
+<!-- Fixní zápatí pro tisk -->
+<div class="print-footer">
+  <span id="pf-left2"></span>
+  <span id="pf-center2"></span>
+  <span id="pf-right2"></span>
+</div>
+
+<div class="preview-controls no-print">
+  <button class="btn-back" onclick="window.close()">← Zpět</button>
+  <button class="btn-pdf" onclick="exportPDF()">📄 Export PDF</button>
+  <button class="btn-print" onclick="showPrintTip()">🖨 Tisk</button>
+</div>
+
+<!-- PDF tip dialog -->
+<div id="pdf-tip" style="display:none;position:fixed;inset:0;background:rgba(20,20,64,.6);z-index:9999;align-items:center;justify-content:center;backdrop-filter:blur(4px);">
+  <div style="background:white;border-radius:12px;padding:32px 36px;max-width:440px;box-shadow:0 24px 80px rgba(0,0,0,.25);font-family:'Plus Jakarta Sans',sans-serif;">
+    <div style="font-size:26px;margin-bottom:14px">📄</div>
+    <h3 style="font-size:15px;font-weight:800;color:#141440;margin-bottom:8px">Uložit jako PDF</h3>
+    <p style="font-size:12px;color:#3a3d6a;line-height:1.65;margin-bottom:14px">V tiskovém dialogu zvol <strong>Uložit jako PDF</strong> místo tiskárny a nastav:</p>
+    <div style="background:#faf8f4;border:1px solid #e5e0d8;border-radius:8px;padding:13px 16px;margin-bottom:20px;font-size:11px;color:#141440;line-height:2;">
+      <strong>Cílová tiskárna:</strong> Uložit jako PDF<br>
+      <strong>Formát:</strong> A4<br>
+      <strong>Okraje:</strong> Žádné (nebo minimální)<br>
+      <strong>Chrome / Edge:</strong> Více nastavení → zrušit <em>Záhlaví a zápatí</em><br>
+      <strong>Safari:</strong> Automaticky čisté ✓
+    </div>
+    <div style="display:flex;gap:10px;justify-content:flex-end">
+      <button onclick="document.getElementById('pdf-tip').style.display='none'"
+        style="font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;font-weight:600;padding:8px 18px;border-radius:20px;border:1.5px solid #e5e0d8;background:white;cursor:pointer;color:#3a3d6a">
+        Zrušit
+      </button>
+      <button onclick="document.getElementById('pdf-tip').style.display='none';window.print()"
+        style="font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;font-weight:700;padding:8px 22px;border-radius:20px;border:none;background:#141440;color:white;cursor:pointer;">
+        Otevřít dialog tisku
+      </button>
+    </div>
+  </div>
+</div>
+<div id="print-tip" style="display:none;position:fixed;inset:0;background:rgba(20,20,64,.6);z-index:9999;align-items:center;justify-content:center;backdrop-filter:blur(4px);">
+  <div style="background:white;border-radius:12px;padding:32px 36px;max-width:420px;box-shadow:0 24px 80px rgba(0,0,0,.25);font-family:'Plus Jakarta Sans',sans-serif;">
+    <div style="font-size:26px;margin-bottom:14px">🖨️</div>
+    <h3 style="font-size:15px;font-weight:800;color:#141440;margin-bottom:8px">Před tiskem</h3>
+    <p style="font-size:12px;color:#3a3d6a;line-height:1.65;margin-bottom:14px">Pro čistý výsledek bez záhlaví prohlížeče v dialogu tisku zvol:</p>
+    <div style="background:#faf8f4;border:1px solid #e5e0d8;border-radius:8px;padding:13px 16px;margin-bottom:20px;font-size:11px;color:#141440;line-height:1.9;">
+      <strong>Chrome / Edge:</strong> Více nastavení → zrušit <em>Záhlaví a zápatí</em><br>
+      <strong>Firefox:</strong> Možnosti stránky → vše na <em>—prázdné—</em><br>
+      <strong>Safari:</strong> Automaticky čisté ✓
+    </div>
+    <div style="display:flex;gap:10px;justify-content:flex-end">
+      <button onclick="document.getElementById('print-tip').style.display='none'"
+        style="font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;font-weight:600;padding:8px 18px;border-radius:20px;border:1.5px solid #e5e0d8;background:white;cursor:pointer;color:#3a3d6a">
+        Zrušit
+      </button>
+      <button onclick="document.getElementById('print-tip').style.display='none';window.print()"
+        style="font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;font-weight:700;padding:8px 22px;border-radius:20px;border:none;background:#b8842a;color:white;cursor:pointer;">
+        Tisknout
+      </button>
+    </div>
+  </div>
+</div>
+<script>function showPrintTip(){
+  if(window.electronAPI?.printPreviewPdf){
+    const offernum = document.getElementById('cv-offernum')?.textContent?.trim() || 'nabidka';
+    window.electronAPI.printPreviewPdf('FLODO_nabidka_' + offernum + '.pdf');
+    return;
+  }
+  document.getElementById('print-tip').style.display='flex';
+}
+function exportPDF(){
+  const offernum = document.getElementById('cv-offernum')?.textContent?.trim() || 'nabidka';
+  // Vždy použij exportPdf = save dialog s výběrem umístění
+  if(window.electronAPI?.exportPdf){
+    window.electronAPI.exportPdf(offernum).then(res=>{
+      if(res && res.success){
+        // PDF uloženo — nic dalšího nepotřeba, Electron otevře soubor
+      }
+    });
+    return;
+  }
+  // Fallback pro non-Electron (browser)
+  document.getElementById('pdf-tip').style.display='flex';
+}
+</script>
+
+<div class="page-wrap">
+
+  <!-- ══ STRANA 1: TITULNÍ ══ -->
+  <div class="cover">
+
+    <!-- Navy záhlaví s logem -->
+    <div class="cover-top">
+      <div class="cover-top-inner">
+        <div class="logo-row">
+          <div class="cover-logo" id="cover-logo"></div>
+          <div class="logo-divider"></div>
+          <span class="logo-tagline">Dodávka a montáž dveří</span>
+        </div>
+        <div class="cover-badge">
+          <span class="cover-badge-label">Cenová nabídka</span>
+          <span class="cover-badge-num" id="cv-offernum">—</span>
+        </div>
+      </div>
+    </div>
+    <div class="cover-gold-line"></div>
+
+    <!-- Watermark logo na pozadí -->
+    <div class="cover-watermark" id="cover-watermark" style="pointer-events:none;"></div>
+
+    <div class="cover-body">
+
+      <!-- Serif nadpis -->
+      <div class="cover-headline">
+        <h1>Dveře přesně<br>podle <em>vás.</em></h1>
+        <p class="subtitle">Připravili jsme pro vás cenovou nabídku na dodávku a montáž interiérových dveří.</p>
+      </div>
+
+      <!-- Zlatý oddělovač s diamantem -->
+      <div class="gold-rule"><div class="gold-rule-diamond"></div></div>
+
+      <!-- Zákazník + firma -->
+      <div class="cover-parties">
+        <div class="party-block">
+          <span class="party-label">Zákazník</span>
+          <div class="party-name" id="cv-customer">—</div>
+          <div class="party-detail" id="cv-customer-detail"></div>
+        </div>
+        <div class="party-divider"></div>
+        <div class="party-block">
+          <span class="party-label">Dodavatel</span>
+          <div class="party-name" id="cv-firm-name">—</div>
+          <div class="party-detail" id="cv-firm-detail"></div>
+        </div>
+      </div>
+
+      <!-- Meta -->
+      <div class="cover-meta">
+        <div class="meta-item"><span class="meta-label">Datum</span><span class="meta-val" id="cv-date">—</span></div>
+        <div class="meta-item"><span class="meta-label">Platnost do</span><span class="meta-val" id="cv-valid">—</span></div>
+        <div class="meta-item"><span class="meta-label">Počet pozic</span><span class="meta-val" id="cv-count">—</span></div>
+        <div class="meta-item"><span class="meta-label">Sazba DPH</span><span class="meta-val" id="cv-vat">—</span></div>
+      </div>
+
+      <!-- O FLODO -->
+      <div class="cover-about">
+        <div class="cover-about-inner">
+          <p>FLODO vzniklo z jednoduché myšlenky – dělat věci pořádně a s úsměvem. Specializujeme se na dodávku a montáž dveří a podlah. Naší prioritou je precizní práce, čistý výsledek a spokojenost každého zákazníka. Ke každé zakázce přistupujeme s respektem k prostoru i času klienta.</p>
+          <p>Věříme, že kvalitně odvedená práce dělá domov skutečně dokonalým. Rádi poradíme od výběru až po závěrečné zametnutí – ať řešíte rekonstrukci nebo novostavbu.</p>
+        </div>
+
+        <div class="cover-footer">
+          <div class="firm-contact" id="cv-firm-contact"></div>
+          <div class="cover-total-preview">
+            <span class="total-label">Celková cena vč. DPH</span>
+            <div class="total-val" id="cv-total">—</div>
+            <span class="total-note" id="cv-total-note"></span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══ STRANA 2: SPECIFIKACE ══ -->
+  <div class="spec-page page-break">
+    <div class="page-header">
+      <div class="logo-row">
+        <div id="spec-logo"></div>
+        <div class="logo-divider"></div>
+        <img id="company-logo-spec" src="" alt=""
+             style="height:20px;width:auto;display:none;opacity:.7"
+             onerror="this.style.display='none'">
+        <span class="logo-tagline">Dodávka a montáž dveří</span>
+      </div>
+      <div class="page-header-info">
+        <div class="hi-main" id="sh-offernum"></div>
+        <div class="hi-sub" id="sh-customer"></div>
+      </div>
+    </div>
+    <div class="page-header-gold"></div>
+    <div class="spec-body">
+      <div class="spec-section-title">Specifikace pozic</div>
+      <table class="spec-table">
+        <thead>
+          <tr class="spec-table-header">
+            <th>#</th><th>Popis</th>
+            <th>Rozměr</th><th>Ks</th><th>Cena/ks</th><th>Celkem</th>
+          </tr>
+        </thead>
+        <tbody id="spec-items"></tbody>
+      </table>
+      <div id="recapitulace"></div>
+    </div>
+    <div class="page-footer">
+      <div class="pf-left" id="pf-firm"></div>
+      <div class="pf-center" style="font-size:7pt;color:var(--text3)">Strana 2 / 3</div>
+      <div class="pf-right" id="pf-offer"></div>
+    </div>
+  </div>
+
+  <!-- ══ STRANA 3: PODMÍNKY ══ -->
+  <div class="spec-page page-break">
+    <div class="page-header">
+      <div class="logo-row">
+        <div id="terms-logo"></div>
+        <div class="logo-divider"></div>
+        <img id="company-logo-terms" src="" alt=""
+             style="height:20px;width:auto;display:none;opacity:.7"
+             onerror="this.style.display='none'">
+        <span class="logo-tagline">Dodávka a montáž dveří</span>
+      </div>
+      <div class="page-header-info">
+        <div class="hi-main" id="terms-offernum"></div>
+        <div class="hi-sub">Všeobecné podmínky montáže</div>
+      </div>
+    </div>
+    <div class="page-header-gold"></div>
+    <div class="spec-body">
+      <div class="spec-section-title">Podmínky dodávky a montáže</div>
+      <div class="terms-grid">
+
+        <div class="terms-block">
+          <div class="terms-icon" style="color:var(--gold);display:flex;align-items:center;justify-content:center;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="16" height="16"><path d="M2 22L22 2M2 22h10M2 22V12" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="terms-content">
+            <h4>Připravenost stavby</h4>
+            <p>Stavební otvory musí být před montáží dokončeny, vyzrálé a v souladu s dohodnutými rozměry. Omítky, obklady a podlahy v bezprostředním okolí otvorů musí být hotovy nejméně ze 90 %. Odchylka rozměrů otvoru od zaměření nesmí přesáhnout ±5 mm. Pokud by zákazník prováděl úpravy po zaměření, je možné změnu nahlásit nejpozději do 3 dnů od uhrazení zálohové faktury — pozdější změny již nemohou být akceptovány. Při větší odchylce rozměrů otvoru si vyhrazujeme právo fakturovat zákazníkovi náklady na novou zárubeň vhodnou pro daný otvor.</p>
+          </div>
+        </div>
+
+        <div class="terms-block">
+          <div class="terms-icon" style="color:var(--gold);display:flex;align-items:center;justify-content:center;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="16" height="16"><path d="M12 9V3M12 15a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm0 0V9" stroke-linecap="round" stroke-linejoin="round"/><rect x="9" y="2" width="6" height="13" rx="3" stroke-linecap="round"/></svg></div>
+          <div class="terms-content">
+            <h4>Podmínky prostředí</h4>
+            <p>Dveře jsou výrobky na bázi dřeva citlivé na vlhkost a teplotu. Před montáží musí být relativní vlhkost vzduchu v místnosti 45–65 % a teplota min. +15 °C. Do prostor s vyšší nebo trvalou vlhkostí (koupelny, prádelny, prostory s klimatickým rozdílem) doporučujeme speciálně upravené provedení — konzultujte s námi při objednávce.</p>
+          </div>
+        </div>
+
+        <div class="terms-block">
+          <div class="terms-icon" style="color:var(--gold);display:flex;align-items:center;justify-content:center;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="16" height="16"><path d="M1 3h13v13H1zM14 8h4l3 3v5h-7V8z" stroke-linecap="round" stroke-linejoin="round"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div>
+          <div class="terms-content">
+            <h4>Dodací lhůta a termín montáže</h4>
+            <p>Standardní dodací lhůta interiérových dveří je 4–6 týdnů od potvrzení objednávky a složení zálohy. Přesný termín montáže je sjednán po potvrzení přijaté zálohy a poskytnutí informací od výrobce. Termín montáže je závazný pro obě strany — v případě změny je nutné ji nahlásit minimálně 7 dní předem. V krajních případech, zejména z důvodu nemoci, nejpozději 48 hodin před montáží.</p>
+          </div>
+        </div>
+
+        <div class="terms-block">
+          <div class="terms-icon" style="color:var(--gold);display:flex;align-items:center;justify-content:center;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="16" height="16"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="terms-content">
+            <h4>Průběh montáže a vícepráce</h4>
+            <p>Montáž zahrnuje osazení zárubn do stavebního otvoru, nasazení dveřního křídla, montáž kování a dalších doplňků dle výběru zákazníka a vzájemné dohody, a závěrečné seřízení k plné funkčnosti. Zákazník zajistí volný přístup k montážním otvorům a přívod elektrické energie 230 V pro nářadí. Pokud je vícepráce zjistitelná předem, zákazníka o ní informujeme a dohodneme se na ceně. Zjistí-li se až při montáži, bude doúčtována k závěrečné faktuře.</p>
+          </div>
+        </div>
+
+        <div class="terms-block">
+          <div class="terms-icon" style="color:var(--gold);display:flex;align-items:center;justify-content:center;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="16" height="16"><path d="M12 2c0 6-6 8-6 13a6 6 0 0 0 12 0c0-5-6-7-6-13z" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12c0 3-2 4-2 6a2 2 0 0 0 4 0c0-2-2-3-2-6z" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="terms-content">
+            <h4>Protipožární dveře</h4>
+            <p>Montáž protipožárních dveří (EI30) provádí výhradně certifikovaný pracovník s oprávněním pro montáž požárně bezpečnostních zařízení. Součástí předání je předávací protokol a doklad o montáži dle vyhl. č. 202/1999 Sb. Vrtání otvorů do dveřního křídla je přípustné pouze pro prvky odsouhlasené výrobcem — svévolnou úpravou zaniká certifikace požární odolnosti.</p>
+          </div>
+        </div>
+
+        <div class="terms-block">
+          <div class="terms-icon" style="color:var(--gold);display:flex;align-items:center;justify-content:center;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="16" height="16"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 4 12 14.01l-3-3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="terms-content">
+            <h4>Předání a reklamace</h4>
+            <p>Po dokončení montáže provedeme společně s Vámi přejímku — zkontrolujeme funkčnost, vizuální stav a seřízení. Zákazník potvrdí předání podpisem předávacího protokolu. Záruční doba na dveře i montáž je <strong>24 měsíců</strong> od předání. Případné reklamace řešíme do 2 pracovních dnů od nahlášení — technik přijede v domluvený čas.</p>
+          </div>
+        </div>
+
+        <div class="terms-block">
+          <div class="terms-icon" style="color:var(--gold);display:flex;align-items:center;justify-content:center;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="16" height="16"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20" stroke-linecap="round"/></svg></div>
+          <div class="terms-content">
+            <h4>Platební podmínky</h4>
+            <p>Záloha ve výši <strong>70 %</strong> ceny je splatná na základě zálohové faktury — její uhrazení je pro nás potvrzením objednávky a od tohoto okamžiku běží dodací lhůta. Doplatek <strong>30 %</strong> je splatný do 14 dní po montáži a předání díla. V případě prodlení s úhradou doplatku si vyhrazujeme právo účtovat zákonný úrok z prodlení a pozastavit případné záruční servisní zásahy do doby úplného uhrazení. Platba v hotovosti nebo bankovním převodem.</p>
+          </div>
+        </div>
+
+        <div class="terms-block">
+          <div class="terms-icon" style="color:var(--gold);display:flex;align-items:center;justify-content:center;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="16" height="16"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 5a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="terms-content">
+            <h4>Sazba DPH</h4>
+            <p>Dodávka interiérových dveří včetně montáže do soukromého bytu nebo rodinného domu podléhá snížené sazbě DPH <strong>12 %</strong>. Pro komerční prostory, novostavby bytových domů a průmyslové objekty platí základní sazba <strong>21 %</strong>. Sazba DPH závisí na charakteru stavby — v případě nejasností konzultujte s námi před podpisem smlouvy.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+    <div class="page-footer">
+      <div class="pf-left" id="terms-firm"></div>
+      <div class="pf-center" style="font-size:7pt;color:var(--text3)">Strana 3 / 3</div>
+      <div class="pf-right" id="terms-offer"></div>
+    </div>
+  </div>
+
+</div><!-- /page-wrap -->
+
+<script>
+const LOGO_N=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 275 115"><g fill="#141440" transform="translate(-160,-368)"><path transform="matrix(1,0,0,-1,321.8047,461.1213)" d="M0 0C0-1.751-1.419-3.17-3.17-3.17-4.921-3.17-6.34-1.751-6.34 0-6.34 1.751-4.921 3.17-3.17 3.17-1.419 3.17 0 1.751 0 0" fill="#141440"/>
+<path transform="matrix(1,0,0,-1,378.873,468.7883)" d="M0 0V15.038H8.852V13.813H1.311V8.271H8.292V7.067H1.311V1.226H9.087V0Z" fill="#141440"/>
+<path transform="matrix(1,0,0,-1,399.4502,449.3254)" d="M0 0 1.761-1.998 3.522 0H4.919L2.277-2.923H1.245L-1.396 0Z" fill="#141440"/>
+<path transform="matrix(1,0,0,-1,398.334,461.8918)" d="M0 0V6.896H4.123C6.508 6.896 7.925 5.585 7.925 3.458 7.925 1.31 6.508 0 4.123 0ZM5.412-1.139C7.774-.73 9.258 .966 9.258 3.458 9.258 6.315 7.281 8.141 4.252 8.141H-1.311V-6.896H0V-1.247H3.887C5.233-3.13 6.579-5.013 7.925-6.896H9.494C8.134-4.977 6.773-3.058 5.412-1.139" fill="#141440"/>
+<path transform="matrix(1,0,0,-1,417.2666,468.7883)" d="M0 0V15.038H8.852V13.813H1.311V8.271H8.292V7.067H1.311V1.226H9.087V0Z" fill="#141440"/>
+<path transform="matrix(1,0,0,-1,343.4141,467.54124)" d="M0 0H-3.438V12.545H-.042C3.974 12.545 6.487 10.096 6.487 6.271 6.487 2.449 3.995 0 0 0M0 13.79H-4.748V-1.247H0C4.79-1.247 7.819 1.74 7.819 6.271 7.819 10.805 4.79 13.79 0 13.79" fill="#141440"/>
+<path transform="matrix(1,0,0,-1,363.7041,468.7883)" d="M0 0-6.036 15.038H-4.64L.624 1.806 2.878 7.52 5.887 15.038H7.261L1.246 0Z" fill="#141440"/>
+<path transform="matrix(1,0,0,-1,294.0063,463.2668)" d="M0 0-5.692 9.517H-4.189L.667 1.396 5.5 9.517H6.981L1.289 .042V-5.521H0Z" fill="#141440"/>
+<path transform="matrix(1,0,0,-1,278.9922,468.78733)" d="M0 0V7.046H-8.807V0H-10.117V15.037H-8.807V8.292H0V15.037H1.311V0Z" fill="#141440"/>
+<path transform="matrix(1,0,0,-1,251.6899,463.80393)" d="M0 0 3.394 8.271 6.809 0ZM4.017 10.053H2.771L-3.459-4.984H-2.063L-.516-1.203H7.303L8.871-4.984H10.246Z" fill="#141440"/>
+<path transform="matrix(1,0,0,-1,233.4507,468.7883)" d="M0 0V15.038H1.311V1.247H8.937V0Z" fill="#141440"/>
+<path transform="matrix(1,0,0,-1,216.9756,467.54124)" d="M0 0H-3.438V12.545H-.043C3.974 12.545 6.487 10.096 6.487 6.271 6.487 2.449 3.995 0 0 0M0 13.79H-4.747V-1.247H0C4.79-1.247 7.819 1.74 7.819 6.271 7.819 10.805 4.79 13.79 0 13.79" fill="#141440"/>
+<path transform="matrix(1,0,0,-1,195.604,467.7561)" d="M0 0C-3.802 0-6.423 2.642-6.423 6.487-6.423 10.354-3.802 12.974 0 12.974 3.824 12.974 6.444 10.354 6.444 6.487 6.444 2.642 3.824 0 0 0M0 14.284C-4.575 14.284-7.755 11.084-7.755 6.487-7.755 1.891-4.575-1.311 0-1.311 4.597-1.311 7.755 1.891 7.755 6.487 7.755 11.084 4.597 14.284 0 14.284" fill="#141440"/>
+<path transform="matrix(1,0,0,-1,173.7817,462.42893)" d="M0 0H-3.438V7.433H0C2.813 7.433 4.252 6.165 4.252 3.716 4.252 1.268 2.813 0 0 0M.021 8.679H-4.747V-6.358H-3.438V-1.203H.021C3.501-1.203 5.563 .623 5.563 3.737 5.563 6.853 3.501 8.679 .021 8.679" fill="#141440"/>
+<path transform="matrix(1,0,0,-1,427.2051,376.3528)" d="M0 0C0 2.214-1.796 4.009-4.01 4.009H-104.211C-106.425 4.009-108.221 2.214-108.221 0-108.221-2.215-106.425-4.01-104.211-4.01H-4.01C-1.796-4.01 0-2.215 0 0" fill="#141440"/>
+<path transform="matrix(1,0,0,-1,306.1406,434.428)" d="M0 0C0 2.214-1.795 4.01-4.01 4.01H-132.954C-135.168 4.01-136.963 2.214-136.963 0-136.963-2.215-135.168-4.01-132.954-4.01H-4.01C-1.795-4.01 0-2.215 0 0" fill="#141440"/>
+<path transform="matrix(1,0,0,-1,412.9678,417.24394)" d="M0 0C-.135-.733-.337-1.454-.609-2.146-.873-2.817-1.203-3.461-1.597-4.064-1.983-4.656-2.431-5.209-2.931-5.709-3.429-6.208-3.98-6.654-4.571-7.04-5.171-7.43-5.811-7.758-6.476-8.021-7.16-8.291-7.872-8.491-8.597-8.625-9.353-8.763-10.121-8.83-10.89-8.83-11.658-8.83-12.426-8.763-13.181-8.625-13.903-8.491-14.613-8.291-15.296-8.02-15.958-7.757-16.595-7.428-17.19-7.037-17.777-6.651-18.325-6.204-18.82-5.704-19.315-5.204-19.758-4.65-20.14-4.058-20.529-3.454-20.854-2.81-21.115-2.141-21.384-1.448-21.582-.728-21.715 .003-21.854 .772-21.919 1.553-21.919 2.334-21.919 3.115-21.854 3.896-21.715 4.665-21.582 5.396-21.384 6.116-21.115 6.809-20.854 7.478-20.529 8.123-20.14 8.726-19.758 9.318-19.315 9.872-18.82 10.373-18.325 10.872-17.777 11.319-17.19 11.705-16.595 12.096-15.958 12.425-15.296 12.688-14.613 12.958-13.903 13.159-13.181 13.292-12.426 13.432-11.658 13.498-10.89 13.498-10.121 13.498-9.353 13.432-8.597 13.292-7.872 13.159-7.16 12.959-6.476 12.689-5.811 12.427-5.171 12.098-4.571 11.708-3.98 11.322-3.429 10.876-2.931 10.377-2.431 9.877-1.983 9.325-1.597 8.732-1.203 8.129-.873 7.485-.609 6.815-.337 6.122-.135 5.401 0 4.668 .141 3.899 .208 3.117 .208 2.334 .208 1.552 .141 .769 0 0M-10.89 26.87C-26.283 26.87-36.904 16.719-36.904 2.334-36.904-12.051-26.283-22.202-10.89-22.202 4.571-22.202 15.192-12.051 15.192 2.334 15.192 16.719 4.571 26.87-10.89 26.87" fill="#141440"/>
+<path transform="matrix(1,0,0,-1,350.7236,417.19554)" d="M0 0C-.127-.712-.319-1.413-.586-2.085-.842-2.733-1.167-3.354-1.558-3.932-1.941-4.501-2.39-5.027-2.891-5.496-3.396-5.969-3.954-6.383-4.549-6.735-5.161-7.098-5.812-7.394-6.484-7.627-7.19-7.871-7.919-8.047-8.656-8.162-9.442-8.285-10.238-8.341-11.034-8.341H-17.09V12.912H-11.034C-10.24 12.912-9.445 12.857-8.659 12.737-7.923 12.623-7.195 12.451-6.49 12.209-5.817 11.979-5.167 11.686-4.554 11.327-3.958 10.978-3.398 10.565-2.894 10.095-2.391 9.627-1.942 9.102-1.558 8.533-1.167 7.955-.842 7.333-.585 6.683-.318 6.008-.126 5.304 .001 4.589 .136 3.829 .196 3.058 .196 2.286 .196 1.52 .135 .754 0 0M-10.563 25.812H-31.739V-21.242H-10.563C5.031-21.242 15.182-11.966 15.182 2.286 15.182 16.536 5.031 25.812-10.563 25.812" fill="#141440"/>
+<path transform="matrix(1,0,0,-1,291.7632,398.2048)" d="M0 0C-.134-.733-.336-1.454-.609-2.146-.873-2.817-1.203-3.461-1.596-4.064-1.982-4.656-2.43-5.209-2.93-5.709-3.428-6.208-3.98-6.654-4.571-7.04-5.17-7.43-5.809-7.759-6.475-8.021-7.159-8.291-7.871-8.491-8.595-8.625-9.351-8.764-10.12-8.83-10.889-8.83-11.657-8.83-12.425-8.764-13.18-8.624-13.902-8.491-14.613-8.291-15.295-8.02-15.958-7.757-16.594-7.428-17.19-7.037-17.777-6.65-18.325-6.204-18.819-5.704-19.315-5.204-19.758-4.65-20.14-4.058-20.529-3.454-20.854-2.81-21.114-2.141-21.384-1.448-21.582-.728-21.714 .003-21.853 .772-21.918 1.553-21.918 2.334-21.918 3.115-21.853 3.896-21.714 4.664-21.582 5.396-21.384 6.116-21.114 6.809-20.854 7.478-20.529 8.122-20.14 8.726-19.758 9.318-19.315 9.871-18.819 10.372-18.325 10.872-17.777 11.318-17.19 11.705-16.594 12.096-15.958 12.425-15.295 12.688-14.613 12.958-13.902 13.159-13.18 13.292-12.425 13.432-11.657 13.498-10.889 13.498-10.12 13.498-9.351 13.431-8.595 13.292-7.871 13.159-7.159 12.959-6.475 12.689-5.809 12.426-5.17 12.098-4.571 11.707-3.98 11.322-3.428 10.875-2.93 10.377-2.43 9.877-1.982 9.324-1.596 8.732-1.203 8.129-.873 7.484-.609 6.814-.336 6.122-.134 5.4 0 4.668 .141 3.898 .208 3.116 .208 2.334 .208 1.551 .141 .769 0 0M-10.889 26.87C-26.283 26.87-36.903 16.719-36.903 2.334-36.903-12.052-26.283-22.202-10.889-22.202 4.573-22.202 15.193-12.052 15.193 2.334 15.193 16.719 4.573 26.87-10.889 26.87" fill="#141440"/>
+<path transform="matrix(1,0,0,-1,246.4658,406.03294)" d="M0 0V-13.365H-34.149V33.689H-19.333V0H0V-13.365" fill="#141440"/>
+<path transform="matrix(1,0,0,-1,168.5547,419.39823)" d="M0 0V47.055H31.733V34.41H14.797V25.145H30.053V13.104H14.797V0Z" fill="#141440"/></g></svg>`;
+const LOGO_W=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 275 115"><g fill="#ffffff" transform="translate(-160,-368)"><path transform="matrix(1,0,0,-1,321.8047,461.1213)" d="M0 0C0-1.751-1.419-3.17-3.17-3.17-4.921-3.17-6.34-1.751-6.34 0-6.34 1.751-4.921 3.17-3.17 3.17-1.419 3.17 0 1.751 0 0" fill="#ffffff"/>
+<path transform="matrix(1,0,0,-1,378.873,468.7883)" d="M0 0V15.038H8.852V13.813H1.311V8.271H8.292V7.067H1.311V1.226H9.087V0Z" fill="#ffffff"/>
+<path transform="matrix(1,0,0,-1,399.4502,449.3254)" d="M0 0 1.761-1.998 3.522 0H4.919L2.277-2.923H1.245L-1.396 0Z" fill="#ffffff"/>
+<path transform="matrix(1,0,0,-1,398.334,461.8918)" d="M0 0V6.896H4.123C6.508 6.896 7.925 5.585 7.925 3.458 7.925 1.31 6.508 0 4.123 0ZM5.412-1.139C7.774-.73 9.258 .966 9.258 3.458 9.258 6.315 7.281 8.141 4.252 8.141H-1.311V-6.896H0V-1.247H3.887C5.233-3.13 6.579-5.013 7.925-6.896H9.494C8.134-4.977 6.773-3.058 5.412-1.139" fill="#ffffff"/>
+<path transform="matrix(1,0,0,-1,417.2666,468.7883)" d="M0 0V15.038H8.852V13.813H1.311V8.271H8.292V7.067H1.311V1.226H9.087V0Z" fill="#ffffff"/>
+<path transform="matrix(1,0,0,-1,343.4141,467.54124)" d="M0 0H-3.438V12.545H-.042C3.974 12.545 6.487 10.096 6.487 6.271 6.487 2.449 3.995 0 0 0M0 13.79H-4.748V-1.247H0C4.79-1.247 7.819 1.74 7.819 6.271 7.819 10.805 4.79 13.79 0 13.79" fill="#ffffff"/>
+<path transform="matrix(1,0,0,-1,363.7041,468.7883)" d="M0 0-6.036 15.038H-4.64L.624 1.806 2.878 7.52 5.887 15.038H7.261L1.246 0Z" fill="#ffffff"/>
+<path transform="matrix(1,0,0,-1,294.0063,463.2668)" d="M0 0-5.692 9.517H-4.189L.667 1.396 5.5 9.517H6.981L1.289 .042V-5.521H0Z" fill="#ffffff"/>
+<path transform="matrix(1,0,0,-1,278.9922,468.78733)" d="M0 0V7.046H-8.807V0H-10.117V15.037H-8.807V8.292H0V15.037H1.311V0Z" fill="#ffffff"/>
+<path transform="matrix(1,0,0,-1,251.6899,463.80393)" d="M0 0 3.394 8.271 6.809 0ZM4.017 10.053H2.771L-3.459-4.984H-2.063L-.516-1.203H7.303L8.871-4.984H10.246Z" fill="#ffffff"/>
+<path transform="matrix(1,0,0,-1,233.4507,468.7883)" d="M0 0V15.038H1.311V1.247H8.937V0Z" fill="#ffffff"/>
+<path transform="matrix(1,0,0,-1,216.9756,467.54124)" d="M0 0H-3.438V12.545H-.043C3.974 12.545 6.487 10.096 6.487 6.271 6.487 2.449 3.995 0 0 0M0 13.79H-4.747V-1.247H0C4.79-1.247 7.819 1.74 7.819 6.271 7.819 10.805 4.79 13.79 0 13.79" fill="#ffffff"/>
+<path transform="matrix(1,0,0,-1,195.604,467.7561)" d="M0 0C-3.802 0-6.423 2.642-6.423 6.487-6.423 10.354-3.802 12.974 0 12.974 3.824 12.974 6.444 10.354 6.444 6.487 6.444 2.642 3.824 0 0 0M0 14.284C-4.575 14.284-7.755 11.084-7.755 6.487-7.755 1.891-4.575-1.311 0-1.311 4.597-1.311 7.755 1.891 7.755 6.487 7.755 11.084 4.597 14.284 0 14.284" fill="#ffffff"/>
+<path transform="matrix(1,0,0,-1,173.7817,462.42893)" d="M0 0H-3.438V7.433H0C2.813 7.433 4.252 6.165 4.252 3.716 4.252 1.268 2.813 0 0 0M.021 8.679H-4.747V-6.358H-3.438V-1.203H.021C3.501-1.203 5.563 .623 5.563 3.737 5.563 6.853 3.501 8.679 .021 8.679" fill="#ffffff"/>
+<path transform="matrix(1,0,0,-1,427.2051,376.3528)" d="M0 0C0 2.214-1.796 4.009-4.01 4.009H-104.211C-106.425 4.009-108.221 2.214-108.221 0-108.221-2.215-106.425-4.01-104.211-4.01H-4.01C-1.796-4.01 0-2.215 0 0" fill="#ffffff"/>
+<path transform="matrix(1,0,0,-1,306.1406,434.428)" d="M0 0C0 2.214-1.795 4.01-4.01 4.01H-132.954C-135.168 4.01-136.963 2.214-136.963 0-136.963-2.215-135.168-4.01-132.954-4.01H-4.01C-1.795-4.01 0-2.215 0 0" fill="#ffffff"/>
+<path transform="matrix(1,0,0,-1,412.9678,417.24394)" d="M0 0C-.135-.733-.337-1.454-.609-2.146-.873-2.817-1.203-3.461-1.597-4.064-1.983-4.656-2.431-5.209-2.931-5.709-3.429-6.208-3.98-6.654-4.571-7.04-5.171-7.43-5.811-7.758-6.476-8.021-7.16-8.291-7.872-8.491-8.597-8.625-9.353-8.763-10.121-8.83-10.89-8.83-11.658-8.83-12.426-8.763-13.181-8.625-13.903-8.491-14.613-8.291-15.296-8.02-15.958-7.757-16.595-7.428-17.19-7.037-17.777-6.651-18.325-6.204-18.82-5.704-19.315-5.204-19.758-4.65-20.14-4.058-20.529-3.454-20.854-2.81-21.115-2.141-21.384-1.448-21.582-.728-21.715 .003-21.854 .772-21.919 1.553-21.919 2.334-21.919 3.115-21.854 3.896-21.715 4.665-21.582 5.396-21.384 6.116-21.115 6.809-20.854 7.478-20.529 8.123-20.14 8.726-19.758 9.318-19.315 9.872-18.82 10.373-18.325 10.872-17.777 11.319-17.19 11.705-16.595 12.096-15.958 12.425-15.296 12.688-14.613 12.958-13.903 13.159-13.181 13.292-12.426 13.432-11.658 13.498-10.89 13.498-10.121 13.498-9.353 13.432-8.597 13.292-7.872 13.159-7.16 12.959-6.476 12.689-5.811 12.427-5.171 12.098-4.571 11.708-3.98 11.322-3.429 10.876-2.931 10.377-2.431 9.877-1.983 9.325-1.597 8.732-1.203 8.129-.873 7.485-.609 6.815-.337 6.122-.135 5.401 0 4.668 .141 3.899 .208 3.117 .208 2.334 .208 1.552 .141 .769 0 0M-10.89 26.87C-26.283 26.87-36.904 16.719-36.904 2.334-36.904-12.051-26.283-22.202-10.89-22.202 4.571-22.202 15.192-12.051 15.192 2.334 15.192 16.719 4.571 26.87-10.89 26.87" fill="#ffffff"/>
+<path transform="matrix(1,0,0,-1,350.7236,417.19554)" d="M0 0C-.127-.712-.319-1.413-.586-2.085-.842-2.733-1.167-3.354-1.558-3.932-1.941-4.501-2.39-5.027-2.891-5.496-3.396-5.969-3.954-6.383-4.549-6.735-5.161-7.098-5.812-7.394-6.484-7.627-7.19-7.871-7.919-8.047-8.656-8.162-9.442-8.285-10.238-8.341-11.034-8.341H-17.09V12.912H-11.034C-10.24 12.912-9.445 12.857-8.659 12.737-7.923 12.623-7.195 12.451-6.49 12.209-5.817 11.979-5.167 11.686-4.554 11.327-3.958 10.978-3.398 10.565-2.894 10.095-2.391 9.627-1.942 9.102-1.558 8.533-1.167 7.955-.842 7.333-.585 6.683-.318 6.008-.126 5.304 .001 4.589 .136 3.829 .196 3.058 .196 2.286 .196 1.52 .135 .754 0 0M-10.563 25.812H-31.739V-21.242H-10.563C5.031-21.242 15.182-11.966 15.182 2.286 15.182 16.536 5.031 25.812-10.563 25.812" fill="#ffffff"/>
+<path transform="matrix(1,0,0,-1,291.7632,398.2048)" d="M0 0C-.134-.733-.336-1.454-.609-2.146-.873-2.817-1.203-3.461-1.596-4.064-1.982-4.656-2.43-5.209-2.93-5.709-3.428-6.208-3.98-6.654-4.571-7.04-5.17-7.43-5.809-7.759-6.475-8.021-7.159-8.291-7.871-8.491-8.595-8.625-9.351-8.764-10.12-8.83-10.889-8.83-11.657-8.83-12.425-8.764-13.18-8.624-13.902-8.491-14.613-8.291-15.295-8.02-15.958-7.757-16.594-7.428-17.19-7.037-17.777-6.65-18.325-6.204-18.819-5.704-19.315-5.204-19.758-4.65-20.14-4.058-20.529-3.454-20.854-2.81-21.114-2.141-21.384-1.448-21.582-.728-21.714 .003-21.853 .772-21.918 1.553-21.918 2.334-21.918 3.115-21.853 3.896-21.714 4.664-21.582 5.396-21.384 6.116-21.114 6.809-20.854 7.478-20.529 8.122-20.14 8.726-19.758 9.318-19.315 9.871-18.819 10.372-18.325 10.872-17.777 11.318-17.19 11.705-16.594 12.096-15.958 12.425-15.295 12.688-14.613 12.958-13.902 13.159-13.18 13.292-12.425 13.432-11.657 13.498-10.889 13.498-10.12 13.498-9.351 13.431-8.595 13.292-7.871 13.159-7.159 12.959-6.475 12.689-5.809 12.426-5.17 12.098-4.571 11.707-3.98 11.322-3.428 10.875-2.93 10.377-2.43 9.877-1.982 9.324-1.596 8.732-1.203 8.129-.873 7.484-.609 6.814-.336 6.122-.134 5.4 0 4.668 .141 3.898 .208 3.116 .208 2.334 .208 1.551 .141 .769 0 0M-10.889 26.87C-26.283 26.87-36.903 16.719-36.903 2.334-36.903-12.052-26.283-22.202-10.889-22.202 4.573-22.202 15.193-12.052 15.193 2.334 15.193 16.719 4.573 26.87-10.889 26.87" fill="#ffffff"/>
+<path transform="matrix(1,0,0,-1,246.4658,406.03294)" d="M0 0V-13.365H-34.149V33.689H-19.333V0H0V-13.365" fill="#ffffff"/>
+<path transform="matrix(1,0,0,-1,168.5547,419.39823)" d="M0 0V47.055H31.733V34.41H14.797V25.145H30.053V13.104H14.797V0Z" fill="#ffffff"/></g></svg>`;
+
+window._currency = 'CZK'; window._eurRate = 0;
+function fmt(n){
+  if (window._currency === 'EUR' && window._eurRate > 0) {
+    const e = (n||0) / window._eurRate;
+    return e.toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2})+'\u00a0€';
+  }
+  return (n||0).toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2})+'\u00a0Kč';
+}
+function _doorImgUrl(r){
+  if(!r||r.vlastni)return null;
+  const norm=s=>(s||'').toString().normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim().replace(/[^\w]+/g,'-').replace(/^-+|-+$/g,'');
+  const series=norm(r.series), sub=norm(r.submodel);
+  if(!series)return null;
+  return `img/dvere/${sub?series+'-'+sub:series}.jpg`;
+}
+function posImgHTML(r){
+  const url=_doorImgUrl(r);
+  if(!url)return '<div class="pos-img-col empty"></div>';
+  return `<div class="pos-img-col"><img src="${url}" alt="" onerror="this.parentElement.classList.add('empty');this.remove();"></div>`;
+}
+
+const MONTAZ_BASE={dvere:450,zarubna:1250,bezfalcReverz:1550};
+const FIRE_PO=500,FIRE_DVERE=2550,FIRE_ZARUB=1650,RD=1000,RZ=1000;
+function getMontazBase(r){if(r.uprava==='bezfalc'||r.uprava==='reverz')return MONTAZ_BASE.bezfalcReverz;if((r.z&&r.z.open)||(r.zarubna&&r.zarubna.open))return MONTAZ_BASE.zarubna;return MONTAZ_BASE.dvere;}
+function getMontazCena(r){return getMontazBase(r)+(r.pozar?FIRE_PO:0);}
+function rowTotal(r){return r._rowTotal!==undefined?r._rowTotal:r.qty*(r.price+(r.uprava==='reverz'?RD:0))*(1-r.disc/100);}
+function zarTotal(r){if(r._zarTotal!==undefined)return r._zarTotal;const z=(r.z&&r.z.open)?r.z:(r.zarubna&&r.zarubna.open?r.zarubna:null);return z?z.qty*(z.price+(r.uprava==='reverz'?RZ:0))*(1-(z.disc||0)/100):0;}
+function skloTotal(r){return r._skloTotal||0;}
+function pantTotal(r){return r._pantTotal||0;}
+function magTotal(r){return r._magTotal||0;}
+function pozarTotal(r){if(r._pozarTotal!==undefined)return r._pozarTotal;const hasZ=(r.z&&r.z.open)||(r.zarubna&&r.zarubna.open);return r.pozar?(FIRE_DVERE+(hasZ?FIRE_ZARUB:0))*(r.qty||1):0;}
+function extraTotal(r){return r._extraTotal!==undefined?r._extraTotal:(r.extraPrace||[]).reduce((s,p)=>s+((parseFloat(p.cena)||0)*(parseInt(p.ks)||1)),0);}
+function montazTotal(r){return r._montazTotal!==undefined?r._montazTotal:(r.montazOn?getMontazCena(r)*(r.montazKs||r.qty||1)*(1-(r.montazDisc||0)/100):0);}
+function montKovaniTotal(r){return r._montazKovaniTotal!==undefined?r._montazKovaniTotal:((r.montazKovaniOn&&r.kovani?.id)?(parseFloat(r.montazKovaniCena)||150)*(r.montazKovaniKs||r.qty||1):0);}
+function kovaniTotal(r){
+  if (r.vlastniKovani) return (r.vlastniKovaniCena||0) * (r.qty||1) * (1-(r.kovaniDisc||0)/100);
+  if (!r.kovani || !r.kovani.id || !r.kovani.price) return 0;
+  return r.kovani.price * (r.qty||1) * (1-(r.kovaniDisc||r.kovani?.disc||0)/100);
+}
+function oblTotal(r){return r._oblTotal!==undefined?r._oblTotal:(r.oblCena||0)*(r.qty||1);}
+function posTotal(r){return rowTotal(r)+zarTotal(r)+skloTotal(r)+pantTotal(r)+magTotal(r)+pozarTotal(r)+montazTotal(r)+montKovaniTotal(r)+extraTotal(r)+kovaniTotal(r)+oblTotal(r);}
+
+const DEMO={
+  offernum:'2025-057',customer:'Jana Horáčková',date:'1.\u00a04.\u00a02025',valid:'30.\u00a04.\u00a02025',
+  vat:12,globalDisc:5,
+  customerDetail:'Lipová\u00a023\n695\u00a002\u00a0Hodonín\n+420\u00a0603\u00a0221\u00a0887\njana.horackova@email.cz',
+  firm:{name:'FLODO s.r.o.',ico:'12345678',addr:'Průmyslová\u00a015\n695\u00a001\u00a0Hodonín',tel:'+420\u00a0777\u00a0772\u00a0964',email:'info@flodo.cz'},
+  rows:[
+    {num:1,nazev:'Obývací pokoj',series:'Nexis',submodel:'GZ3',surface:'dýha forte PU',dekor:'Dub přírodní',zamek:'BB',sirka:90,vyska:197,strana:'P',qty:1,price:15280,disc:0,zarubna:{open:true,typ:'FABI S – oblá hrana',cm:14,povrch:'dýha forte PU',price:8330,qty:1,disc:0},montazOn:true,montazDisc:0,pozar:false,uprava:'bezfalc',poznamka:'Skryté panty TECTUS nikl satén'},
+    {num:2,nazev:'Ložnice',series:'Quartex',submodel:'GZ2',surface:'lakované PU',dekor:'RAL 9010',zamek:'BB',sirka:80,vyska:197,strana:'L',qty:1,price:9410,disc:0,zarubna:{open:true,typ:'FABI S – oblá hrana',cm:14,povrch:'lakované PU',price:5940,qty:1,disc:0},montazOn:true,montazDisc:0,pozar:false,uprava:'none',poznamka:''},
+    {num:3,nazev:'Dětský pokoj',series:'Primum',submodel:'GZ',surface:'laminát plus',dekor:'Dub šedobílý D80',zamek:'BB',sirka:70,vyska:197,strana:'P',qty:1,price:5230,disc:0,zarubna:{open:true,typ:'FABI S – oblá hrana',cm:14,povrch:'laminát plus',price:4670,qty:1,disc:0},montazOn:true,montazDisc:0,pozar:false,uprava:'none',poznamka:''},
+    {num:4,nazev:'Koupelna',series:'Primum',submodel:'P',surface:'laminát plus',dekor:'Antracit S11',zamek:'WC',sirka:80,vyska:197,strana:'L',qty:1,price:4230,disc:0,zarubna:{open:false},montazOn:true,montazDisc:0,pozar:false,uprava:'none',poznamka:'Zámek WC — koupelnové provedení'},
+    {num:5,nazev:'Technická místnost',series:'Primum',submodel:'P',surface:'laminát',dekor:'Bílý W06',zamek:'BB',sirka:80,vyska:197,strana:'P',qty:1,price:3930,disc:0,zarubna:{open:true,typ:'FABI H – ostrá hrana',cm:22,povrch:'laminát',price:4980,qty:1,disc:0},montazOn:true,montazDisc:0,pozar:true,uprava:'none',poznamka:'EI30 — protipožární provedení'}
+  ]
+};
+
+function renderOffer(d){
+  d=d||DEMO;
+  // Přenes měnu z kalkulátoru (pokud je EUR, přepočti přes ČNB kurz)
+  window._currency = d.currency || 'CZK';
+  window._eurRate  = parseFloat(d.eurRate) || 0;
+  // FLODO logo (SVG inline)
+  document.getElementById('cover-logo').innerHTML=LOGO_W.replace('<svg',`<svg height="34" width="81"`);
+  document.getElementById('cover-watermark').innerHTML=LOGO_N.replace('<svg',`<svg width="1000" height="418"`);
+  document.getElementById('spec-logo').innerHTML=LOGO_W.replace('<svg',`<svg height="22" width="52"`);
+  document.getElementById('terms-logo').innerHTML=LOGO_W.replace('<svg',`<svg height="22" width="52"`);
+
+  // === LOGO VAŠÍ FIRMY ===
+  // Nahraďte níže src cestou k vašemu logu (PNG nebo SVG).
+  // Příklad: document.getElementById('company-logo-cover').src = 'logo.png';
+  // Logo se zobrazí v záhlaví vedle textu FLODO na všech třech stranách.
+  // Prozatím je zobrazena šedá zástupná plocha.
+
+  // Bezpečné escapování uživatelských dat proti XSS
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const nl2br = (s) => esc(s).replace(/\n/g, '<br>');
+
+  document.getElementById('cv-offernum').textContent=d.offernum;
+  document.getElementById('cv-customer').textContent=d.customer;
+  document.getElementById('cv-customer-detail').innerHTML=nl2br(d.customerDetail||'');
+  document.getElementById('cv-date').textContent=d.date;
+  document.getElementById('cv-valid').textContent=d.valid;
+  document.getElementById('cv-count').textContent=d.rows.length+'\u00a0ks';
+  document.getElementById('cv-vat').textContent=d.vat===0||d.vat==='0' ? '0 % — PDP' : d.vat+'\u00a0%';
+  document.getElementById('cv-firm-name').textContent=d.firm.name;
+  document.getElementById('cv-firm-detail').innerHTML=[d.firm.ico?'IČO:\u00a0'+esc(d.firm.ico):'',nl2br(d.firm.addr),esc(d.firm.tel),esc(d.firm.email)].filter(Boolean).join('<br>');
+  document.getElementById('cv-firm-contact').innerHTML=`<strong>${esc(d.firm.name)}</strong><br>${nl2br(d.firm.addr||'')}<br>${esc(d.firm.tel)} · ${esc(d.firm.email)}`;
+
+  // cv-total se nastaví v rekapitulaci
+
+
+  document.getElementById('sh-offernum').textContent='Nabídka č.\u00a0'+d.offernum;
+  document.getElementById('sh-customer').textContent=d.customer+' · '+d.date;
+  document.getElementById('terms-offernum').textContent='Nabídka č.\u00a0'+d.offernum;
+  ['pf-firm','terms-firm'].forEach(id=>document.getElementById(id).textContent=d.firm.name+' · '+d.firm.tel);
+  ['pf-offer','terms-offer'].forEach(id=>document.getElementById(id).textContent='Nabídka č.\u00a0'+d.offernum+' · Platnost do\u00a0'+d.valid);
+  // Fixní print footer
+  const pf2L = document.getElementById('pf-left2');
+  if (pf2L) pf2L.textContent = d.firm.name+' · '+d.firm.tel;
+  const pf2C = document.getElementById('pf-center2');
+  if (pf2C) pf2C.textContent = d.offernum;
+  const pf2R = document.getElementById('pf-right2');
+  if (pf2R) pf2R.textContent = 'Platnost do '+d.valid;
+
+  const _gd = d.globalDisc||0;
+  const _slevaHidden = sessionStorage.getItem('flodo_sleva_hidden') === '1';
+
+  document.getElementById('spec-items').innerHTML=d.rows.map(r=>{
+    const total=posTotal(r);
+    // Celková sleva per pozice — aplikuje se na dveře+zárubně (ne na služby)
+    const posItemsBase = rowTotal(r)+zarTotal(r)+skloTotal(r)+pantTotal(r)+magTotal(r)+pozarTotal(r);
+    const posGlobalDisc = posItemsBase * (_gd/100);
+    const totalAfterGlobalDisc = total - posGlobalDisc;
+    const zamekLabel = r.zamek ? r.zamek : null;
+    const zamekFullLabel = {
+      'BB': 'BB — pokojový', 'WC': 'WC — koupelnový', 'PZ': 'PZ — vložkový',
+      'FAB X57': 'FAB X57', 'KFV': 'KFV', 'bez zámku': 'bez zámku',
+      'OZ bez klíče': 'OZ — bez otvoru pro klíč', 'WC bez klíče': 'WC — bez otvoru pro klíč',
+      'FAB bez klíče': 'FAB — bez otvoru pro klíč'
+    };
+    const spec = r.vlastni
+      ? [r.vlastniModel, r.vlastniDekor, r.vlastniVypln].filter(Boolean).join(' · ')
+      : [r.series, r.submodel, r.surface, r.dekor, zamekLabel ? (zamekFullLabel[zamekLabel] || zamekLabel) : null].filter(Boolean).join(' · ');
+    const note=r.poznamka&&r.poznamka.trim();
+    const vlastniZarubnaRow = r.vlastni && r.vlastniZarubna
+      ? `<div class="pos-sub-row"><span class="pos-sub-label">Zárubeň</span><span class="pos-sub-val">${[r.vlastniZarubna, r.vlastniZarubnaS?'tl. '+r.vlastniZarubnaS+' cm':''].filter(Boolean).join(' · ')}</span></div>`
+      : '';
+    // Zárubeň — fallback na oba formáty (r.z = nový, r.zarubna = starý)
+    const zar = (r.z && r.z.open) ? r.z : (r.zarubna && r.zarubna.open ? r.zarubna : null);
+    const zarRozmer = (r.sirka && r.vyska) ? r.sirka + ' × ' + r.vyska + ' cm' : '';
+    const zarCena = zar ? zarTotal(r) : 0
+    const zarDisc = zar ? (zar.disc || 0) : 0
+    const zarQty = zar ? (zar.qty || 1) : 1;
+    const zarUnitCena = zarCena / (zarQty || 1);
+    const zarKsInfo = zarQty > 1 ? `<span style="font-size:8pt;color:var(--text2);font-weight:500;margin-left:6px;">${fmt(zarUnitCena)} × ${zarQty} ks</span>` : '';
+    const zarubnaRow = (r.vlastni ? vlastniZarubnaRow : '') || (zar
+      ? `<div class="pos-sub-row"><span class="pos-sub-label">Zárubeň</span><span class="pos-sub-val"><span>${[zarRozmer, zar.typ, zar.cm?`<span class="zar-tl">tl. ${zar.cm} cm</span>`:'', zar.povrch].filter(Boolean).join(' · ')}${zarKsInfo}</span>${zarCena>0?`<span class="pos-sub-price pos-sub-price-gold">${fmt(zarCena)}</span>`:''}</span></div>${zarDisc>0&&sessionStorage.getItem('flodo_sleva_hidden')!=='1'?`<div class="pos-sub-row"><span class="pos-sub-label" style="color:var(--text3)">sleva</span><span class="pos-sub-val" style="color:var(--gold);font-weight:700;">− ${zarDisc} %</span></div>`:''}`
+      : '');
+    const zamekRow = '';
+    // Kování
+    const kovaniData = r.kovani?.id ? (typeof KOVANI_DATA !== 'undefined' ? KOVANI_DATA.find(k=>k.id===r.kovani.id) : null) : null
+    const kovaniNazev = r.vlastniKovani
+      ? (r.vlastniKovaniNazev || 'Vlastní kování')
+      : (kovaniData?.nazev || (r.kovani?.id || '').replace(/-/g,' '))
+    const kovaniCenaZobraz = r.vlastniKovani
+      ? (r.vlastniKovaniCena||0) * (r.qty||1) * (1-(r.kovaniDisc||0)/100)
+      : r.kovani?.price * (r.qty||1)
+    const kovaniUnitCena = r.vlastniKovani
+      ? (r.vlastniKovaniCena||0) * (1-(r.kovaniDisc||0)/100)
+      : (r.kovani?.price||0)
+    const kovaniKsInfo = (r.qty||1) > 1 ? `<span style="font-size:8pt;color:var(--text2);font-weight:500;margin-left:6px;">${fmt(kovaniUnitCena)} × ${r.qty} ks</span>` : ''
+    const kovaniDiscZobraz = r.vlastniKovani ? (r.kovaniDisc||0) : (r.kovaniDisc||r.kovani?.disc||0)
+    const kovaniRow = (r.vlastniKovani && r.vlastniKovaniCena > 0) || (r.kovani && r.kovani.id && r.kovani.price > 0)
+      ? `<div class="pos-sub-row"><span class="pos-sub-label">Kování</span><span class="pos-sub-val"><span>${kovaniNazev}${(!r.vlastniKovani && r.kovani?.zamek) ? ' — ' + r.kovani.zamek : ''}${(!r.vlastniKovani && (r.kovani?.povrchNazev || r.kovani?.povrch)) ? ' — ' + (r.kovani.povrchNazev || r.kovani.povrch) : ''}${kovaniKsInfo}</span><span class="pos-sub-price pos-sub-price-gold">${fmt(kovaniCenaZobraz)}</span></span></div>${kovaniDiscZobraz>0&&sessionStorage.getItem('flodo_sleva_hidden')!=='1'?`<div class="pos-sub-row"><span class="pos-sub-label" style="color:var(--text3)">sleva</span><span class="pos-sub-val" style="color:var(--gold);font-weight:700;">− ${kovaniDiscZobraz} %</span></div>`:''}`
+      : '';
+    // Atypické rozměry
+    const STD_S=[60,70,80,90], STD_V=[197,210];
+    const isAS=r.sirka&&!STD_S.includes(parseFloat(r.sirka));
+    const isAV=r.vyska&&!STD_V.includes(parseFloat(r.vyska))&&parseFloat(r.vyska)<=260;
+    let atypParts=[];
+    if(isAS)atypParts.push('atypická šířka');
+    if(isAV)atypParts.push('atypická výška');
+    const atypRow=atypParts.length
+      ? `<div class="pos-sub-row"><span class="pos-atyp-badge">⚠️ Atypické — ${atypParts.join(', ')}</span></div>`
+      : '';
+        // Breakdown řádky — čistý přehled co kolik stojí
+    // Koeficient globální slevy — zapéct do cen pokud skrytá, nebo zobrazit jako řádek
+    const gdMult = (_gd > 0 && _slevaHidden) ? (1 - _gd/100) : 1;
+    const showGdRow = (_gd > 0 && !_slevaHidden);
+
+    const bd = [];
+    const bdR = (name, detail, unitP, ks, totalP, disc) => {
+      // Pokud skrytá sleva, zapéct globální slevu do "produktových" položek
+      const adjUnit = unitP * gdMult;
+      const adjTotal = totalP * gdMult;
+      let h = `<div class="pos-bd-row"><span class="pos-bd-name">${name}${detail?'<small>'+detail+'</small>':''}</span><span class="pos-bd-calc">${fmt(adjUnit)} × ${ks} ks</span><span class="pos-bd-price">${fmt(adjTotal)}</span></div>`;
+      if (disc > 0 && !_slevaHidden) h += `<div class="pos-bd-row"><span class="pos-bd-disc">↳ sleva − ${disc} %</span><span></span><span></span></div>`;
+      return h;
+    };
+    // Služby nemají globální slevu — vždy plná cena
+    const bdSvc = (name, detail, unitP, ks, totalP) => {
+      return `<div class="pos-bd-row"><span class="pos-bd-name">${name}${detail?'<small>'+detail+'</small>':''}</span><span class="pos-bd-calc">${fmt(unitP)} × ${ks} ks</span><span class="pos-bd-price">${fmt(totalP)}</span></div>`;
+    };
+    const poT = pozarTotal(r);
+    const dveReCelkem = rowTotal(r) + poT;
+    const dveReU = dveReCelkem/(r.qty||1);
+    if (dveReCelkem>0) bd.push(bdR(r.vlastni?'Položka':'Dveře', poT>0?'vč. protipožární úpravy EI30':'', dveReU, r.qty||1, dveReCelkem, r.disc));
+    if (zarCena>0) { const zQ=zar?.qty||1; bd.push(bdR('Zárubeň',[zar?.typ,zar?.cm?'<span class="zar-tl">tl. '+zar.cm+' cm</span>':'',zar?.povrch].filter(Boolean).join(' · '),zarCena/zQ,zQ,zarCena,zarDisc)); }
+    const kovT=kovaniTotal(r); if(kovT>0) bd.push(bdSvc('Kování',kovaniNazev+((!r.vlastniKovani&&r.kovani?.zamek)?' — '+r.kovani.zamek:'')+((r.kovani?.povrchNazev||r.kovani?.povrch)?' — '+(r.kovani.povrchNazev||r.kovani.povrch):''),kovT/(r.qty||1),r.qty||1,kovT));
+    if (oblTotal(r)>0) bd.push(bdSvc('Obložka',r.sirkObl||'',r.oblCena||0,r.qty||1,oblTotal(r)));
+    if (r.montazOn&&montazTotal(r)>0) { const mQ=r.montazKs||r.qty||1; bd.push(bdSvc(r.vlastni?'Montáž':'Montáž dveří','',montazTotal(r)/mQ,mQ,montazTotal(r))); }
+    if (montKovaniTotal(r)>0) { const mkQ=r.montazKovaniKs||r.qty||1; bd.push(bdSvc('Montáž kování','',montKovaniTotal(r)/mkQ,mkQ,montKovaniTotal(r))); }
+    (r.extraPrace||[]).filter(p=>p.nazev||p.cena>0).forEach(p=>{const pc=parseFloat(p.cena)||0;const pk=parseInt(p.ks)||1;bd.push(`<div class="pos-bd-row"><span class="pos-bd-name">↳ ${p.nazev||'Práce'}</span><span class="pos-bd-calc">${fmt(pc)} × ${pk} ks</span><span class="pos-bd-price">${fmt(pc*pk)}</span></div>`);});
+    if (atypParts.length) bd.push(`<div class="pos-bd-row"><span class="pos-bd-disc">⚠️ ${atypParts.join(', ')}</span><span></span><span></span></div>`);
+    const gdRow = (showGdRow && posGlobalDisc > 0) ? `<div class="pos-bd-row" style="border-left-color:var(--gold);"><span class="pos-bd-disc">↳ celková sleva − ${_gd} %</span><span></span><span class="pos-bd-price" style="color:var(--gold);">− ${fmt(posGlobalDisc)}</span></div>` : '';
+    const displayTotal = _gd > 0 ? totalAfterGlobalDisc : total;
+    const brkHTML = bd.length ? `<div class="pos-breakdown">${bd.join('')}${gdRow}<div class="pos-bd-total"><span class="pos-bd-total-label">Pozice celkem</span><span class="pos-bd-total-val">${fmt(displayTotal)}</span></div></div>` : '';
+
+    return `<tr class="pos-card"><td colspan="6">
+      <div class="pos-main-row">
+        <div class="pos-num-img-col">
+          <div class="pos-num-badge">${r.num}</div>
+          ${posImgHTML(r)}
+        </div>
+        <div class="pos-name-col">
+          <div class="pos-title">${r.nazev||(r.vlastni?'Vlastní položka':(r.series+' '+r.submodel))}</div>
+          <div class="pos-spec">${spec}</div>
+        </div>
+        <div class="pos-dim-col">${r.sirka&&r.vyska?`<strong style="font-size:10pt;color:var(--navy)">${r.sirka}&thinsp;×&thinsp;${r.vyska} cm</strong>`:'—'}${r.strana?`<span class="dim-strana">Strana ${r.strana}</span>`:''}</div>
+        <div class="pos-qty-col">${r.qty}</div>
+        <div class="pos-unitprice-col">${fmt(rowTotal(r)/(r.qty||1)*gdMult)}</div>
+        <div class="pos-price-col">${fmt(displayTotal)}</div>
+      </div>
+      ${brkHTML}
+      ${note?`<div class="pos-note">${note}</div>`:''}
+    </td></tr>`;
+  }).join('');
+
+
+  // === REKAPITULACE ===
+  const gd2=d.globalDisc||0;
+  const doprava2=d.doprava||0;
+  const vat2=d.vat!=null&&d.vat!==''?parseFloat(d.vat):12;
+
+  // Základ: dveře + zárubeň + PO (bez montáže, kování a extra prací)
+  const vlastniSumPre=d.rows.reduce((s,r)=>s+(r.extraPrace||[]).filter(p=>p.isCustom).reduce((a,p)=>a+((parseFloat(p.cena)||0)*(parseInt(p.ks)||1)),0),0);
+  const subBezMontaz=d.rows.reduce((s,r)=>s+rowTotal(r)+zarTotal(r)+skloTotal(r)+pantTotal(r)+magTotal(r)+pozarTotal(r),0)+vlastniSumPre;
+  const da2=subBezMontaz*(gd2/100);
+  const af_base=subBezMontaz-da2;
+  const kovaniSum2=d.rows.reduce((s,r)=>s+kovaniTotal(r),0);
+  const montazSum2=d.rows.reduce((s,r)=>s+montazTotal(r),0);
+  const montazKovaniSum2=d.rows.reduce((s,r)=>s+montKovaniTotal(r),0);
+  const extraSum2=d.rows.reduce((s,r)=>s+extraTotal(r),0);
+  const viceSum2=d.rows.reduce((s,r)=>s+(r.extraPrace||[]).filter(p=>!p.isCustom).reduce((a,p)=>a+((parseFloat(p.cena)||0)*(parseInt(p.ks)||1)),0),0);
+  const vlastniSum2=d.rows.reduce((s,r)=>s+(r.extraPrace||[]).filter(p=>p.isCustom).reduce((a,p)=>a+((parseFloat(p.cena)||0)*(parseInt(p.ks)||1)),0),0);
+  const oblSum2=d.rows.reduce((s,r)=>s+oblTotal(r),0);
+  const total_base=af_base+kovaniSum2+montazSum2+montazKovaniSum2+viceSum2+oblSum2+doprava2;
+  const va2=vat2>0 ? total_base*(vat2/100) : 0;
+  const total_final=vat2===0?total_base:total_base+va2;
+
+  document.getElementById('cv-total').textContent=fmt(total_final);
+  const slevaHidden = sessionStorage.getItem('flodo_sleva_hidden') === '1';
+  const slevaNote = (gd2>0 && !slevaHidden) ? ' · Sleva '+gd2+' %' : '';
+  document.getElementById('cv-total-note').textContent=vat2===0?'Bez DPH — PDP'+slevaNote:'Vč. DPH '+vat2+' %'+slevaNote;
+
+  let rr='';
+  const allVlastni = d.rows.every(r => r.vlastni);
+  const vlastniNote = vlastniSumPre>0 ? `<small style="display:block;font-size:10px;opacity:.55;font-weight:400;margin-top:2px;">vč. příplatkových položek</small>` : '';
+  rr+=`<div class="recap-row"><span class="rl">${allVlastni ? 'Celkem za položky' : 'Dveře a zárubně'}${vlastniNote}</span><span class="rv">${fmt(subBezMontaz)}</span></div>`;
+  if(da2>0 && !slevaHidden)rr+=`<div class="recap-row recap-row-disc"><span class="rl">⤷ Celková sleva ${gd2} %</span><span class="rv disc">− ${fmt(da2)}</span></div>`;
+  if(kovaniSum2>0)rr+=`<div class="recap-row"><span class="rl">Kování</span><span class="rv">${fmt(kovaniSum2)}</span></div>`;
+  if(montazSum2>0)rr+=`<div class="recap-row"><span class="rl">${allVlastni ? 'Montáž' : 'Montáž dveří'}</span><span class="rv">${fmt(montazSum2)}</span></div>`;
+  if(montazKovaniSum2>0)rr+=`<div class="recap-row"><span class="rl">Montáž kování</span><span class="rv">${fmt(montazKovaniSum2)}</span></div>`;
+  if(viceSum2>0)rr+=`<div class="recap-row"><span class="rl">Vícepráce</span><span class="rv">${fmt(viceSum2)}</span></div>`;
+  if(oblSum2>0)rr+=`<div class="recap-row"><span class="rl">Obložky</span><span class="rv">${fmt(oblSum2)}</span></div>`;
+  if(doprava2>0)rr+=`<div class="recap-row"><span class="rl">Doprava</span><span class="rv">${fmt(doprava2)}</span></div>`;
+  const zakladBezDph=total_base;
+  rr+=`<div class="recap-row recap-row-base"><span class="rl">Základ bez DPH</span><span class="rv">${fmt(zakladBezDph)}</span></div>`;
+  if(vat2===0){rr+=`<div class="recap-row"><span class="rl" style="color:#60a5fa">Přenesená daňová povinnost (PDP)</span><span class="rv" style="color:#60a5fa;font-size:11px">DPH odvede odběratel</span></div>`;}else{rr+=`<div class="recap-row"><span class="rl">DPH ${vat2} %</span><span class="rv">${fmt(va2)}</span></div>`;}
+  document.getElementById('recapitulace').innerHTML=`<div class="recapitulace"><div class="recap-title">Rekapitulace ceny</div><div class="recap-rows">${rr}</div><div class="recap-total"><span class="rtl">Celkem k úhradě</span><span class="rtv">${fmt(total_final)}</span></div></div>`;
+}
+
+// Čekej na data z kalkulátoru přes postMessage
+window.addEventListener('message', function(e) {
+  // Bezpečnost: přijímej jen z vlastního opener okna nebo z executeJavaScript kontextu (source může být null)
+  if (e.source && e.source !== window.opener && e.source !== window) return;
+  if (e.data && e.data.type === 'FLODO_OFFER') {
+    renderOffer(e.data.data);
+    if (new URLSearchParams(window.location.search).get('autopdf') === '1') {
+      setTimeout(function() { exportPDF(); }, 800);
+    }
+  }
+});
+
+// Pokud nabídka otevřena přímo (bez kalkulátoru), zobraz DEMO po 2s
+setTimeout(function() {
+  if (!document.getElementById('cv-offernum').textContent.trim()) {
+    renderOffer(DEMO);
+  }
+}, 2000);
+
+// Zkratky: Esc / Alt+← pro návrat do kalkulátoru
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape' || (e.altKey && e.key === 'ArrowLeft')) {
+    e.preventDefault();
+    window.close();
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FLODO — Přihlášení</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0d0d2e; --navy2: #141440; --navy3: #1e2458; --navy4: #252b6b;
+  --gold: #c9963a; --gold2: #e8b45a; --gold3: #f5d88a;
+  --gold-light: rgba(201,150,58,.15); --gold-glow: rgba(201,150,58,.25);
+  --white: #ffffff; --red: #ef4444; --green: #22c55e;
+  --font: 'Inter', system-ui, sans-serif;
+  --font-serif: 'Inter', system-ui, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font);
+  background: var(--navy);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+
+/* ── POZADÍ ── */
+.bg-layer {
+  position: fixed; inset: 0; z-index: 0;
+  background:
+    radial-gradient(ellipse 70% 55% at 15% 85%, rgba(37,43,107,.9) 0%, transparent 55%),
+    radial-gradient(ellipse 55% 45% at 85% 15%, rgba(30,36,88,.7) 0%, transparent 50%),
+    radial-gradient(ellipse 100% 80% at 50% 50%, rgba(20,20,64,1) 0%, #07071a 100%);
+}
+.bg-grid {
+  position: fixed; inset: 0; z-index: 0;
+  background-image:
+    linear-gradient(rgba(201,150,58,.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201,150,58,.06) 1px, transparent 1px);
+  background-size: 52px 52px;
+  mask-image: radial-gradient(ellipse 75% 75% at 50% 50%, black 20%, transparent 75%);
+  animation: gridDrift 20s linear infinite;
+}
+@keyframes gridDrift {
+  0% { background-position: 0 0; }
+  100% { background-position: 52px 52px; }
+}
+.bg-orb { position: fixed; border-radius: 50%; filter: blur(90px); z-index: 0; animation: float 9s ease-in-out infinite; }
+.bg-orb-1 { width: 560px; height: 560px; background: radial-gradient(circle, rgba(201,150,58,.22) 0%, transparent 70%); top: -180px; right: -120px; }
+.bg-orb-2 { width: 440px; height: 440px; background: radial-gradient(circle, rgba(37,43,107,.6) 0%, transparent 70%); bottom: -120px; left: -100px; animation-delay: -4.5s; }
+.bg-orb-3 { width: 500px; height: 300px; background: radial-gradient(ellipse, rgba(201,150,58,.1) 0%, transparent 65%); top: 50%; left: 50%; transform: translate(-50%,-50%); animation-delay: -2s; animation: glowPulse 5s ease-in-out infinite; }
+@keyframes glowPulse { 0%,100% { opacity: .4; transform: translate(-50%,-50%) scale(1); } 50% { opacity: 1; transform: translate(-50%,-50%) scale(1.15); } }
+@keyframes float {
+  0%,100% { transform: translateY(0) scale(1); }
+  33% { transform: translateY(-24px) scale(1.04); }
+  66% { transform: translateY(12px) scale(.97); }
+}
+
+
+/* ── AURORA ── */
+.aurora {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  overflow: hidden;
+}
+.aurora-band {
+  position: absolute;
+  left: -20%; right: -20%;
+  height: 280px;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0;
+  animation: auroraDrift 12s ease-in-out infinite;
+}
+.aurora-band-1 {
+  top: 8%;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    rgba(99,102,241,.12) 20%,
+    rgba(139,92,246,.18) 40%,
+    rgba(201,150,58,.1) 60%,
+    rgba(99,102,241,.08) 80%,
+    transparent 100%);
+  animation-delay: 0s;
+  animation-duration: 14s;
+}
+.aurora-band-2 {
+  top: 18%;
+  height: 200px;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    rgba(201,150,58,.07) 25%,
+    rgba(167,139,250,.14) 50%,
+    rgba(201,150,58,.1) 75%,
+    transparent 100%);
+  animation-delay: -5s;
+  animation-duration: 18s;
+}
+.aurora-band-3 {
+  top: 5%;
+  height: 160px;
+  background: linear-gradient(90deg,
+    transparent 10%,
+    rgba(52,211,153,.06) 35%,
+    rgba(99,102,241,.1) 55%,
+    rgba(201,150,58,.06) 75%,
+    transparent 90%);
+  animation-delay: -9s;
+  animation-duration: 22s;
+}
+@keyframes auroraDrift {
+  0%   { opacity: 0; transform: translateX(-8%) scaleY(1); }
+  15%  { opacity: 1; }
+  50%  { opacity: .8; transform: translateX(6%) scaleY(1.15); }
+  85%  { opacity: 1; }
+  100% { opacity: 0; transform: translateX(-8%) scaleY(1); }
+}
+
+/* ── CURSOR GLOW ── */
+.cursor-glow {
+  position: fixed; z-index: 1; pointer-events: none;
+  width: 400px; height: 400px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(201,150,58,.07) 0%, transparent 65%);
+  transform: translate(-50%, -50%);
+  transition: left .12s ease-out, top .12s ease-out;
+  filter: blur(2px);
+}
+
+/* ── SVĚTELNÉ PAPRSKY ── */
+/* ── SVĚTELNÉ PAPRSKY ── */
+.rays {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  overflow: hidden;
+}
+.ray {
+  position: absolute;
+  bottom: -20%;
+  width: 1px;
+  height: 70%;
+  background: linear-gradient(to top, transparent, rgba(201,150,58,.12) 40%, rgba(201,150,58,.06) 70%, transparent);
+  transform-origin: bottom center;
+  animation: rayPulse 8s ease-in-out infinite;
+}
+.ray:nth-child(1) { left: 15%; transform: rotate(-18deg); animation-delay: 0s; height: 65%; }
+.ray:nth-child(2) { left: 28%; transform: rotate(-8deg); animation-delay: -1.5s; height: 75%; opacity: .7; }
+.ray:nth-child(3) { left: 42%; transform: rotate(2deg); animation-delay: -3s; height: 80%; }
+.ray:nth-child(4) { left: 55%; transform: rotate(10deg); animation-delay: -2s; height: 70%; opacity: .8; }
+.ray:nth-child(5) { left: 70%; transform: rotate(20deg); animation-delay: -4.5s; height: 60%; }
+.ray:nth-child(6) { left: 83%; transform: rotate(30deg); animation-delay: -1s; height: 55%; opacity: .6; }
+@keyframes rayPulse {
+  0%,100% { opacity: 0; }
+  40%,60% { opacity: 1; }
+}
+
+/* ── NÁPIS NAD KARTOU ── */
+.login-headline {
+  position: relative; z-index: 10;
+  text-align: center;
+  margin-bottom: 28px;
+  animation: fadeUp .7s .05s both;
+}
+.login-headline h1 {
+  font-family: var(--font);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .25em;
+  text-transform: uppercase;
+  color: rgba(201,150,58,.5);
+  margin-bottom: 10px;
+}
+.login-headline-logo {
+  display: flex; align-items: center; justify-content: center; gap: 16px;
+  margin-bottom: 10px;
+}
+.login-headline-line {
+  width: 48px; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(201,150,58,.4));
+}
+.login-headline-line:last-child {
+  background: linear-gradient(90deg, rgba(201,150,58,.4), transparent);
+}
+
+/* ── KARTA ── */
+.card {
+  position: relative; z-index: 10;
+  width: 460px;
+  padding: 40px 44px 36px;
+  background: rgba(14,14,46,.7);
+  border: 1px solid rgba(255,255,255,.09);
+  border-top: 1px solid rgba(255,255,255,.16);
+  border-radius: 20px;
+  backdrop-filter: blur(40px) saturate(1.4);
+  box-shadow:
+    0 0 0 1px rgba(201,150,58,.12),
+    0 40px 100px rgba(0,0,0,.7),
+    0 0 60px rgba(201,150,58,.06),
+    inset 0 1px 0 rgba(255,255,255,.12),
+    inset 0 -1px 0 rgba(0,0,0,.3);
+  animation: cardIn .9s cubic-bezier(.22,1,.36,1) both;
+}
+.card::after {
+  content: '';
+  position: absolute; inset: 0;
+  border-radius: 20px;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  opacity: .025;
+  pointer-events: none;
+  z-index: 0;
+}
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(40px) scale(.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Zlatý glow nahoře */
+.card-accent {
+  position: absolute;
+  top: -1px; left: 50%;
+  transform: translateX(-50%);
+  width: 160px; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold2), var(--gold3), var(--gold2), transparent);
+  border-radius: 0 0 4px 4px;
+  box-shadow: 0 0 20px 2px rgba(201,150,58,.3);
+}
+.card-accent-dot {
+  position: absolute;
+  top: -4px; left: 50%;
+  transform: translateX(-50%);
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--gold3);
+  box-shadow: 0 0 10px 3px rgba(201,150,58,.6);
+  animation: dotBlink 4s ease-in-out infinite;
+  z-index: 20;
+}
+@keyframes dotBlink {
+  0%,100% { opacity: 1; box-shadow: 0 0 10px 3px rgba(201,150,58,.6); }
+  20%      { opacity: .2; box-shadow: none; }
+  25%      { opacity: 1; box-shadow: 0 0 16px 5px rgba(201,150,58,.9); }
+  30%      { opacity: .3; box-shadow: none; }
+  35%      { opacity: 1; box-shadow: 0 0 10px 3px rgba(201,150,58,.6); }
+  60%      { opacity: 1; }
+  65%      { opacity: .15; box-shadow: none; }
+  70%      { opacity: 1; box-shadow: 0 0 14px 4px rgba(201,150,58,.8); }
+}
+
+/* ── LOGO ── */
+.logo-wrap {
+  display: flex; justify-content: center;
+  margin-bottom: 24px;
+  animation: fadeUp .6s .1s both;
+  opacity: .92;
+  filter: drop-shadow(0 0 16px rgba(201,150,58,.35)) drop-shadow(0 2px 4px rgba(0,0,0,.4));
+}
+
+/* ── TABS ── */
+.auth-tabs {
+  display: flex; gap: 2px;
+  margin-bottom: 28px;
+  animation: fadeUp .6s .15s both;
+  border-bottom: 1px solid rgba(255,255,255,.07);
+  padding-bottom: 0;
+}
+.auth-tab {
+  flex: 1; padding: 9px 6px 10px;
+  border: none; background: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  font-family: var(--font); font-size: 11px; font-weight: 600;
+  letter-spacing: .1em; text-transform: uppercase;
+  color: rgba(255,255,255,.28);
+  cursor: pointer; transition: all .2s;
+}
+.auth-tab:hover { color: rgba(255,255,255,.6); }
+.auth-tab.active {
+  color: var(--gold2);
+  border-bottom-color: var(--gold);
+}
+
+.section { display: none; animation: fadeUp .35s both; }
+.section.active { display: block; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+.section-title {
+  font-family: var(--font); font-size: 22px; font-weight: 700;
+  color: #f0e6cc; text-align: center;
+  margin-bottom: 4px; line-height: 1.2;
+  letter-spacing: -.02em;
+}
+.section-sub {
+  font-size: 13px; color: rgba(232,210,160,.35);
+  text-align: center; margin-bottom: 24px; line-height: 1.55;
+}
+
+/* ── POLE ── */
+.field { margin-bottom: 14px; }
+.field label {
+  display: block; font-size: 11px; font-weight: 700;
+  letter-spacing: .1em; text-transform: uppercase;
+  color: rgba(201,150,58,.55); margin-bottom: 7px;
+}
+.field-wrap { position: relative; }
+.field input {
+  width: 100%; padding: 11px 16px 11px 42px;
+  background: rgba(255,255,255,.05);
+  border: 1.5px solid rgba(255,255,255,.1);
+  border-radius: 10px;
+  color: var(--white); font-size: 14px; font-family: var(--font);
+  transition: all .2s; outline: none;
+}
+.field input::placeholder { color: rgba(255,255,255,.2); }
+.field input:focus {
+  border-color: rgba(201,150,58,.55);
+  background: rgba(255,255,255,.08);
+  box-shadow: 0 0 0 3px rgba(201,150,58,.1), inset 0 1px 0 rgba(255,255,255,.05);
+}
+.field-icon {
+  position: absolute; left: 13px; top: 50%;
+  transform: translateY(-50%);
+  color: rgba(255,255,255,.25); font-size: 14px; pointer-events: none;
+}
+.eye-btn {
+  position: absolute; right: 11px; top: 50%;
+  transform: translateY(-50%);
+  background: none; border: none;
+  color: rgba(255,255,255,.25); cursor: pointer; font-size: 14px;
+  padding: 4px; transition: color .2s;
+}
+.eye-btn:hover { color: rgba(255,255,255,.6); }
+
+/* Auto-login checkbox */
+.autologin-row {
+  display: flex; align-items: center; gap: 10px;
+  margin: 4px 0 16px; cursor: pointer;
+}
+.autologin-row input[type=checkbox] {
+  appearance: none; width: 15px; height: 15px;
+  border: 1.5px solid rgba(255,255,255,.2);
+  border-radius: 4px; cursor: pointer; transition: all .2s;
+  flex-shrink: 0; position: relative;
+}
+.autologin-row input[type=checkbox]:checked {
+  background: var(--gold); border-color: var(--gold);
+}
+.autologin-row input[type=checkbox]:checked::after {
+  content: '✓'; position: absolute;
+  top: -1px; left: 2px; font-size: 10px;
+  color: var(--navy); font-weight: 900;
+}
+.autologin-row span { font-size: 12px; color: rgba(255,255,255,.38); }
+
+/* ── TLAČÍTKO ── */
+.btn-submit {
+  width: 100%; padding: 14px; margin-top: 4px;
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold2) 60%, var(--gold3) 100%);
+  border: none; border-radius: 10px;
+  color: var(--navy); font-size: 14px; font-weight: 800;
+  font-family: var(--font); letter-spacing: .04em;
+  cursor: pointer; transition: all .2s;
+  position: relative; overflow: hidden;
+  box-shadow: 0 4px 20px rgba(201,150,58,.3), inset 0 1px 0 rgba(255,255,255,.3);
+}
+.btn-submit::before {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(255,255,255,.2) 0%, transparent 55%);
+  opacity: 1;
+}
+.btn-submit::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 60%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.25), transparent);
+  animation: btnShimmer 3s ease-in-out infinite;
+}
+@keyframes btnShimmer {
+  0% { left: -60%; }
+  60%,100% { left: 120%; }
+}
+.btn-submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 32px rgba(201,150,58,.45), inset 0 1px 0 rgba(255,255,255,.3);
+}
+.btn-submit:active { transform: translateY(0); box-shadow: 0 2px 10px rgba(201,150,58,.2); }
+.btn-submit:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+
+.btn-ghost {
+  width: 100%; padding: 11px; margin-top: 8px;
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 10px; color: rgba(255,255,255,.5);
+  font-size: 13px; font-weight: 600; font-family: var(--font);
+  cursor: pointer; transition: all .2s;
+}
+.btn-ghost:hover {
+  background: rgba(255,255,255,.08);
+  border-color: rgba(255,255,255,.18); color: #fff;
+}
+
+/* ── ZPRÁVY ── */
+.msg {
+  display: none; margin-top: 12px; padding: 9px 14px;
+  border-radius: 8px; font-size: 13px; font-weight: 500; text-align: center;
+}
+.msg.error {
+  background: rgba(239,68,68,.12);
+  border: 1px solid rgba(239,68,68,.25);
+  color: #fca5a5; animation: shake .4s ease;
+}
+.msg.success {
+  background: rgba(34,197,94,.1);
+  border: 1px solid rgba(34,197,94,.22);
+  color: #86efac;
+}
+@keyframes shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+
+/* Strength bar */
+.pwd-strength {
+  margin-top: 6px; height: 2px; border-radius: 2px;
+  background: rgba(255,255,255,.08); overflow: hidden;
+}
+.pwd-strength-bar { height: 100%; width: 0; border-radius: 2px; transition: all .3s; }
+
+.divider {
+  display: flex; align-items: center; gap: 12px; margin-bottom: 20px;
+}
+.divider-line { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(255,255,255,.1), transparent); }
+.divider-dot { width: 3px; height: 3px; border-radius: 50%; background: var(--gold); opacity: .5; }
+
+/* ── PATIČKA ── */
+.card-footer {
+  margin-top: 28px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255,255,255,.06);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.card-footer-copy {
+  font-size: 11px; color: rgba(201,150,58,.5); line-height: 1.5;
+}
+.card-footer-copy strong { color: rgba(201,150,58,.75); font-weight: 600; }
+.card-footer-ver {
+  font-size: 11px; font-weight: 700;
+  color: rgba(201,150,58,.4);
+  letter-spacing: .06em;
+  background: rgba(201,150,58,.06);
+  border: 1px solid rgba(201,150,58,.12);
+  border-radius: 6px; padding: 2px 8px;
+}
+
+/* Spinner */
+.spinner {
+  display: inline-block; width: 14px; height: 14px;
+  border: 2px solid rgba(20,20,64,.2);
+  border-top-color: var(--navy);
+  border-radius: 50%; animation: spin .6s linear infinite;
+  vertical-align: middle; margin-right: 6px;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Password requirements */
+.pwd-reqs { margin-top: 8px; display: none; }
+.pwd-reqs.show { display: block; }
+.pwd-req {
+  font-size: 11px; color: rgba(255,255,255,.25);
+  margin-bottom: 2px; transition: color .2s;
+  display: flex; align-items: center; gap: 6px;
+}
+.pwd-req.ok { color: #86efac; }
+.pwd-req::before { content: '○'; font-size: 8px; }
+.pwd-req.ok::before { content: '●'; }
+
+/* Multi-user karty */
+.ucard {
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  padding: 16px 14px 12px;
+  background: rgba(255,255,255,.04);
+  border: 1.5px solid rgba(255,255,255,.09);
+  border-radius: 14px; cursor: pointer; transition: all .22s;
+  min-width: 108px; max-width: 138px; flex: 1;
+  position: relative;
+}
+.ucard:hover {
+  border-color: rgba(201,150,58,.45);
+  background: rgba(201,150,58,.07);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(0,0,0,.3);
+}
+.ucard-avatar {
+  width: 50px; height: 50px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold), var(--gold2));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; font-weight: 800; color: var(--navy);
+  box-shadow: 0 4px 16px rgba(201,150,58,.3);
+  position: relative;
+}
+.ucard:hover .ucard-avatar {
+  box-shadow: 0 4px 20px rgba(201,150,58,.5), 0 0 0 2px rgba(201,150,58,.3);
+}
+.ucard-name { font-size: 12px; font-weight: 700; color: #f0e6cc; text-align: center; line-height: 1.3; }
+.ucard-nick { font-size: 10px; color: rgba(255,255,255,.35); text-align: center; }
+.ucard-del {
+  position: absolute; top: 6px; right: 6px;
+  width: 17px; height: 17px; border-radius: 50%;
+  background: rgba(239,68,68,.12); border: 1px solid rgba(239,68,68,.25);
+  color: rgba(239,68,68,.6); font-size: 9px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; opacity: 0; transition: opacity .15s;
+}
+.ucard:hover .ucard-del { opacity: 1; }
+
+/* User badge */
+.user-badge {
+  display: flex; align-items: center; gap: 10px;
+  padding: 11px 15px;
+  background: rgba(201,150,58,.07);
+  border: 1px solid rgba(201,150,58,.18);
+  border-radius: 10px; margin-bottom: 18px;
+}
+.user-avatar {
+  width: 34px; height: 34px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold), var(--gold2));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px; font-weight: 800; color: var(--navy); flex-shrink: 0;
+}
+.user-info { flex: 1; }
+.user-name { font-size: 15px; font-weight: 700; color: #fff; }
+.user-email { font-size: 12px; color: rgba(255,255,255,.38); }
+</style>
+</head>
+<body>
+
+<div class="bg-layer"></div>
+<div class="cursor-glow" id="cursorGlow"></div>
+<div class="aurora">
+  <div class="aurora-band aurora-band-1"></div>
+  <div class="aurora-band aurora-band-2"></div>
+  <div class="aurora-band aurora-band-3"></div>
+</div>
+<div class="rays">
+  <div class="ray"></div>
+  <div class="ray"></div>
+  <div class="ray"></div>
+  <div class="ray"></div>
+  <div class="ray"></div>
+  <div class="ray"></div>
+</div>
+<div class="bg-grid"></div>
+<div class="bg-orb bg-orb-1"></div>
+<div class="bg-orb bg-orb-2"></div>
+<div class="bg-orb bg-orb-3"></div>
+
+
+<!-- Nápis nad kartou -->
+<div class="login-headline">
+  <h1>Kalkulátor cenových nabídek</h1>
+  <div class="login-headline-logo">
+    <div class="login-headline-line"></div>
+    <span style="font-size:10px;letter-spacing:.2em;color:rgba(201,150,58,.45);font-weight:700;text-transform:uppercase;">FLODO</span>
+    <div class="login-headline-line"></div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-accent"></div>
+  <div class="card-accent-dot"></div>
+
+  <!-- Logo -->
+  <div class="logo-wrap">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 275 115" height="42" width="100"><g fill="#ffffff" transform="translate(-160,-368)"><path transform="matrix(1,0,0,-1,321.8047,461.1213)" d="M0 0C0-1.751-1.419-3.17-3.17-3.17-4.921-3.17-6.34-1.751-6.34 0-6.34 1.751-4.921 3.17-3.17 3.17-1.419 3.17 0 1.751 0 0" fill="#ffffff"/><path transform="matrix(1,0,0,-1,378.873,468.7883)" d="M0 0V15.038H8.852V13.813H1.311V8.271H8.292V7.067H1.311V1.226H9.087V0Z" fill="#ffffff"/><path transform="matrix(1,0,0,-1,399.4502,449.3254)" d="M0 0 1.761-1.998 3.522 0H4.919L2.277-2.923H1.245L-1.396 0Z" fill="#ffffff"/><path transform="matrix(1,0,0,-1,398.334,461.8918)" d="M0 0V6.896H4.123C6.508 6.896 7.925 5.585 7.925 3.458 7.925 1.31 6.508 0 4.123 0ZM5.412-1.139C7.774-.73 9.258 .966 9.258 3.458 9.258 6.315 7.281 8.141 4.252 8.141H-1.311V-6.896H0V-1.247H3.887C5.233-3.13 6.579-5.013 7.925-6.896H9.494C8.134-4.977 6.773-3.058 5.412-1.139" fill="#ffffff"/><path transform="matrix(1,0,0,-1,417.2666,468.7883)" d="M0 0V15.038H8.852V13.813H1.311V8.271H8.292V7.067H1.311V1.226H9.087V0Z" fill="#ffffff"/><path transform="matrix(1,0,0,-1,343.4141,467.54124)" d="M0 0H-3.438V12.545H-.042C3.974 12.545 6.487 10.096 6.487 6.271 6.487 2.449 3.995 0 0 0M0 13.79H-4.748V-1.247H0C4.79-1.247 7.819 1.74 7.819 6.271 7.819 10.805 4.79 13.79 0 13.79" fill="#ffffff"/><path transform="matrix(1,0,0,-1,363.7041,468.7883)" d="M0 0-6.036 15.038H-4.64L.624 1.806 2.878 7.52 5.887 15.038H7.261L1.246 0Z" fill="#ffffff"/><path transform="matrix(1,0,0,-1,294.0063,463.2668)" d="M0 0-5.692 9.517H-4.189L.667 1.396 5.5 9.517H6.981L1.289 .042V-5.521H0Z" fill="#ffffff"/><path transform="matrix(1,0,0,-1,278.9922,468.78733)" d="M0 0V7.046H-8.807V0H-10.117V15.037H-8.807V8.292H0V15.037H1.311V0Z" fill="#ffffff"/><path transform="matrix(1,0,0,-1,251.6899,463.80393)" d="M0 0 3.394 8.271 6.809 0ZM4.017 10.053H2.771L-3.459-4.984H-2.063L-.516-1.203H7.303L8.871-4.984H10.246Z" fill="#ffffff"/><path transform="matrix(1,0,0,-1,233.4507,468.7883)" d="M0 0V15.038H1.311V1.247H8.937V0Z" fill="#ffffff"/><path transform="matrix(1,0,0,-1,216.9756,467.54124)" d="M0 0H-3.438V12.545H-.043C3.974 12.545 6.487 10.096 6.487 6.271 6.487 2.449 3.995 0 0 0M0 13.79H-4.747V-1.247H0C4.79-1.247 7.819 1.74 7.819 6.271 7.819 10.805 4.79 13.79 0 13.79" fill="#ffffff"/><path transform="matrix(1,0,0,-1,195.604,467.7561)" d="M0 0C-3.802 0-6.423 2.642-6.423 6.487-6.423 10.354-3.802 12.974 0 12.974 3.824 12.974 6.444 10.354 6.444 6.487 6.444 2.642 3.824 0 0 0M0 14.284C-4.575 14.284-7.755 11.084-7.755 6.487-7.755 1.891-4.575-1.311 0-1.311 4.597-1.311 7.755 1.891 7.755 6.487 7.755 11.084 4.597 14.284 0 14.284" fill="#ffffff"/><path transform="matrix(1,0,0,-1,173.7817,462.42893)" d="M0 0H-3.438V7.433H0C2.813 7.433 4.252 6.165 4.252 3.716 4.252 1.268 2.813 0 0 0M.021 8.679H-4.747V-6.358H-3.438V-1.203H.021C3.501-1.203 5.563 .623 5.563 3.737 5.563 6.853 3.501 8.679 .021 8.679" fill="#ffffff"/><path transform="matrix(1,0,0,-1,427.2051,376.3528)" d="M0 0C0 2.214-1.796 4.009-4.01 4.009H-104.211C-106.425 4.009-108.221 2.214-108.221 0-108.221-2.215-106.425-4.01-104.211-4.01H-4.01C-1.796-4.01 0-2.215 0 0" fill="#ffffff"/><path transform="matrix(1,0,0,-1,306.1406,434.428)" d="M0 0C0 2.214-1.795 4.01-4.01 4.01H-132.954C-135.168 4.01-136.963 2.214-136.963 0-136.963-2.215-135.168-4.01-132.954-4.01H-4.01C-1.795-4.01 0-2.215 0 0" fill="#ffffff"/><path transform="matrix(1,0,0,-1,412.9678,417.24394)" d="M0 0C-.135-.733-.337-1.454-.609-2.146-.873-2.817-1.203-3.461-1.597-4.064-1.983-4.656-2.431-5.209-2.931-5.709-3.429-6.208-3.98-6.654-4.571-7.04-5.171-7.43-5.811-7.758-6.476-8.021-7.16-8.291-7.872-8.491-8.597-8.625-9.353-8.763-10.121-8.83-10.89-8.83-11.658-8.83-12.426-8.763-13.181-8.625-13.903-8.491-14.613-8.291-15.295-8.02-15.958-7.757-16.594-7.428-17.19-7.037-17.777-6.65-18.325-6.204-18.82-5.704-19.315-5.204-19.758-4.65-20.14-4.058-20.529-3.454-20.854-2.81-21.115-2.141-21.384-1.448-21.582-.728-21.715 .003-21.854 .772-21.919 1.553-21.919 2.334-21.919 3.115-21.854 3.896-21.715 4.665-21.582 5.396-21.384 6.116-21.115 6.809-20.854 7.478-20.529 8.123-20.14 8.726-19.758 9.318-19.315 9.871-18.82 10.372-18.325 10.872-17.777 11.318-17.19 11.705-16.594 12.096-15.958 12.425-15.295 12.688-14.613 12.958-13.903 13.159-13.181 13.292-12.426 13.432-11.658 13.498-10.89 13.498-10.121 13.498-9.353 13.431-8.597 13.292-7.871 13.159-7.16 12.959-6.476 12.689-5.811 12.427-5.171 12.098-4.571 11.708-3.98 11.322-3.429 10.877-2.931 10.377-2.43 9.877-1.982 9.325-1.596 8.732-1.203 8.129-.873 7.485-.609 6.815-.337 6.122-.135 5.401 0 4.668 .141 3.899 .208 3.117 .208 2.334 .208 1.552 .141 .769 0 0M-10.89 26.87C-26.283 26.87-36.904 16.719-36.904 2.334-36.904-12.051-26.283-22.202-10.89-22.202 4.571-22.202 15.192-12.051 15.192 2.334 15.192 16.719 4.571 26.87-10.89 26.87" fill="#ffffff"/><path transform="matrix(1,0,0,-1,350.7236,417.19554)" d="M0 0C-.127-.712-.319-1.413-.586-2.085-.842-2.733-1.167-3.354-1.558-3.932-1.941-4.501-2.39-5.027-2.891-5.496-3.396-5.969-3.954-6.383-4.549-6.735-5.161-7.098-5.812-7.394-6.484-7.627-7.19-7.871-7.919-8.047-8.656-8.162-9.442-8.285-10.238-8.341-11.034-8.341H-17.09V12.912H-11.034C-10.24 12.912-9.445 12.857-8.659 12.737-7.923 12.623-7.195 12.451-6.49 12.209-5.817 11.979-5.167 11.686-4.554 11.327-3.958 10.978-3.398 10.565-2.894 10.095-2.391 9.627-1.942 9.102-1.558 8.533-1.167 7.955-.842 7.333-.585 6.683-.318 6.008-.126 5.304 .001 4.589 .136 3.829 .196 3.058 .196 2.286 .196 1.52 .135 .754 0 0M-10.563 25.812H-31.739V-21.242H-10.563C5.031-21.242 15.182-11.966 15.182 2.286 15.182 16.536 5.031 25.812-10.563 25.812" fill="#ffffff"/><path transform="matrix(1,0,0,-1,291.7632,398.2048)" d="M0 0C-.134-.733-.336-1.454-.609-2.146-.873-2.817-1.203-3.461-1.596-4.064-1.982-4.656-2.43-5.209-2.93-5.709-3.428-6.208-3.98-6.654-4.571-7.04-5.17-7.43-5.809-7.759-6.475-8.021-7.159-8.291-7.871-8.491-8.595-8.625-9.351-8.764-10.12-8.83-10.889-8.83-11.657-8.83-12.425-8.764-13.18-8.624-13.902-8.491-14.613-8.291-15.295-8.02-15.958-7.757-16.594-7.428-17.19-7.037-17.777-6.65-18.325-6.204-18.819-5.704-19.315-5.204-19.758-4.65-20.14-4.058-20.529-3.454-20.854-2.81-21.114-2.141-21.384-1.448-21.582-.728-21.714 .003-21.853 .772-21.918 1.553-21.918 2.334-21.918 3.115-21.853 3.896-21.714 4.664-21.582 5.396-21.384 6.116-21.114 6.809-20.854 7.478-20.529 8.122-20.14 8.726-19.758 9.318-19.315 9.871-18.819 10.372-18.325 10.872-17.777 11.318-17.19 11.705-16.594 12.096-15.958 12.425-15.295 12.688-14.613 12.958-13.902 13.159-13.18 13.292-12.425 13.432-11.657 13.498-10.889 13.498-10.12 13.498-9.351 13.431-8.595 13.292-7.871 13.159-7.159 12.959-6.475 12.689-5.809 12.426-5.17 12.098-4.571 11.707-3.98 11.322-3.428 10.875-2.93 10.377-2.43 9.877-1.982 9.324-1.596 8.732-1.203 8.129-.873 7.484-.609 6.814-.336 6.122-.134 5.4 0 4.668 .141 3.898 .208 3.116 .208 2.334 .208 1.551 .141 .769 0 0M-10.889 26.87C-26.283 26.87-36.903 16.719-36.903 2.334-36.903-12.052-26.283-22.202-10.889-22.202 4.573-22.202 15.193-12.052 15.193 2.334 15.193 16.719 4.573 26.87-10.889 26.87" fill="#ffffff"/><path transform="matrix(1,0,0,-1,246.4658,406.03294)" d="M0 0V-13.365H-34.149V33.689H-19.333V0H0V-13.365" fill="#ffffff"/><path transform="matrix(1,0,0,-1,168.5547,419.39823)" d="M0 0V47.055H31.733V34.41H14.797V25.145H30.053V13.104H14.797V0Z" fill="#ffffff"/></g></svg>
+  </div>
+
+  <!-- Tabs -->
+  <div class="auth-tabs" id="auth-tabs">
+    <button class="auth-tab active" onclick="showSection('login')">Přihlásit se</button>
+    <button class="auth-tab" onclick="showSection('register')">Registrace</button>
+    <button class="auth-tab" onclick="showSection('forgot')">Změna hesla</button>
+  </div>
+
+  <!-- LOGIN -->
+  <div class="section active" id="section-login">
+    <p class="section-title">Vítejte zpět</p>
+    <p class="section-sub">Přihlaste se pro přístup ke kalkulátoru</p>
+
+    <!-- Multi-user auto-login karty -->
+    <div id="autologin-badge" style="display:none">
+      <p class="section-title" style="margin-bottom:14px;">Vyberte uživatele</p>
+      <div id="user-cards" style="display:flex;gap:10px;justify-content:center;margin-bottom:14px;flex-wrap:wrap;"></div>
+      <button class="btn-ghost" onclick="clearAutoLogin()">+ Přihlásit se jako jiný</button>
+      <div class="msg" id="autologin-msg"></div>
+    </div>
+
+    <!-- Manuální login -->
+    <div id="manual-login">
+      <button id="back-to-saved-users" class="btn-ghost" style="display:none;margin-bottom:10px;" onclick="showSavedUsers()">← Zpět na uložené uživatele</button>
+      <div class="field">
+        <label>Nick</label>
+        <div class="field-wrap">
+          <span class="field-icon">👤</span>
+          <input type="text" id="login-nick" placeholder="Váš nick…" autocomplete="username" onkeydown="if(event.key==='Enter') focusNext('login-pass')">
+        </div>
+      </div>
+      <div class="field">
+        <label>Heslo</label>
+        <div class="field-wrap">
+          <span class="field-icon">🔒</span>
+          <input type="password" id="login-pass" placeholder="Vaše heslo…" autocomplete="current-password" onkeydown="if(event.key==='Enter') doLogin()">
+          <button class="eye-btn" type="button" onclick="togglePwd('login-pass')">👁</button>
+        </div>
+      </div>
+      <label class="autologin-row">
+        <input type="checkbox" id="remember-me" checked>
+        <span>Zapamatovat mě na tomto zařízení</span>
+      </label>
+      <button class="btn-submit" onclick="doLogin()" id="login-btn">Přihlásit se</button>
+      <div class="msg" id="login-msg"></div>
+    </div>
+  </div>
+
+  <!-- REGISTRACE -->
+  <div class="section" id="section-register">
+    <p class="section-title">Nový účet</p>
+    <p class="section-sub">Vytvořte si přístup do systému FLODO</p>
+    <div class="field">
+      <label>Celé jméno</label>
+      <div class="field-wrap">
+        <span class="field-icon">👤</span>
+        <input type="text" id="reg-name" placeholder="Jan Novák" autocomplete="name" onkeydown="if(event.key==='Enter') focusNext('reg-nick')">
+      </div>
+    </div>
+    <div class="field">
+      <label>Nick</label>
+      <div class="field-wrap">
+        <span class="field-icon">👤</span>
+        <input type="text" id="reg-nick" placeholder="Zvolte nick…" autocomplete="username" onkeydown="if(event.key==='Enter') focusNext('reg-pass')">
+      </div>
+    </div>
+    <div class="field">
+      <label>Heslo</label>
+      <div class="field-wrap">
+        <span class="field-icon">🔒</span>
+        <input type="password" id="reg-pass" placeholder="Min. 8 znaků…" autocomplete="new-password" oninput="checkStrength(this.value)" onkeydown="if(event.key==='Enter') focusNext('reg-pass2')">
+        <button class="eye-btn" type="button" onclick="togglePwd('reg-pass')">👁</button>
+      </div>
+      <div class="pwd-strength"><div class="pwd-strength-bar" id="strength-bar"></div></div>
+      <div class="pwd-reqs" id="pwd-reqs">
+        <div class="pwd-req" id="req-len">Alespoň 8 znaků</div>
+        <div class="pwd-req" id="req-upper">Velké písmeno</div>
+        <div class="pwd-req" id="req-num">Číslo</div>
+      </div>
+    </div>
+    <div class="field">
+      <label>Heslo znovu</label>
+      <div class="field-wrap">
+        <span class="field-icon">🔒</span>
+        <input type="password" id="reg-pass2" placeholder="Zopakujte heslo…" autocomplete="new-password" onkeydown="if(event.key==='Enter') doRegister()">
+        <button class="eye-btn" type="button" onclick="togglePwd('reg-pass2')">👁</button>
+      </div>
+    </div>
+    <div class="field">
+      <label>Registrační kód</label>
+      <div class="field-wrap">
+        <span class="field-icon">🔑</span>
+        <input type="password" id="reg-code" placeholder="Zadejte registrační kód…" autocomplete="off" onkeydown="if(event.key==='Enter') doRegister()">
+      </div>
+    </div>
+    <button class="btn-submit" onclick="doRegister()" id="reg-btn">Zaregistrovat se</button>
+    <div class="msg" id="reg-msg"></div>
+  </div>
+
+  <!-- ZMĚNA HESLA -->
+  <div class="section" id="section-forgot">
+    <p class="section-title">Změna hesla</p>
+    <p class="section-sub">Zadejte nick a nové heslo</p>
+    <div class="field">
+      <label>Nick</label>
+      <div class="field-wrap">
+        <span class="field-icon">👤</span>
+        <input type="text" id="forgot-nick" placeholder="Váš nick…" autocomplete="username" onkeydown="if(event.key==='Enter') focusNext('forgot-newpass')">
+      </div>
+    </div>
+    <div class="field">
+      <label>Nové heslo</label>
+      <div class="field-wrap">
+        <span class="field-icon">🔒</span>
+        <input type="password" id="forgot-newpass" placeholder="Min. 8 znaků…" autocomplete="new-password" onkeydown="if(event.key==='Enter') doForgot()">
+        <button class="eye-btn" type="button" onclick="togglePwd('forgot-newpass')">👁</button>
+      </div>
+    </div>
+    <button class="btn-submit" onclick="doForgot()" id="forgot-btn">Změnit heslo</button>
+    <div class="msg" id="forgot-msg"></div>
+  </div>
+
+  <!-- Footer -->
+  <div class="card-footer">
+    <div class="card-footer-copy">
+      <strong>FLODO s.r.o.</strong> · Dodávka a montáž dveří
+    </div>
+    <div class="card-footer-ver" id="app-ver">ver. 1.0.0</div>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// SUPABASE CONFIG — vlastní tabulka flodo_users
+// ============================================================
+const SUPABASE_URL = 'https://lfkzpdnhjhxzecjmdjsa.supabase.co'
+const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imxma3pwZG5oamh4emVjam1kanNhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQ5NjUzNDEsImV4cCI6MjA5MDU0MTM0MX0.Nh1H_4ui-2a0f3T4QuzMZZMbpdetCXSadOLh_rttzh0'
+
+async function sbFetch(path, options = {}) {
+  const res = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
+    ...options,
+    headers: {
+      'apikey': SUPABASE_KEY,
+      'Authorization': `Bearer ${SUPABASE_KEY}`,
+      'Content-Type': 'application/json',
+      'Prefer': options.prefer || 'return=representation',
+      ...(options.headers || {})
+    }
+  })
+  const text = await res.text()
+  try { return { ok: res.ok, status: res.status, data: JSON.parse(text) }
+  } catch(e) { return { ok: res.ok, status: res.status, data: text } }
+}
+
+async function hashPwd(pwd) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(pwd + 'flodo_salt_2025'))
+  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,'0')).join('')
+}
+function showSection(name) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'))
+  document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'))
+  document.getElementById('section-' + name).classList.add('active')
+  const tabs = document.querySelectorAll('.auth-tab')
+  const idx = ['login','register','forgot'].indexOf(name)
+  if (idx >= 0) tabs[idx].classList.add('active')
+  clearMsgs()
+  // Při návratu na login znovu zobraz kartu uloženého uživatele (pokud existuje)
+  if (name === 'login') {
+    try { initAutoLogin() } catch(e) {}
+  }
+}
+
+function clearMsgs() {
+  document.querySelectorAll('.msg').forEach(m => { m.style.display = 'none'; m.className = 'msg'; })
+}
+
+function showMsg(id, text, type = 'error') {
+  const el = document.getElementById(id)
+  el.textContent = text
+  el.className = 'msg ' + type
+  el.style.display = 'block'
+}
+
+function setLoading(btnId, loading, label) {
+  const btn = document.getElementById(btnId)
+  btn.disabled = loading
+  btn.innerHTML = loading ? '<span class="spinner"></span>' + (label || 'Načítám…') : (label || btn.innerHTML)
+}
+
+function togglePwd(id) {
+  const inp = document.getElementById(id)
+  inp.type = inp.type === 'password' ? 'text' : 'password'
+}
+
+function focusNext(id) {
+  document.getElementById(id)?.focus()
+}
+
+// ============================================================
+// SESSION — multi-user (max 3 uložených uživatelů)
+// ============================================================
+const SESSIONS_KEY = 'flodo_sessions' // pole sessions
+const MAX_SAVED = 3
+
+function getAllSessions() {
+  try { return JSON.parse(localStorage.getItem(SESSIONS_KEY) || '[]') } catch(e) { return [] }
+}
+
+function saveSessions(arr) {
+  localStorage.setItem(SESSIONS_KEY, JSON.stringify(arr))
+}
+
+async function saveSession(user, temp = false) {
+  const data = { id: user.id, nick: user.nick, name: user.name, saved: Date.now(), temp }
+  // Vždy ulož aktuální session
+  localStorage.setItem('flodo_session', JSON.stringify(data))
+  if (temp) return // Dočasná — neukládej do pole
+  // Přidej/aktualizuj v poli sessions
+  let sessions = getAllSessions().filter(s => s.nick !== user.nick)
+  sessions.unshift(data)
+  sessions = sessions.slice(0, MAX_SAVED)
+  saveSessions(sessions)
+  // Ulož do souboru přes IPC
+  if (window.electronAPI?.saveSession) {
+    try { await window.electronAPI.saveSession(sessions) } catch(e) {}
+  }
+}
+
+function loadSession() {
+  try { return JSON.parse(localStorage.getItem('flodo_session') || 'null') } catch(e) { return null }
+}
+
+async function loadSessionFromFile() {
+  if (!window.electronAPI?.loadSession) return null
+  try {
+    const data = await window.electronAPI.loadSession()
+    if (!data) return null
+    if (Array.isArray(data)) {
+      saveSessions(data)
+      return data
+    }
+    // Starý formát — jeden objekt → převeď na pole
+    if (data.nick) {
+      const arr = [data]
+      saveSessions(arr)
+      return arr
+    }
+  } catch(e) {}
+  return null
+}
+
+async function getSavedSessionsFromAnywhere() {
+  let sessions = getAllSessions()
+  if (!sessions.length) {
+    const fromFile = await loadSessionFromFile()
+    if (fromFile && fromFile.length) sessions = fromFile
+  }
+  return sessions.filter(s => s.nick && !s.temp && (Date.now() - (s.saved || 0)) < 30 * 24 * 60 * 60 * 1000)
+}
+
+async function clearAutoLogin() {
+  // NEmaž sessions — jen zobraz manuální login pro přidání dalšího uživatele
+  document.getElementById('autologin-badge').style.display = 'none'
+  document.getElementById('manual-login').style.display = 'block'
+  // Tlačítko "zpět" zobraz jen pokud jsou uložení uživatelé (z localStorage nebo ze souboru)
+  const backBtn = document.getElementById('back-to-saved-users')
+  if (backBtn) {
+    const sessions = await getSavedSessionsFromAnywhere()
+    backBtn.style.display = sessions.length ? 'block' : 'none'
+  }
+}
+
+async function showSavedUsers() {
+  const sessions = await getSavedSessionsFromAnywhere()
+  if (!sessions.length) return
+  saveSessions(sessions)
+  renderUserCards(sessions)
+  document.getElementById('autologin-badge').style.display = 'block'
+  document.getElementById('manual-login').style.display = 'none'
+  const backBtn = document.getElementById('back-to-saved-users')
+  if (backBtn) backBtn.style.display = 'none'
+}
+
+function removeUserSession(nick) {
+  const sessions = getAllSessions().filter(s => s.nick !== nick)
+  saveSessions(sessions)
+  if (window.electronAPI?.saveSession) window.electronAPI.saveSession(sessions)
+  renderUserCards(sessions)
+  if (!sessions.length) {
+    document.getElementById('autologin-badge').style.display = 'none'
+    document.getElementById('manual-login').style.display = 'block'
+  }
+}
+
+function renderUserCards(sessions) {
+  const container = document.getElementById('user-cards')
+  if (!container) return
+  container.innerHTML = sessions.map(s => {
+    const initials = (s.name || s.nick || '?').split(' ').map(w => w[0]).join('').substring(0, 2).toUpperCase()
+    return `
+      <div class="ucard" onclick="doAutoLogin('${s.nick}')">
+        <div class="ucard-del" onclick="event.stopPropagation();removeUserSession('${s.nick}')" title="Odebrat">✕</div>
+        <div class="ucard-avatar">${initials}</div>
+        <div class="ucard-name">${s.name || s.nick}</div>
+        <div class="ucard-nick">@${s.nick}</div>
+      </div>`
+  }).join('')
+}
+
+async function initAutoLogin() {
+  let sessions = getAllSessions()
+  // Záloha ze souboru
+  if (!sessions.length) {
+    const fromFile = await loadSessionFromFile()
+    if (fromFile && fromFile.length) sessions = fromFile
+  }
+  // Filtruj platné (max 30 dní)
+  sessions = sessions.filter(s => s.nick && !s.temp && (Date.now() - (s.saved || 0)) < 30 * 24 * 60 * 60 * 1000)
+  if (!sessions.length) {
+    // Zkus alespoň prefill nick z dočasné session
+    const tmp = loadSession()
+    if (tmp?.nick && tmp.temp) {
+      const el = document.getElementById('login-nick')
+      if (el) el.value = tmp.nick
+    }
+    return
+  }
+  saveSessions(sessions)
+  renderUserCards(sessions)
+  document.getElementById('autologin-badge').style.display = 'block'
+  document.getElementById('manual-login').style.display = 'none'
+}
+
+async function doAutoLogin(nick) {
+  const sessions = getAllSessions()
+  const session = nick ? sessions.find(s => s.nick === nick) : sessions[0]
+  if (!session) { clearAutoLogin(); return }
+  sessionStorage.setItem('flodo_user', JSON.stringify(session))
+  sessionStorage.setItem('flodo-new-login', '1')
+  localStorage.setItem('flodo_session', JSON.stringify(session))
+  window.location.href = 'kalkulator_flodo.html'
+}
+
+function enterApp(user) {
+  sessionStorage.setItem('flodo_user', JSON.stringify(user))
+  sessionStorage.setItem('flodo-new-login', '1')
+  setTimeout(() => { window.location.href = 'kalkulator_flodo.html' }, 600)
+}
+
+// ============================================================
+// AUTO-LOGIN
+// ============================================================
+
+// ============================================================
+// LOGIN
+// ============================================================
+async function doLogin() {
+  const nick = document.getElementById('login-nick').value.trim().toLowerCase().replace(/[^a-z0-9_.-]/g,'')
+  const pass = document.getElementById('login-pass').value
+  const remember = document.getElementById('remember-me').checked
+  if (!nick || !pass) { showMsg('login-msg', 'Vyplňte nick a heslo.'); return }
+
+  setLoading('login-btn', true, 'Přihlašuji…')
+  clearMsgs()
+
+  try {
+    const pwd_hash = await hashPwd(pass)
+    const res = await sbFetch(`flodo_users?nick=eq.${encodeURIComponent(nick)}&select=id,nick,name,pwd_hash`)
+
+    if (!res.ok || !res.data || res.data.length === 0) {
+      showMsg('login-msg', '❌ Nick nenalezen.')
+      setLoading('login-btn', false, 'Přihlásit se'); return
+    }
+
+    const user = res.data[0]
+    if (user.pwd_hash !== pwd_hash) {
+      showMsg('login-msg', '❌ Nesprávné heslo.')
+      setLoading('login-btn', false, 'Přihlásit se')
+      document.getElementById('login-pass').value = ''
+      document.getElementById('login-pass').focus(); return
+    }
+
+    if (remember) await saveSession(user, false)
+    else await saveSession(user, true)
+    enterApp(user)
+  } catch(e) {
+    showMsg('login-msg', '❌ Chyba připojení: ' + e.message)
+    setLoading('login-btn', false, 'Přihlásit se')
+  }
+}
+
+// ============================================================
+// REGISTRACE
+// ============================================================
+function checkStrength(pwd) {
+  const len = pwd.length >= 8
+  const upper = /[A-Z]/.test(pwd)
+  const num = /[0-9]/.test(pwd)
+  const score = [len, upper, num].filter(Boolean).length
+
+  document.getElementById('req-len').classList.toggle('ok', len)
+  document.getElementById('req-upper').classList.toggle('ok', upper)
+  document.getElementById('req-num').classList.toggle('ok', num)
+  document.getElementById('pwd-reqs').classList.toggle('show', pwd.length > 0)
+
+  const bar = document.getElementById('strength-bar')
+  const colors = ['#ef4444','#f97316','#22c55e']
+  const widths = ['33%','66%','100%']
+  bar.style.width = pwd.length > 0 ? widths[score-1] || '10%' : '0'
+  bar.style.background = pwd.length > 0 ? colors[score-1] || '#ef4444' : 'transparent'
+}
+
+async function doRegister() {
+  const name = document.getElementById('reg-name').value.trim()
+  const nickRaw = document.getElementById('reg-nick').value.trim()
+  const nick = nickRaw.toLowerCase().replace(/[^a-z0-9_]/g,'')
+  const pass = document.getElementById('reg-pass').value
+  const pass2 = document.getElementById('reg-pass2').value
+
+  const regCode = document.getElementById('reg-code').value.trim()
+  if (!name) { showMsg('reg-msg', 'Zadejte své jméno.'); return }
+  if (!nick || nick.length < 3) { showMsg('reg-msg', 'Nick musí mít alespoň 3 znaky (a-z, 0-9, _).'); return }
+  if (pass.length < 8) { showMsg('reg-msg', 'Heslo musí mít alespoň 8 znaků.'); return }
+  if (pass !== pass2) { showMsg('reg-msg', 'Hesla se neshodují.'); return }
+  if (regCode !== '2025') { showMsg('reg-msg', '❌ Nesprávný registrační kód.'); document.getElementById('reg-code').value = ''; document.getElementById('reg-code').focus(); return }
+
+  setLoading('reg-btn', true, 'Registruji…')
+  clearMsgs()
+
+  try {
+    // Zkontroluj jestli nick již existuje
+    const check = await sbFetch(`flodo_users?nick=eq.${encodeURIComponent(nick)}&select=id`)
+    if (check.data && check.data.length > 0) {
+      showMsg('reg-msg', `❌ Nick "${nick}" je již obsazený.`)
+      setLoading('reg-btn', false, 'Zaregistrovat se'); return
+    }
+    const pwd_hash = await hashPwd(pass)
+    const res = await sbFetch('flodo_users', {
+      method: 'POST',
+      body: JSON.stringify({ nick, name, pwd_hash, created_at: new Date().toISOString() })
+    })
+    if (res.ok) {
+      showMsg('reg-msg', '✅ Účet byl vytvořen! Nyní se přihlaste.', 'success')
+      setTimeout(() => {
+        showSection('login')
+        document.getElementById('login-nick').value = nick
+        document.getElementById('login-pass').focus()
+      }, 1800)
+    } else {
+      const err = typeof res.data === 'object' ? (res.data.message || res.data.error || JSON.stringify(res.data)) : res.data
+      showMsg('reg-msg', '❌ ' + err)
+    }
+  } catch(e) {
+    showMsg('reg-msg', '❌ Chyba připojení: ' + e.message)
+  }
+  setLoading('reg-btn', false, 'Zaregistrovat se')
+}
+
+// ============================================================
+// ZMĚNA HESLA
+// ============================================================
+async function doForgot() {
+  const nick = document.getElementById('forgot-nick').value.trim().toLowerCase().replace(/[^a-z0-9_]/g,'')
+  const newPass = document.getElementById('forgot-newpass')?.value
+  if (!nick) { showMsg('forgot-msg', 'Zadejte svůj nick.'); return }
+  if (!newPass || newPass.length < 8) { showMsg('forgot-msg', 'Nové heslo musí mít alespoň 8 znaků.'); return }
+
+  setLoading('forgot-btn', true, 'Ukládám…')
+  clearMsgs()
+
+  try {
+    const pwd_hash = await hashPwd(newPass)
+    const res = await sbFetch(`flodo_users?nick=eq.${encodeURIComponent(nick)}`, {
+      method: 'PATCH',
+      body: JSON.stringify({ pwd_hash })
+    })
+    if (res.ok) {
+      showMsg('forgot-msg', '✅ Heslo bylo změněno. Nyní se přihlaste.', 'success')
+      setTimeout(() => { showSection('login'); document.getElementById('login-nick').value = nick }, 2000)
+    } else {
+      showMsg('forgot-msg', '❌ Nick nenalezen nebo chyba.')
+    }
+  } catch(e) {
+    showMsg('forgot-msg', '❌ Chyba: ' + e.message)
+  }
+  setLoading('forgot-btn', false, 'Změnit heslo')
+}
+
+// ============================================================
+// VERZE APLIKACE
+// ============================================================
+(async function() {
+  try {
+    if (window.electronAPI?.appVersion) {
+      const v = await window.electronAPI.appVersion();
+      const el = document.getElementById('app-ver');
+      if (el && v) el.textContent = 'ver. ' + v;
+    }
+  } catch(e) {}
+})();
+
+// ============================================================
+// INIT
+// ============================================================
+window.addEventListener('load', () => {
+  initAutoLogin()
+  // Pokud není auto-login badge, focusuj email
+  if (document.getElementById('manual-login').style.display !== 'none') {
+    document.getElementById('login-nick').focus()
+  }
+})
+</script>
+
+
+<script>
+// Cursor glow sleduje myš
+(function() {
+  const glow = document.getElementById('cursorGlow');
+  if (!glow) return;
+  let tx = window.innerWidth / 2, ty = window.innerHeight / 2;
+  let cx = tx, cy = ty;
+  document.addEventListener('mousemove', e => { tx = e.clientX; ty = e.clientY; });
+  function tick() {
+    cx += (tx - cx) * 0.08;
+    cy += (ty - cy) * 0.08;
+    glow.style.left = cx + 'px';
+    glow.style.top  = cy + 'px';
+    requestAnimationFrame(tick);
+  }
+  tick();
+})();
+</script>
+
+
+
+</body>
+</html>

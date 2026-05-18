@@ -1,0 +1,47 @@
+# Secrets
+.env
+.env.local
+.env.*.local
+
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+dist-new/
+out/
+build/
+
+# Electron
+*.exe
+*.blockmap
+*.yml
+!electron-builder.yml
+
+# Logs
+*.log
+logs/
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Temp
+*.tmp
+*.temp
+.cache/
+
+# Python
+__pycache__/
+*.pyc
+
+# Claude
+.claude/
